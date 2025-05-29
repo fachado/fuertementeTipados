@@ -1,0 +1,7 @@
+{
+  "name": "ElBocadoApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
