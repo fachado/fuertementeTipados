@@ -1,15 +1,14 @@
 body, html {
   margin: 0;
   padding: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   height: 100%;
+  color: var(--blanco);
 }
 
 .header {
   background-color: var(--naranja);
-  padding: 15px 0;
+  padding: 20px 0;
   text-align: center;
-  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -19,14 +18,14 @@ body, html {
   margin: 0;
   font-size: 1.8rem;
   font-weight: 700;
-  color: var(--negro);
+  color: var(--blanco);
   letter-spacing: 3px;
 }
 
 .login-page {
   flex-grow: 1;
-  min-height: calc(100vh - 60px); /* restamos aprox. altura del header */
-  background-color: var(--verde-menta);
+  min-height: calc(100vh - 60px);
+  background: linear-gradient(to top, var(--blanco), var(--naranja));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -40,26 +39,23 @@ body, html {
 }
 
 .login-logo {
-  width: 90px;
-  height: 90px;
+  width: 170px;
+  height: 170px;
   object-fit: contain;
-  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.1));
 }
 
 /* Auth card */
 .auth-card {
   width: 100%;
-  background: var(--durazno);
-  border-radius: 14px;
-  padding: 30px 25px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  background: var(--naranja);
+  border-radius: var(--redondeado);
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 10px;
 }
 
 .auth-card .subtitle {
   font-size: 1.9rem;
-  color: var(--negro);
+  color: var(--blanco);
   font-weight: 700;
   margin-bottom: 25px;
   letter-spacing: 1.3px;
@@ -76,16 +72,22 @@ body, html {
 .auth-card input[type="password"] {
   padding: 12px 15px;
   font-size: 1rem;
-  border: 2px solid #ddd;
-  border-radius: 10px;
+  border: 2px solid var(--blanco);
+  border-radius: var(--redondeado);
   transition: border-color 0.3s ease;
+  background-color: var(--durazno);
+}
+
+.auth-card input::placeholder {
+  color: var(--blanco);
+  opacity: 1;
 }
 
 .auth-card input[type="email"]:focus,
 .auth-card input[type="password"]:focus {
-  border-color: var(--verde-fuerte);
+  border-color: var(--durazno);
   outline: none;
-  box-shadow: 0 0 8px rgba(136,201,153,0.4);
+  box-shadow: 0 0 10px var(--durazno);
 }
 
 .auth-card button[type="submit"] {
@@ -94,62 +96,39 @@ body, html {
   font-weight: 700;
   background-color: var(--verde-fuerte);
   border: none;
-  border-radius: 10px;
-  color: var(--negro);
+  border-radius: var(--redondeado);
+  color: var(--blanco);
   cursor: pointer;
   transition: background-color 0.3s ease;
 }
 
 .auth-card button[type="submit"]:hover {
-  background-color: var(--verde-menta);
+  background-color: var(--durazno);
 }
 
 /* Mensaje */
 .mensaje {
   margin-top: 15px;
-  color: var(--negro);
   font-weight: 600;
   font-size: 0.9rem;
+  color: var(--rojo);
 }
 
-/* Quick Access Buttons */
-.quick-access {
-  width: 100%;
+.quick-access-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 20px 30px;
+  justify-items: center;
+  padding: 15px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.quick-access-item {
   display: flex;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.quick-btn {
-  flex: 1;
-  padding: 14px 0;
-  font-weight: 700;
-  font-size: 2rem;
-  border-radius: 14px;
-  color: var(--blanco);
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  background-color: var(--naranja);
-  background-size: cover;
-  background-position: center;
-}
-
-/* Placeholder imágenes - REEMPLAZA con tus URLs o paths */
-.quick-btn:nth-child(1) {
-  background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80');
-}
-
-.quick-btn:nth-child(2) {
-  background-image: url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80');
-}
-
-.quick-btn:nth-child(3) {
-  background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80');
-}
-
-.quick-btn:hover {
-  transform: scale(1.07);
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
 /* Texto en los botones centrado y con overlay oscuro para mejor contraste */
@@ -158,7 +137,7 @@ body, html {
   position: absolute;
   inset: 0;
   background: rgba(0,0,0,0.35);
-  border-radius: 14px;
+  border-radius: var(--redondeado);
   z-index: 0;
 }
 
@@ -168,15 +147,88 @@ body, html {
   z-index: 1;
 }
 
+.fab-label {
+  margin-top: 6px;
+  font-size: 1.2rem;
+  font-weight: 400;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--naranja);
+}
+
+/* Tamaños y formas para botones */
+ion-fab-button {
+  --background: var(--naranja);
+  --color: var(--blanco);
+  --border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  font-size: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+ion-fab-button:hover {
+  --background: var(--durazno);
+  transform: scale(1.1);
+}
+
+ion-fab-button.fab-rounded {
+  width: 70px;
+  height: 50px;
+  --border-radius: 15px;
+}
+
+ion-fab-button.fab-rectangle {
+  width: 80px;
+  height: 40px;
+  --border-radius: 5px;
+}
+
+.btn-label {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+/* Grid de botones */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+  justify-items: center;
+  align-items: center;
+}
+
+.button-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
 /* Responsive */
 
 @media (max-width: 480px) {
-
   .auth-card {
     padding: 25px 20px;
   }
 
-  .quick-access {
+  .quick-access-grid {
     flex-direction: column;
   }
 

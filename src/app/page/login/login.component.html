@@ -21,11 +21,52 @@
     <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
   </section>
 
+
   <!-- Botones grandes fuera de la card -->
-  <section class="quick-access">
-    <button type="button" class="quick-btn" (click)="cargarUsuarioRapido('alfa@gmail.com', '12345678')">ALFA</button>
-    <button type="button" class="quick-btn" (click)="cargarUsuarioRapido('facha@gmail.com', '12345678')">FACHA</button>
-    <button type="button" class="quick-btn" (click)="cargarUsuarioRapido('agus@gmail.com', '12345678')">AGUS</button>
-  </section>
+  <div class="quick-access-grid">
+    <!-- 1 -->
+    <div class="quick-access-item">
+      <ion-fab-button class="fab-circle" (click)="cargarUsuarioRapido('alfa@gmail.com', '12345678')">
+        <ion-icon name="shield-checkmark-outline"></ion-icon>
+      </ion-fab-button>
+      <span class="fab-label">Bartender</span>
+    </div>
+    <!-- 2 -->
+    <div class="quick-access-item">
+      <ion-fab-button class="fab-rounded" (click)="cargarUsuarioRapido('facha@gmail.com', '12345678')">
+        <ion-icon name="people-outline"></ion-icon>
+      </ion-fab-button>
+      <span class="fab-label">Mozo</span>
+    </div>
+    <!-- 3 -->
+    <div class="quick-access-item">
+      <ion-fab-button class="fab-rectangle" (click)="cargarUsuarioRapido('agus@gmail.com', '12345678')">
+        <ion-icon name="person-outline"></ion-icon>
+      </ion-fab-button>
+      <span class="fab-label">Cliente</span>
+    </div>
+    <!-- 4 -->
+    <div class="quick-access-item">
+      <ion-fab-button class="fab-rectangle" (click)="cargarUsuarioRapido('delta@gmail.com', '12345678')">
+        <ion-icon name="help-circle-outline"></ion-icon>
+      </ion-fab-button>
+      <span class="fab-label">Supervisor</span>
+    </div>
+    <!-- 5 -->
+    <div class="quick-access-item">
+      <ion-fab-button class="fab-rounded" (click)="cargarUsuarioRapido('gamma@gmail.com', '12345678')">
+        <ion-icon name="briefcase-outline"></ion-icon>
+      </ion-fab-button>
+      <span class="fab-label">Dueño</span>
+    </div>
+    <!-- 6 -->
+    <div class="quick-access-item">
+      <ion-fab-button class="fab-circle" (click)="cargarUsuarioRapido('beta@gmail.com', '12345678')">
+        <ion-icon name="star-outline"></ion-icon>
+      </ion-fab-button>
+      <span class="fab-label">Maitre</span>
+    </div>
+  </div>
+
 
 </main>
