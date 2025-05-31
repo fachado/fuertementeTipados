@@ -1,0 +1,196 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  height: 100%;
+}
+
+.header {
+  background-color: var(--naranja);
+  padding: 15px 0;
+  text-align: center;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--negro);
+  letter-spacing: 3px;
+}
+
+.login-page {
+  flex-grow: 1;
+  min-height: calc(100vh - 60px); /* restamos aprox. altura del header */
+  background-color: var(--verde-menta);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 30px 16px;
+}
+
+.logo-container {
+  margin-bottom: 30px;
+  animation: girarLento 5s linear infinite;
+}
+
+.login-logo {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.1));
+}
+
+/* Auth card */
+.auth-card {
+  width: 100%;
+  background: var(--durazno);
+  border-radius: 14px;
+  padding: 30px 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.auth-card .subtitle {
+  font-size: 1.9rem;
+  color: var(--negro);
+  font-weight: 700;
+  margin-bottom: 25px;
+  letter-spacing: 1.3px;
+}
+
+/* Form */
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-card input[type="email"],
+.auth-card input[type="password"] {
+  padding: 12px 15px;
+  font-size: 1rem;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  transition: border-color 0.3s ease;
+}
+
+.auth-card input[type="email"]:focus,
+.auth-card input[type="password"]:focus {
+  border-color: var(--verde-fuerte);
+  outline: none;
+  box-shadow: 0 0 8px rgba(136,201,153,0.4);
+}
+
+.auth-card button[type="submit"] {
+  padding: 14px 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background-color: var(--verde-fuerte);
+  border: none;
+  border-radius: 10px;
+  color: var(--negro);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.auth-card button[type="submit"]:hover {
+  background-color: var(--verde-menta);
+}
+
+/* Mensaje */
+.mensaje {
+  margin-top: 15px;
+  color: var(--negro);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Quick Access Buttons */
+.quick-access {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.quick-btn {
+  flex: 1;
+  padding: 14px 0;
+  font-weight: 700;
+  font-size: 2rem;
+  border-radius: 14px;
+  color: var(--blanco);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--naranja);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Placeholder imágenes - REEMPLAZA con tus URLs o paths */
+.quick-btn:nth-child(1) {
+  background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80');
+}
+
+.quick-btn:nth-child(2) {
+  background-image: url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80');
+}
+
+.quick-btn:nth-child(3) {
+  background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80');
+}
+
+.quick-btn:hover {
+  transform: scale(1.07);
+}
+
+/* Texto en los botones centrado y con overlay oscuro para mejor contraste */
+.quick-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  border-radius: 14px;
+  z-index: 0;
+}
+
+.quick-btn span,
+.quick-btn {
+  position: relative;
+  z-index: 1;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+
+  .auth-card {
+    padding: 25px 20px;
+  }
+
+  .quick-access {
+    flex-direction: column;
+  }
+
+  .quick-btn {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+}
+
+@keyframes girarLento {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
