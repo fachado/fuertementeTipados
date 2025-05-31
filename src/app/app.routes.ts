@@ -3,7 +3,7 @@ import { LoginComponent } from './page/login/login.component';
 import { HomePage } from './home/home.page';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: '', redirectTo: 'splash', pathMatch: 'full' },
   {
     path: 'login',
     loadComponent: () =>
@@ -13,5 +13,10 @@ export const routes: Routes = [
     path: 'home',
     loadComponent: () =>
       import('./home/home.page').then(m => m.HomePage),
+  },
+  {
+    path: 'splash',
+    loadComponent: () => import('./page/splash/splash.page').then( m => m.SplashPage)
   }
+
 ]
