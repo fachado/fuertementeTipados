@@ -1,1 +1,117 @@
+![El Bocado - Gestión Gastronómica](banner.png)
+<!-- omit in toc -->
+# 🍽️ El Bocado - App de Gestión Gastronómica
+
+**El Bocado** es una aplicación móvil pensada para optimizar y digitalizar los procesos de gestión de un comercio gastronómico. Esta app busca brindar una solución integral, intuitiva y adaptable a las necesidades reales del negocio.
+
+Este repositorio contiene el desarrollo completo de la app, utilizando tecnologías modernas y enfocadas en ofrecer una experiencia fluida tanto para el personal como para los administradores del comercio.
+
+---
+<!-- omit in toc -->
+## 📚 Índice
+- [🧑‍💻 Integrantes del Equipo](#-integrantes-del-equipo)
+- [📱 Tecnologías Utilizadas](#-tecnologías-utilizadas)
+- [📊 Funcionalidades](#-funcionalidades)
+- [📷 Imágenes](#-imágenes)
+- [📎 Otros](#-otros)
+
+---
+
+
+## 🧑‍💻 Integrantes del Equipo
+
+| Nombre          | Perfil de GitHub                                               | Rama de Desarrollo |
+| --------------- | -------------------------------------------------------------- | ------------------ |
+| Alejo Falcone   | [github.com/AleFalcone27](https://github.com/AleFalcone27)     | `ale-dev`          |
+| Agustin Mondani | [github.com/AgustinMondani](https://github.com/AgustinMondani) | `agus-dev`         |
+| Ignacio Fachado | [https://github.com/fachado](https://github.com/fachado)       | `ignacio-dev`      |
+
+
+---
+
+## 📱 Tecnologías Utilizadas
+
+![Ionic](https://img.shields.io/badge/Ionic-%233880FF.svg?style=for-the-badge&logo=Ionic&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![Angular](https://img.shields.io/badge/angular-%23DD0031.svg?style=for-the-badge&logo=angular&logoColor=white)
+
+---
+
+
+
+📅 Semana 1: 24/05 - 30/05
+
+| Responsable | Tarea               | Fecha de comienzo | Fecha de fin | Estado actual |
+| ----------- | ------------------- | ----------------- | ------------ | ------------- |
+| Alejo       | Inicializar README  | 29/06/25          |              | Listo 🟢       |
+| Alejo       | Set up del proyecto | 29/06/25          |              | Listo 🟢       |
+| Agustin     | Login               | 30/06/25          |              | En proceso 🟡  |
+| Ignacio     | Splash              | 30/06/25          |              | En proceso 🟡  |
+
+---
+
+📅 Semana 2: 31/05 - 06/06
+
+🔁 **Tareas del sprint anterior no completadas:** 
+
+| Responsable | Tarea                      | Fecha de comienzo | Fecha de fin | Estado actual |
+| ----------- | -------------------------- | ----------------- | ------------ | ------------- |
+| Alejo       | Alta de dueño / supervisor | -                 | -            | -             |
+| Alejo       | Alta de productos          | -                 | -            | -             |
+| Agustin     | Alta de empleados          | -                 | -            | -             |
+| Agustin     | Alta de clientes           | -                 |              | -             |
+| Ignacio     | Alta de productos          | -                 | -            | -             |
+| Ignacio     | Alta de Mesa               | -                 | -            | -             |
+
+---
+
+📅 Semana 3: 07/06 - 13/06
+
+🔁 **Tareas del sprint anterior no completadas:** 
+
+| Responsable | Tarea                   | Fecha de comienzo | Fecha de fin | Estado actual |
+| ----------- | ----------------------- | ----------------- | ------------ | ------------- |
+| Alejo       | QR de ingreso al local: | -                 | -            | -             |
+| Agustin     | QR de la mesa           | -                 | -            | -             |
+| Ignacio     | QR de propina           | -                 | -            | -             |
+
+---
+
+📅 Semana 4: 14/06 - 20/06
+
+🔁 **Tareas del sprint anterior no completadas:** 
+
+| Responsable | Tarea | Fecha de comienzo | Fecha de fin | Estado actual |
+| ----------- | ----- | ----------------- | ------------ | ------------- |
+|             |       | -                 | -            | -             |
+|             |       | -                 | -            | -             |
+|             |       | -                 | -            | -             |
+
+---
+📅 Semana 5 **PRESENTACION DE LOS REQUERIMIENTOS PARA EL SEGUNDO PARCIAL**: 21/06 - 27/06
+
+🔁 **Tareas del sprint anterior no completadas:** 
+| Responsable | Tarea | Fecha de comienzo | Fecha de fin | Estado actual |
+| ----------- | ----- | ----------------- | ------------ | ------------- |
+|             |       | -                 | -            | -             |
+|             |       | -                 | -            | -             |
+|             |       | -                 | -            | -             |
+
+
+
+---
+## 📊 Funcionalidades
+
+---
+
+## 📷 Imágenes
+
+---
+
+## 📎 Otros
+
+
+
+
+
 
