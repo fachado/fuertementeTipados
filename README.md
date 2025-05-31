@@ -43,10 +43,10 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnolog�
 
 | Responsable | Tarea               | Fecha de comienzo | Fecha de fin | Estado actual |
 | ----------- | ------------------- | ----------------- | ------------ | ------------- |
-| Alejo       | Inicializar README  | 29/06/25          |              | Listo 🟢       |
-| Alejo       | Set up del proyecto | 29/06/25          |              | Listo 🟢       |
-| Agustin     | Login               | 30/06/25          |              | En proceso 🟡  |
-| Ignacio     | Splash              | 30/06/25          |              | En proceso 🟡  |
+| Alejo       | Inicializar README  | 29/06/25          |31/06/25      | Listo 🟢       |
+| Alejo       | Set up del proyecto | 29/06/25          |31/06/25      | Listo 🟢       |
+| Agustin     | Login               | 30/06/25          |31/06/25      | Listo 🟢       |
+| Alejo       | Splash              | 30/06/25          |31/06/25      | Listo 🟢       | 
 
 ---
 
