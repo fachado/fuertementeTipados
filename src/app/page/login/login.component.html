@@ -1,0 +1,31 @@
+<header class="header">
+  <h1 class="title">INICIO</h1>
+</header>
+
+<main class="login-page">
+
+  <!-- Icono centrado -->
+  <div class="logo-container">
+    <img src="../../../assets/icon/favicon.svg" alt="Icono" class="login-logo" />
+  </div>
+
+
+  <section class="auth-card">
+    <h2 class="subtitle">EL BOCADO</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+      <input type="email" placeholder="Email" formControlName="correo" />
+      <input type="password" placeholder="Contraseña" formControlName="clave" />
+      <button type="submit">INGRESAR</button>
+    </form>
+    <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
+  </section>
+
+  <!-- Botones grandes fuera de la card -->
+  <section class="quick-access">
+    <button type="button" class="quick-btn" (click)="cargarUsuarioRapido('alfa@gmail.com', '12345678')">ALFA</button>
+    <button type="button" class="quick-btn" (click)="cargarUsuarioRapido('facha@gmail.com', '12345678')">FACHA</button>
+    <button type="button" class="quick-btn" (click)="cargarUsuarioRapido('agus@gmail.com', '12345678')">AGUS</button>
+  </section>
+
+</main>
