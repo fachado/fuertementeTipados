@@ -17,6 +17,10 @@ export const routes: Routes = [
   {
     path: 'splash',
     loadComponent: () => import('./page/splash/splash.page').then( m => m.SplashPage)
+  },  {
+    path: 'alta-cliente',
+    loadComponent: () => import('./page/alta-cliente/alta-cliente.page').then( m => m.AltaClientePage)
   }
+
 
 ]
