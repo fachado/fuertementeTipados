@@ -9,7 +9,7 @@
     overflow: hidden;
 
     .app-title {
-        font-size: 5rem;
+        font-size: 4rem;
         font-weight: bold;
         margin-top: 5dvh;
         color: var(--blanco);
@@ -23,8 +23,8 @@
     }
 
     .splash-logo {
-        width: 400px;
-        height: 400px;
+        width: 350px;
+        height: 350px;
         margin-bottom: 20px;
         animation: zoomIn 1s ease-in-out;
         z-index: 2;
@@ -55,8 +55,9 @@
     .name1,
     .name2,
     .name3 {
+        color: var(--blanco);
         font-weight: 400;
-        font-size: 3rem;
+        font-size: 2.5rem;
         opacity: 0;
         transform: translateY(20px);
         transition: opacity 1s ease, transform 1s ease;
