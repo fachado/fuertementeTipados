@@ -26,18 +26,22 @@ export class LoginComponent {
     });
   }
 
-  async onLogin() {
-    const { correo, clave } = this.loginForm.value;
-    const { error } = await this.auth.login(correo, clave);
-    if (error) {
-      this.mensaje = 'Credenciales incorrectas o usuario no existente.';
+async onLogin() {
+  const { correo, clave } = this.loginForm.value;
+  const { error } = await this.auth.login(correo, clave);
+
+  if (error) {
+    if (error.message === 'alta_false') {
+      this.mensaje = 'El usuario debe ser dado de alta por un supervisor.';
     } else {
-      this.mensaje = 'Login exitoso';
-      this.loginForm.reset();
-      this.mensaje = '';
-      this.router.navigate(['/home']);
+      this.mensaje = 'Credenciales incorrectas o usuario no existente.';
     }
+  } else {
+    this.mensaje = '';
+    this.loginForm.reset();
+    this.router.navigate(['/home']);
   }
+}
 
   cargarUsuarioRapido(correo: string, clave: string) {
     this.loginForm.patchValue({ correo, clave });

@@ -21,6 +21,8 @@
     <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
   </section>
 
+  <a routerLink="/alta-cliente" class="registro-link">¿Sos un cliente nuevo? Registrate</a>
+
 
   <!-- Botones grandes fuera de la card -->
   <div class="quick-access-grid">
@@ -47,7 +49,7 @@
     </div>
     <!-- 4 -->
     <div class="quick-access-item">
-      <ion-fab-button class="fab-rectangle" (click)="cargarUsuarioRapido('delta@gmail.com', '12345678')">
+      <ion-fab-button class="fab-rectangle" (click)="cargarUsuarioRapido('supervisor@gmail.com', '12345678')">
         <ion-icon name="help-circle-outline"></ion-icon>
       </ion-fab-button>
       <span class="fab-label">Supervisor</span>
