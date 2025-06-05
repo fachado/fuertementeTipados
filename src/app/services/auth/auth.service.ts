@@ -9,44 +9,46 @@ export class AuthService {
   supabase = createClient(environment.apiUrl, environment.publicAnonKey);
   constructor() { }
 
-  async login(email: string, password: string) {
-    // 1. Intentar login con email y password
-    const { data: authData, error: authError } = await this.supabase.auth.signInWithPassword({
-      email,
-      password
-    });
+async login(email: string, password: string) {
+  const { data: authData, error: authError } = await this.supabase.auth.signInWithPassword({
+    email,
+    password
+  });
 
-    if (authError) {
-      return { error: authError, user: null };
-    }
-
-    const userId = authData.user?.id;
-
-    console.log(userId);
-    if (!userId) {
-      return { error: new Error("No se pudo obtener el ID del usuario."), user: null };
-    }
-    const { data: usuarioData, error: usuarioError } = await this.supabase
-      .from("clientes")
-      .select("alta")
-      .eq("id", userId)
-      .single();
-
-
-    console.log("usuarioData:", usuarioData);
-
-    if (usuarioError) {
-      return { error: usuarioError, user: null };
-    }
-
-    if (!usuarioData || usuarioData.alta !== true) {
-      return { error: new Error("alta_false"), user: null };
-    }
-
-
-    // 3. Todo OK
-    return { error: null, user: authData.user };
+  if (authError) {
+    return { error: authError, user: null };
   }
+
+  const userId = authData.user?.id;
+  if (!userId) {
+    return { error: new Error("No se pudo obtener el ID del usuario."), user: null };
+  }
+
+  // Traemos info del cliente
+  const { data: usuarioData, error: usuarioError } = await this.supabase
+    .from("clientes")
+    .select("id, nombre, apellido, email, dni, edad, foto, alta, rol")
+    .eq("id", userId)
+    .single();
+
+  if (usuarioError) {
+    return { error: usuarioError, user: null };
+  }
+
+  if (!usuarioData || usuarioData.alta !== true) {
+    return { error: { message: "alta_false" }, user: null };
+  }
+
+  // Devolvemos datos combinados del auth y del cliente
+return {
+  error: null,
+  user: {
+    ...usuarioData,                 // primero los datos del cliente
+    id: userId,                     // id del auth
+    email: authData.user.email     // sobreescribimos email (si existía en usuarioData)
+  } 
+};
+}
 
   async register(email: string, password: string, username: string) {
     return await this.supabase.auth.signUp({
@@ -103,6 +105,20 @@ export class AuthService {
 
     return data;
   }
+
+  async getClientesPendientesDeAlta() {
+  const { data, error } = await this.supabase
+    .from("clientes")
+    .select("*")
+    .eq("alta", false);
+
+  if (error) {
+    console.error("Error al obtener clientes pendientes de alta:", error);
+    return [];
+  }
+
+  return data;
+}
 
   async logout() {
     return await this.supabase.auth.signOut();
