@@ -52,16 +52,17 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnolog�
 
 📅 Semana 2: 31/05 - 06/06
 
-🔁 **Tareas del sprint anterior no completadas:** 
+🔁 **Tareas del sprint anterior no completadas:** Todas las tareas fueron completadas a tiempo
 
-| Responsable | Tarea                      | Fecha de comienzo | Fecha de fin | Estado actual |
-| ----------- | -------------------------- | ----------------- | ------------ | ------------- |
-| Alejo       | Alta de dueño / supervisor | -                 | -            | -             |
-| Alejo       | Alta de productos          | -                 | -            | -             |
-| Agustin     | Alta de empleados          | -                 | -            | -             |
-| Agustin     | Alta de clientes           | -                 |              | -             |
-| Ignacio     | Alta de productos          | -                 | -            | -             |
-| Ignacio     | Alta de Mesa               | -                 | -            | -             |
+| Responsable | Tarea                                                   | Fecha de comienzo | Fecha de fin | Estado actual  | Scope      |
+|-------------|----------------------------------------------------------|-------------------|--------------|----------------|------------|
+| Alejo       | Alta nuevo cliente                                       | 02/06/25          | 04/06/25     | Listo 🟢        | Cliente    |
+| Alejo       | Lista de clientes pendientes de aprobación              | 04/06/25          | 05/06/25     | Listo 🟢        | Supervisor   |
+| Ignacio     | Spinner personalizado                                    | 03/06/25          | 07/06/25     | Listo 🟢        | General        |
+| Ignacio     | Sistema de alertas                                       | 03/06/25          | -            | En proceso 🟡   | General   |
+| Agustin     | Validación de campos en formulario   | -                 | -            | Pendiente 🔴    | Frontend   | Cliente
+| Agustin     | Sistema de Vibración                                     | -                 | -            | Pendiente 🔴    | General        |     
+
 
 ---
 
