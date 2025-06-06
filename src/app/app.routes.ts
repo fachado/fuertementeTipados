@@ -20,6 +20,14 @@ export const routes: Routes = [
   },  {
     path: 'alta-cliente',
     loadComponent: () => import('./page/alta-cliente/alta-cliente.page').then( m => m.AltaClientePage)
+  },
+  {
+    path: 'home-supervisor',
+    loadComponent: () => import('./page/supervisor/home-supervisor/home-supervisor.page').then( m => m.HomeSupervisorPage)
+  },
+  {
+    path: 'clientes-supervisor',
+    loadComponent: () => import('./page/supervisor/clientes-supervisor/clientes-supervisor.page').then( m => m.ClientesSupervisorPage)
   }
 
 
