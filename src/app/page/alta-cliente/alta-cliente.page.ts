@@ -9,6 +9,7 @@ import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { IonicModule } from '@ionic/angular';
 import { AuthService } from 'src/app/services/auth/auth.service';
 import { Router } from '@angular/router';
+import { UiService } from '../../services/ui.service';
 
 @Component({
   selector: 'app-alta-cliente',
@@ -22,7 +23,7 @@ export class AltaClientePage {
   mensaje = '';
   fotoPreview: string | null = null;
 
-  constructor(private fb: FormBuilder, private authService: AuthService, private router: Router) {
+  constructor(private fb: FormBuilder, private authService: AuthService, private router: Router,private ui: UiService) {
     this.registroForm = this.fb.group({
       nombre: ['', Validators.required],
       apellido: [''],
@@ -49,86 +50,99 @@ export class AltaClientePage {
     this.registroForm.patchValue({ foto: image.dataUrl });
   }
 
-  async onRegistrar() {
+async onRegistrar() {
+  if (this.esAnonimo) {
+    this.registroForm.patchValue({
+      apellido: '',
+      email: '',
+      contraseña: '',
+      repetirContraseña: '',
+      dni: '',
+      fechaNacimiento: '',
+      edad: '',
+    });
+  }
 
+  if (this.registroForm.invalid) {
+    this.mensaje = 'Por favor completá todos los campos obligatorios.';
+    this.ui.showToast(this.mensaje, 'custom-toast-warning', 1500);
+    return;
+  }
 
-
-    if (this.esAnonimo) {
-      this.registroForm.patchValue({
-        apellido: '',
-        email: '',
-        contraseña: '',
-        repetirContraseña: '',
-        dni: '',
-        fechaNacimiento: '',
-        edad: '',
-      });
+  if (!this.esAnonimo) {
+    const pass = this.registroForm.get('contraseña')?.value;
+    const repeatPass = this.registroForm.get('repetirContraseña')?.value;
+    if (pass !== repeatPass) {
+      this.mensaje = 'Las contraseñas no coinciden.';
+      this.ui.showToast(this.mensaje, 'custom-toast-warning', 1500);
+      return;
     }
+  }
 
+  const datosCliente = this.registroForm.value;
+  const { nombre, email, contraseña, foto } = datosCliente;
 
+  try {
+    // Mostrar spinner
+    this.ui.showLoading('Registrando usuario...');
 
-    if (this.registroForm.invalid) {
-      this.mensaje = 'Por favor completá todos los campos obligatorios.';
+    // 1. Crear usuario en Supabase Auth
+    const resultado = await this.authService.register(email, contraseña, nombre);
+
+    if (resultado.error) {
+      console.error('Error al registrar usuario:', resultado.error.message);
+      this.ui.showToast('No se pudo registrar el usuario.', 'custom-toast-warning', 1500);
+
+      // Ocultar spinner con delay
+      setTimeout(() => this.ui.hideLoading(), 1500);
       return;
     }
 
-    if (!this.esAnonimo) {
-      const pass = this.registroForm.get('contraseña')?.value;
-      const repeatPass = this.registroForm.get('repetirContraseña')?.value;
-      if (pass !== repeatPass) {
-        this.mensaje = 'Las contraseñas no coinciden.';
-        return;
+    const uid = resultado.data.user?.id;
+
+    // 2. Subir imagen de perfil (si existe)
+    let imageUrl: string | null = null;
+    if (foto) {
+      try {
+        const blobFoto = this.dataURLtoBlob(foto);
+        imageUrl = await this.authService.uploadUserImage(blobFoto, uid);
+      } catch (imgErr) {
+        console.warn('No se pudo subir la imagen:', imgErr);
       }
     }
 
-    const datosCliente = this.registroForm.value;
-    const { nombre, email, contraseña, foto } = datosCliente;
+    // 3. Crear cliente en la base de datos con el mismo UID
+    const cliente = {
+      id: uid,
+      nombre: datosCliente.nombre,
+      apellido: datosCliente.apellido,
+      email: datosCliente.email,
+      dni: datosCliente.dni,
+      edad: datosCliente.edad,
+      foto: imageUrl ?? undefined,
+      alta: 0,
+      rol: 'cliente'
+    };
 
-    try {
-      // 1. Crear usuario en Supabase Auth
-      const resultado = await this.authService.register(email, contraseña, nombre);
+    await this.authService.createCliente(cliente);
 
-      if (resultado.error) {
-        console.error('Error al registrar usuario:', resultado.error.message);
-        this.mensaje = 'No se pudo registrar el usuario.';
-        return;
-      }
+    this.registroForm.reset();
 
-      const uid = resultado.data.user?.id;
+    this.ui.showToast('Usuario registrado correctamente.', 'custom-toast-success', 1500);
 
-      // 2. Subir imagen de perfil (si existe)
-      let imageUrl: string | null = null;
-      if (foto) {
-        try {
-          const blobFoto = this.dataURLtoBlob(foto);
-          imageUrl = await this.authService.uploadUserImage(blobFoto, uid);
-        } catch (imgErr) {
-          console.warn('No se pudo subir la imagen:', imgErr);
-        }
-      }
-
-      // 3. Crear cliente en la base de datos con el mismo UID
-      const cliente = {
-        id: uid,
-        nombre: datosCliente.nombre,
-        apellido: datosCliente.apellido,
-        email: datosCliente.email,
-        dni: datosCliente.dni,
-        edad: datosCliente.edad,
-        foto: imageUrl ?? undefined, // ✅ fix aquí
-        alta: 0,
-        rol: 'cliente'
-      };
-
-      await this.authService.createCliente(cliente);
-
-      this.registroForm.reset();
+    // Ocultar spinner con delay y luego navegar
+    setTimeout(() => {
+      this.ui.hideLoading();
       this.router.navigate(['/login']);
-    } catch (err) {
-      console.error('Error general durante el registro:', err);
-      this.mensaje = 'Ocurrió un error durante el registro.';
-    }
+    }, 1500);
+
+  } catch (err) {
+    console.error('Error general durante el registro:', err);
+    this.ui.showToast('Ocurrió un error durante el registro.', 'custom-toast-warning', 1500);
+
+    setTimeout(() => this.ui.hideLoading(), 1500);
   }
+}
 
   dataURLtoBlob(dataUrl: string): Blob {
     const arr = dataUrl.split(',');

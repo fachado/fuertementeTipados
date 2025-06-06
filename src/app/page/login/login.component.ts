@@ -2,11 +2,11 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth/auth.service';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
+import { UiService } from '../../services/ui.service';
 
 @Component({
   standalone: true,
@@ -19,7 +19,7 @@ export class LoginComponent {
   loginForm: FormGroup;
   mensaje = '';
 
-  constructor(private fb: FormBuilder, private auth: AuthService, private router: Router) {
+  constructor(private fb: FormBuilder, private auth: AuthService, private router: Router,private ui: UiService) {
     this.loginForm = this.fb.group({
       correo: ['', [Validators.required, Validators.email]],
       clave: ['', Validators.required],
@@ -29,36 +29,58 @@ export class LoginComponent {
 async onLogin() {
   const { correo, clave } = this.loginForm.value;
 
-  const { error, user } = await this.auth.login(correo, clave);
+  // Mostrar spinner
+this.ui.showLoading('Iniciando sesion...');
 
-  if (error) {
-    if (error.message) {
-      this.mensaje = error.message;
-    } else {
-      this.mensaje = 'Credenciales incorrectas o usuario no existente.';
-    }
-    return;
-  }
+// Espera que termine el login
+const { error, user } = await this.auth.login(correo, clave);
+
+// Cierra el spinner manualmente
+
+
+if (error) {
+  setTimeout(async () => {
+  this.mensaje = 'Credenciales incorrectas o usuario no existente.';
+  this.ui.showToast(this.mensaje, 'custom-toast-warning');
+  await this.ui.hideLoading();
+}, 1000);
+
+
+  return;
+} else {
+  setTimeout(async () => {
+  this.mensaje = 'Inicio sesión correctamente.';
+  this.ui.showToast(this.mensaje, 'custom-toast-success');
+  await this.ui.hideLoading();
+
+  }, 1000);
+
+}
 
   this.mensaje = '';
   this.loginForm.reset();
 
   // Redirigir según el rol del usuario
-  console.log(user)
+  console.log(user);
   switch (user.rol) {
     case 'cliente':
       this.router.navigate(['/cliente']);
+
       break;
     case 'mozo':
       this.router.navigate(['/mozo']);
+
       break;
     case 'supervisor':
       this.router.navigate(['/home-supervisor']);
+
       break;
     default:
       this.router.navigate(['/home']);
+
   }
 }
+
 
 
   cargarUsuarioRapido(correo: string, clave: string) {
