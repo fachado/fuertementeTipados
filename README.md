@@ -104,6 +104,9 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnologÃ
 
 ---
 ## ðŸ“Š Funcionalidades
+- Registro de usuarios
+- Alta usuarios desde el perfil de supervisor
+
 
 ---
 
