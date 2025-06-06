@@ -62,6 +62,7 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnolog�
 | Ignacio     | Sistema de alertas                                       | 03/06/25          | -            | En proceso 🟡   | General   |
 | Agustin     | Validación de campos en formulario   | -                 | -            | Pendiente 🔴    | Frontend   | Cliente
 | Agustin     | Sistema de Vibración                                     | -                 | -            | Pendiente 🔴    | General        |     
+| No designado | Registro rapido con QR                                  | -                 | -            | Pendiente 🔴    | General        |     
 
 
 ---
