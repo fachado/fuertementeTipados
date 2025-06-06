@@ -116,7 +116,7 @@ export class AltaClientePage {
         dni: datosCliente.dni,
         edad: datosCliente.edad,
         foto: imageUrl ?? undefined, // ✅ fix aquí
-        alta: false,
+        alta: 0,
         rol: 'cliente'
       };
 
