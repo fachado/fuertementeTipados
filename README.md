@@ -59,8 +59,9 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnolog�
 | Alejo       | Alta nuevo cliente                                       | 02/06/25          | 04/06/25     | Listo 🟢        | Cliente    |
 | Alejo       | Lista de clientes pendientes de aprobación              | 04/06/25          | 05/06/25     | Listo 🟢        | Supervisor   |
 | Ignacio     | Spinner personalizado                                    | 03/06/25          | 07/06/25     | Listo 🟢        | General        |
-| Ignacio     | Sistema de alertas                                       | 03/06/25          | -            | En proceso 🟡   | General   |
-| Agustin     | Validación de campos en formulario   | -                 | -            | Pendiente 🔴    | Frontend   | Cliente
+| Ignacio     | Sistema de alertas                                       | 03/06/25          | 07/06/25            | Listo 🟢   | General   |
+| Agustin     | Componente volver   | 06/06/25                 | 06/06/25            |  Listo 🟢    | General   |
+| Agustin     | Componente cerrrar    |06/06/25                  |  06/06/25             | Listo 🟢    | General  |
 | Agustin     | Sistema de Vibración                                     | -                 | -            | Pendiente 🔴    | General        |     
 | No designado | Registro rapido con QR                                  | -                 | -            | Pendiente 🔴    | General        |     
 
