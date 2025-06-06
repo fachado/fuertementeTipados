@@ -32,8 +32,8 @@ async onLogin() {
   const { error, user } = await this.auth.login(correo, clave);
 
   if (error) {
-    if (error.message === 'alta_false') {
-      this.mensaje = 'El usuario debe ser dado de alta por un supervisor.';
+    if (error.message) {
+      this.mensaje = error.message;
     } else {
       this.mensaje = 'Credenciales incorrectas o usuario no existente.';
     }
