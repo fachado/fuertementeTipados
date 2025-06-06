@@ -109,6 +109,8 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnolog�
 
 ## 📷 Imágenes
 
+![El Bocado - Gestión Gastronómica](assets/icon-only.png)
+
 ---
 
 ## 📎 Otros
