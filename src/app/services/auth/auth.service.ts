@@ -9,46 +9,55 @@ export class AuthService {
   supabase = createClient(environment.apiUrl, environment.publicAnonKey);
   constructor() { }
 
-async login(email: string, password: string) {
-  const { data: authData, error: authError } = await this.supabase.auth.signInWithPassword({
-    email,
-    password
-  });
+  async login(email: string, password: string) {
+    const { data: authData, error: authError } = await this.supabase.auth.signInWithPassword({
+      email,
+      password
+    });
 
-  if (authError) {
-    return { error: authError, user: null };
+    if (authError) {
+      return { error: authError, user: null };
+    }
+
+    const userId = authData.user?.id;
+    if (!userId) {
+      return { error: new Error("No se pudo obtener el ID del usuario."), user: null };
+    }
+
+    // Traemos info del cliente
+    const { data: usuarioData, error: usuarioError } = await this.supabase
+      .from("clientes")
+      .select("id, nombre, apellido, email, dni, edad, foto, alta, rol")
+      .eq("id", userId)
+      .single();
+
+    if (usuarioError) {
+      return { error: usuarioError, user: null };
+    }
+
+    if (!usuarioData) {
+      return { error: { message: "Usuario no encontrado." }, user: null };
+    }
+
+    if (usuarioData.alta === 2) {
+      return { error: { message: "La petición de registro fue denegada por un supervisor." }, user: null };
+    }
+
+    if (usuarioData.alta !== 1) {
+      return { error: { message: "alta_false" }, user: null };
+    }
+
+    // Devolvemos datos combinados del auth y del cliente
+    return {
+      error: null,
+      user: {
+        ...usuarioData,
+        id: userId,
+        email: authData.user.email
+      }
+    };
   }
 
-  const userId = authData.user?.id;
-  if (!userId) {
-    return { error: new Error("No se pudo obtener el ID del usuario."), user: null };
-  }
-
-  // Traemos info del cliente
-  const { data: usuarioData, error: usuarioError } = await this.supabase
-    .from("clientes")
-    .select("id, nombre, apellido, email, dni, edad, foto, alta, rol")
-    .eq("id", userId)
-    .single();
-
-  if (usuarioError) {
-    return { error: usuarioError, user: null };
-  }
-
-  if (!usuarioData || usuarioData.alta !== true) {
-    return { error: { message: "alta_false" }, user: null };
-  }
-
-  // Devolvemos datos combinados del auth y del cliente
-return {
-  error: null,
-  user: {
-    ...usuarioData,                 // primero los datos del cliente
-    id: userId,                     // id del auth
-    email: authData.user.email     // sobreescribimos email (si existía en usuarioData)
-  } 
-};
-}
 
   async register(email: string, password: string, username: string) {
     return await this.supabase.auth.signUp({
@@ -91,7 +100,7 @@ return {
     dni?: string;
     edad?: number;
     foto?: string;
-    alta: boolean;
+    alta: number;
     rol: string;
   }) {
     const { data, error } = await this.supabase
@@ -107,18 +116,18 @@ return {
   }
 
   async getClientesPendientesDeAlta() {
-  const { data, error } = await this.supabase
-    .from("clientes")
-    .select("*")
-    .eq("alta", false);
+    const { data, error } = await this.supabase
+      .from("clientes")
+      .select("*")
+      .eq("alta", 0);
 
-  if (error) {
-    console.error("Error al obtener clientes pendientes de alta:", error);
-    return [];
+    if (error) {
+      console.error("Error al obtener clientes pendientes de alta:", error);
+      return [];
+    }
+
+    return data;
   }
-
-  return data;
-}
 
   async logout() {
     return await this.supabase.auth.signOut();
@@ -134,4 +143,34 @@ return {
     console.log('Usuario completo:', data.user);
     return data.user?.user_metadata?.['username'] || null;
   }
+
+  async rechazarCliente(clienteId: string) {
+    // 1. Modificar el campo 'alta' a false en la tabla 'clientes'
+    const { error: updateError } = await this.supabase
+      .from("clientes")
+      .update({ alta: 2 })
+      .eq("id", clienteId);
+
+    if (updateError) {
+      console.error("Error al desactivar cliente:", updateError.message);
+      throw updateError;
+    }
+
+    return true;
+  }
+
+  async aceptarCliente(clienteId: string) {
+    const { error: updateError } = await this.supabase
+      .from("clientes")
+      .update({ alta: 1 })
+      .eq("id", clienteId);
+
+    if (updateError) {
+      console.error("Error al aceptar cliente:", updateError.message);
+      throw updateError;
+    }
+
+    return true;
+  }
+
 }
