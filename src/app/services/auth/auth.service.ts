@@ -10,7 +10,6 @@ export class AuthService {
   constructor() { }
 
   async login(email: string, password: string) {
-    // 1. Intentar login con email y password
     const { data: authData, error: authError } = await this.supabase.auth.signInWithPassword({
       email,
       password
@@ -21,32 +20,44 @@ export class AuthService {
     }
 
     const userId = authData.user?.id;
-
-    console.log(userId);
     if (!userId) {
       return { error: new Error("No se pudo obtener el ID del usuario."), user: null };
     }
+
+    // Traemos info del cliente
     const { data: usuarioData, error: usuarioError } = await this.supabase
       .from("clientes")
-      .select("alta")
+      .select("id, nombre, apellido, email, dni, edad, foto, alta, rol")
       .eq("id", userId)
       .single();
-
-
-    console.log("usuarioData:", usuarioData);
 
     if (usuarioError) {
       return { error: usuarioError, user: null };
     }
 
-    if (!usuarioData || usuarioData.alta !== true) {
-      return { error: new Error("alta_false"), user: null };
+    if (!usuarioData) {
+      return { error: { message: "Usuario no encontrado." }, user: null };
     }
 
+    if (usuarioData.alta === 2) {
+      return { error: { message: "La petición de registro fue denegada por un supervisor." }, user: null };
+    }
 
-    // 3. Todo OK
-    return { error: null, user: authData.user };
+    if (usuarioData.alta !== 1) {
+      return { error: { message: "alta_false" }, user: null };
+    }
+
+    // Devolvemos datos combinados del auth y del cliente
+    return {
+      error: null,
+      user: {
+        ...usuarioData,
+        id: userId,
+        email: authData.user.email
+      }
+    };
   }
+
 
   async register(email: string, password: string, username: string) {
     return await this.supabase.auth.signUp({
@@ -89,7 +100,7 @@ export class AuthService {
     dni?: string;
     edad?: number;
     foto?: string;
-    alta: boolean;
+    alta: number;
     rol: string;
   }) {
     const { data, error } = await this.supabase
@@ -99,6 +110,20 @@ export class AuthService {
     if (error) {
       console.error('Error al crear cliente:', error.message);
       throw error;
+    }
+
+    return data;
+  }
+
+  async getClientesPendientesDeAlta() {
+    const { data, error } = await this.supabase
+      .from("clientes")
+      .select("*")
+      .eq("alta", 0);
+
+    if (error) {
+      console.error("Error al obtener clientes pendientes de alta:", error);
+      return [];
     }
 
     return data;
@@ -118,4 +143,34 @@ export class AuthService {
     console.log('Usuario completo:', data.user);
     return data.user?.user_metadata?.['username'] || null;
   }
+
+  async rechazarCliente(clienteId: string) {
+    // 1. Modificar el campo 'alta' a false en la tabla 'clientes'
+    const { error: updateError } = await this.supabase
+      .from("clientes")
+      .update({ alta: 2 })
+      .eq("id", clienteId);
+
+    if (updateError) {
+      console.error("Error al desactivar cliente:", updateError.message);
+      throw updateError;
+    }
+
+    return true;
+  }
+
+  async aceptarCliente(clienteId: string) {
+    const { error: updateError } = await this.supabase
+      .from("clientes")
+      .update({ alta: 1 })
+      .eq("id", clienteId);
+
+    if (updateError) {
+      console.error("Error al aceptar cliente:", updateError.message);
+      throw updateError;
+    }
+
+    return true;
+  }
+
 }
