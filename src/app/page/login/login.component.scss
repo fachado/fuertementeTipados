@@ -38,8 +38,8 @@ body, html {
 }
 
 .login-logo {
-  width: 150px;
-  height: 150px;
+  width: 110px;
+  height: 110px;
   object-fit: contain;
 }
 
@@ -240,6 +240,10 @@ ion-fab-button.fab-rectangle {
     width: 100%;
     margin-bottom: 12px;
   }
+}
+
+ion-button{
+   --background: var(--naranja);
 }
 
 @keyframes girarLento {

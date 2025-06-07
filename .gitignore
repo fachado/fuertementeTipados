@@ -23,6 +23,9 @@ log.txt
 /platforms
 /plugins
 
+# Andorid
+/android
+
 # Compiled output
 /dist
 /tmp
@@ -68,3 +71,6 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Src
+src/assets/icons
