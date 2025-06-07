@@ -75,8 +75,8 @@ if (error) {
       this.router.navigate(['/home-supervisor']);
 
       break;
-    default:
-      this.router.navigate(['/home']);
+  case 'maitre':
+      this.router.navigate(['/home-maitre']);
 
   }
 }
