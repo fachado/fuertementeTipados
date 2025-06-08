@@ -23,18 +23,24 @@ export class ClientesSupervisorPage implements OnInit {
     console.log(this.clientesPendientes);
   }
 
-  navTo(path:string){
+  navTo(path: string) {
     this.router.navigate([path]);
   }
 
-  aceptarCliente(cliente: any) {
-  console.log('Aceptar cliente:', cliente);
-  this.authService.aceptarCliente(cliente['id']);
-}
+  async aceptarCliente(cliente: any) {
+    // Llamar spinner
+    this.authService.aceptarCliente(cliente['id']);
+    await this.recargarClientesPendientes()
+  }
 
-rechazarCliente(cliente: any) {
-  console.log('Cancelar cliente:', cliente);
-  this.authService.rechazarCliente(cliente['id']);
-}
+  async rechazarCliente(cliente: any) {
+    // Llamar spinner
+    this.authService.rechazarCliente(cliente['id']);
+    await this.recargarClientesPendientes()
+  }
+
+  private async recargarClientesPendientes() {
+    this.clientesPendientes = await this.authService.getClientesPendientesDeAlta();
+  }
 
 }
