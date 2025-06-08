@@ -29,7 +29,8 @@
   flex-direction: column;
   gap: 1.5rem;
   width: 90%;
-  max-width: 600px; /* aumenté para tarjeta más ancha */
+  max-width: 600px;
+  /* aumenté para tarjeta más ancha */
   margin: 0 auto;
 }
 
@@ -42,8 +43,12 @@
   font-size: 1.3rem;
   display: flex;
   flex-direction: column;
-  align-items: center;  /* centra horizontalmente */
-  text-align: center;   /* centra texto */
+  align-items: center;
+  /* centra horizontalmente */
+  text-align: center;
+  /* centra texto */
+  box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.16),
+    0px 3px 6px rgba(0, 0, 0, 0.23);
 }
 
 /* Ajustar título dentro de la tarjeta */
@@ -106,7 +111,8 @@
 
 /* Botón cancelar (rojo) */
 .cancel-btn {
-  --background: var(--rojo); /* rojo */
+  --background: var(--rojo);
+  /* rojo */
   --color: white;
   font-weight: 700;
   font-size: 1.1rem;
