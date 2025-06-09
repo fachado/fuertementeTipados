@@ -17,7 +17,8 @@ export const routes: Routes = [
   {
     path: 'splash',
     loadComponent: () => import('./page/splash/splash.page').then( m => m.SplashPage)
-  },  {
+  },
+  {
     path: 'alta-cliente',
     loadComponent: () => import('./page/alta-cliente/alta-cliente.page').then( m => m.AltaClientePage)
   },
@@ -32,6 +33,14 @@ export const routes: Routes = [
   {
     path: 'home-maitre',
     loadComponent: () => import('./page/maitre/home-maitre/home-maitre.page').then( m => m.HomeMaitrePage)
+  },
+  {
+    path: 'lista-de-espera-maitre',
+    loadComponent: () => import('./page/maitre/lista-de-espera-maitre/lista-de-espera-maitre.page').then( m => m.ListaDeEsperaMaitrePage)
+  },
+  {
+    path: 'asignar-mesa-maitre/:id',
+    loadComponent: () => import('./page/maitre/asignar-mesa-maitre/asignar-mesa-maitre.page').then( m => m.AsignarMesaMaitrePage)
   }
 
 
