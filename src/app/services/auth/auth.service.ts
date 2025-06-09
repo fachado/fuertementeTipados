@@ -173,4 +173,17 @@ export class AuthService {
     return true;
   }
 
+    async getListaDeEspera() {
+    const { data, error } = await this.supabase
+      .from("lista_de_espera")
+      .select("*,cliente:cliente_id(*)") // alias:columna_relacionada(*)
+      .eq("estado", 0);
+
+    if (error) {
+      console.error("Error al obtener clientes en lista de espera:", error);
+      return [];
+    }
+    return data;
+  }
+
 }
