@@ -1,22 +1,31 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonButton } from '@ionic/angular/standalone';
+import { IonButton, IonIcon } from '@ionic/angular/standalone';
+import { AuthService } from 'src/app/services/auth/auth.service';
+import { Router } from '@angular/router';
+import { Cliente } from 'src/app/models';
 
 @Component({
   selector: 'app-home-maitre',
   templateUrl: './home-maitre.page.html',
   styleUrls: ['./home-maitre.page.scss'],
   standalone: true,
-  imports: [IonButton, IonCardContent, IonCardTitle, IonCardHeader, IonCard, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
+  imports: [IonIcon, IonButton, CommonModule, FormsModule]
 })
 export class HomeMaitrePage implements OnInit {
 
-  clientesPendientes: any[] = [];
+  constructor(private authService: AuthService, private router: Router) { }
 
-  constructor() { }
-
-  ngOnInit() {
+  async ngOnInit() {
   }
 
+  CerrarCesion() {
+    this.authService.logout();
+    this.navTo('/login')
+  }
+
+  navTo(path: string) {
+    this.router.navigate([path]);
+  }
 }
