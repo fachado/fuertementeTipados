@@ -23,7 +23,9 @@ export class AppComponent {
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
         const rutaActual = event.urlAfterRedirects;
-        this.showNavbar = !(rutaActual === '/login' || rutaActual === '/splash' || rutaActual === '/home-supervisor' || rutaActual === '/alta-cliente');
+        this.showNavbar = !(rutaActual === '/login' || rutaActual === '/splash' || rutaActual === '/home-supervisor' || rutaActual === '/alta-cliente'
+          || rutaActual === '/home-maitre' || rutaActual === '/home-cliente'
+        );
       });
   }
   
