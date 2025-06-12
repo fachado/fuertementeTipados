@@ -1,0 +1,79 @@
+// Types
+
+export type Cliente = {
+    id: string | undefined
+    email: string;
+    nombre: string;
+    apellido: string
+    dni: string;
+    edad: number;
+    foto: string;
+    rol: Role;
+    estado: Estado;
+}
+
+// Chekear creacion de usuario anonimo
+export type ClienteAnonimo = {
+    id: string | undefined
+    email: string;
+    dni: string;
+    edad: number;
+    foto: string;
+    rol: Role;
+}
+
+export type ListaDeEspera = {
+    cliente: Cliente;
+    estado: Estado;
+}
+
+export type Mesa = {
+    id: | undefined;
+    numero: number;
+    descripcion: string;
+    capacidad: number;
+    estado: EstadoMesas;
+    aptaBebes: boolean;
+    ubicacion: UbicacionMesa;
+}
+
+export type ClienteMesa = {
+    cliente_id: string | undefined;
+    mesa_id: string | undefined;
+    estado: EstadoListaDeEspera;
+}
+
+// Enums
+
+export enum Role {
+    Cliente = 'cliente',
+    ClienteAnonimo = 'clienteAnonimo',
+    Supervisor = 'supervisor',
+    Maiter = 'maitre',
+    Mozo = 'mozo',
+    Bartender = 'bartender',
+    Cocinero = 'cocinero',
+}
+
+export enum Estado {
+    Pendiente = 0,
+    Aceptado = 1,
+    Rechazado = 2
+}
+
+export enum EstadoMesas {
+    Libre = 0,
+    Ocupada = 1,
+    NoDisponible = 2,
+}
+
+export enum UbicacionMesa {
+    Salon = "Salon",
+    Patio = "Patio",
+}
+
+export enum EstadoListaDeEspera {
+    Esperando = 0,
+    Asginado = 1,
+    Sentado = 2
+}

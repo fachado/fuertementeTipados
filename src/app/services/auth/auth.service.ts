@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment.prod';
 import { createClient } from '@supabase/supabase-js';
+import { Cliente, Mesa, ClienteMesa, Estado, EstadoMesas, EstadoListaDeEspera } from 'src/app/models';
 
 @Injectable({
   providedIn: 'root'
@@ -171,6 +172,135 @@ export class AuthService {
     }
 
     return true;
+  }
+
+  async getListaDeEspera() {
+    // 1. Traer los IDs de clientes asignados a mesas
+    const { data: clientesAsignados, error: errorAsignados } = await this.supabase
+      .from("mesas_clientes")
+      .select("cliente_id");
+
+    if (errorAsignados) {
+      console.error("Error al obtener clientes asignados:", errorAsignados);
+      return [];
+    }
+
+    const idsAsignados = clientesAsignados.map(item => item.cliente_id);
+
+    // 2. Consultar lista de espera y excluir los IDs
+    let query = this.supabase
+      .from("lista_de_espera")
+      .select("*, cliente:cliente_id(*)")
+      .eq("estado", 0);
+
+    // Solo aplicamos el filtro si hay IDs a excluir
+    if (idsAsignados.length > 0) {
+      query = query.not("cliente_id", "in", `(${idsAsignados.join(",")})`);
+    }
+
+    const { data, error } = await query;
+
+    if (error) {
+      console.error("Error al obtener clientes en lista de espera:", error);
+      return [];
+    }
+
+    return data;
+  }
+
+  async estaEnListaDeEspera(clienteId: string): Promise<boolean> {
+    const { data, error } = await this.supabase
+      .from("lista_de_espera")
+      .select("id")
+      .eq("cliente_id", clienteId)
+      .eq("estado", EstadoListaDeEspera.Esperando) // Solo los que están realmente en espera
+      .maybeSingle();
+
+    if (error) {
+      console.error("Error al verificar si el cliente está en la lista de espera:", error);
+      return false;
+    }
+
+    return !!data;
+  }
+
+    async estaSentadoEnMesa(clienteId: string): Promise<boolean> {
+    const { data, error } = await this.supabase
+      .from("lista_de_espera")
+      .select("id")
+      .eq("cliente_id", clienteId)
+      .eq("estado", EstadoListaDeEspera.Sentado) 
+      .maybeSingle();
+
+    if (error) {
+      console.error("Error al verificar si el cliente está sentado en mesa:", error);
+      return false;
+    }
+
+    return !!data;
+  }
+
+    async estaAsignadoAUnaMesa(clienteId: string): Promise<boolean> {
+    const { data, error } = await this.supabase
+      .from("lista_de_espera")
+      .select("id")
+      .eq("cliente_id", clienteId)
+      .eq("estado", EstadoListaDeEspera.Asginado) 
+      .maybeSingle();
+
+    if (error) {
+      console.error("Error al verificar si el cliente está sentado en mesa:", error);
+      return false;
+    }
+
+    return !!data;
+  }
+
+
+  async getMesas(): Promise<Mesa[] | null> {
+    const { data, error } = await this.supabase
+      .from('mesas')
+      .select("*")
+
+    if (error) {
+      console.error("Error al obtener mesas:", error);
+      return null;
+    }
+    return data as Mesa[];
+  }
+
+  async getClienteById(id: string | undefined): Promise<Cliente | null> {
+    if (!id) return null;
+    const { data, error } = await this.supabase
+      .from("clientes")
+      .select("*")
+      .eq("id", id)
+      .single();
+
+    if (error) {
+      console.error("Error al obtener cliente", error);
+      return null;
+    }
+    return data as Cliente;
+  }
+
+  async asignarClienteAMesa(cliente: Cliente, mesa: Mesa) {
+
+    let clienteMesa: ClienteMesa = {
+      cliente_id: cliente.id,
+      mesa_id: mesa.id,
+      estado: EstadoListaDeEspera.Asginado
+    }
+
+    const { data, error } = await this.supabase
+      .from('mesas_clientes')
+      .insert([clienteMesa]);
+
+    await this.supabase
+      .from('mesas')
+      .update(EstadoMesas.Ocupada)
+      .eq("id", clienteMesa.mesa_id)
+
   }
 
 }

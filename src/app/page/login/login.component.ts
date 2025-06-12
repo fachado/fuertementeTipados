@@ -64,7 +64,7 @@ if (error) {
   console.log(user);
   switch (user.rol) {
     case 'cliente':
-      this.router.navigate(['/cliente']);
+      this.router.navigate(['/home-cliente']);
 
       break;
     case 'mozo':
