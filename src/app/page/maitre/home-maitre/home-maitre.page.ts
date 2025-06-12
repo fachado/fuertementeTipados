@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { IonButton, IonIcon } from '@ionic/angular/standalone';
 import { AuthService } from 'src/app/services/auth/auth.service';
 import { Router } from '@angular/router';
-import { Cliente } from 'src/app/models';
 
 @Component({
   selector: 'app-home-maitre',
