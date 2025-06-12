@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment.prod';
 import { createClient } from '@supabase/supabase-js';
-import { Cliente, Mesa, ClienteMesa, Estado, EstadoMesas } from 'src/app/models';
+import { Cliente, Mesa, ClienteMesa, Estado, EstadoMesas, EstadoListaDeEspera } from 'src/app/models';
 
 @Injectable({
   providedIn: 'root'
@@ -208,6 +208,55 @@ export class AuthService {
     return data;
   }
 
+  async estaEnListaDeEspera(clienteId: string): Promise<boolean> {
+    const { data, error } = await this.supabase
+      .from("lista_de_espera")
+      .select("id")
+      .eq("cliente_id", clienteId)
+      .eq("estado", EstadoListaDeEspera.Esperando) // Solo los que están realmente en espera
+      .maybeSingle();
+
+    if (error) {
+      console.error("Error al verificar si el cliente está en la lista de espera:", error);
+      return false;
+    }
+
+    return !!data;
+  }
+
+    async estaSentadoEnMesa(clienteId: string): Promise<boolean> {
+    const { data, error } = await this.supabase
+      .from("lista_de_espera")
+      .select("id")
+      .eq("cliente_id", clienteId)
+      .eq("estado", EstadoListaDeEspera.Sentado) 
+      .maybeSingle();
+
+    if (error) {
+      console.error("Error al verificar si el cliente está sentado en mesa:", error);
+      return false;
+    }
+
+    return !!data;
+  }
+
+    async estaAsignadoAUnaMesa(clienteId: string): Promise<boolean> {
+    const { data, error } = await this.supabase
+      .from("lista_de_espera")
+      .select("id")
+      .eq("cliente_id", clienteId)
+      .eq("estado", EstadoListaDeEspera.Asginado) 
+      .maybeSingle();
+
+    if (error) {
+      console.error("Error al verificar si el cliente está sentado en mesa:", error);
+      return false;
+    }
+
+    return !!data;
+  }
+
+
   async getMesas(): Promise<Mesa[] | null> {
     const { data, error } = await this.supabase
       .from('mesas')
@@ -237,11 +286,10 @@ export class AuthService {
 
   async asignarClienteAMesa(cliente: Cliente, mesa: Mesa) {
 
-    console.log(cliente)
-
     let clienteMesa: ClienteMesa = {
       cliente_id: cliente.id,
       mesa_id: mesa.id,
+      estado: EstadoListaDeEspera.Asginado
     }
 
     const { data, error } = await this.supabase
