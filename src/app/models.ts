@@ -39,7 +39,8 @@ export type Mesa = {
 
 export type ClienteMesa = {
     cliente_id: string | undefined;
-    mesa_id: string | undefined
+    mesa_id: string | undefined;
+    estado: EstadoListaDeEspera;
 }
 
 // Enums
@@ -68,5 +69,11 @@ export enum EstadoMesas {
 
 export enum UbicacionMesa {
     Salon = "Salon",
-    Patio = "Patio"
+    Patio = "Patio",
+}
+
+export enum EstadoListaDeEspera {
+    Esperando = 0,
+    Asginado = 1,
+    Sentado = 2
 }
