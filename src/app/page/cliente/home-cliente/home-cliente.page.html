@@ -15,21 +15,12 @@
 
   <!-- Contenedor de botones -->
   <div class="button-list-container">
-      <ion-button 
-    expand="block" 
-    class="full-button" 
-    [disabled]="!showEncuesta">
-    ESCANEAR
-  </ion-button>
+
     <!-- Boton que tiene que abrir la camara para todas las interacciones con los qrs -->
-    <ion-button expand="block" class="full-button">ESCANEAR</ion-button> 
-       <ion-button 
-    expand="block" 
-    class="full-button" 
-    (click)="navTo('/cliente-menu')" 
-    [disabled]="!showMenu">
-    VER MENÚ
-  </ion-button>
+    <ion-button expand="block" class="full-button">ESCANEAR</ion-button>
+    <ion-button expand="block" class="full-button" [disabled]="!(showEncuesta || showMenu || estaEnListaDeEspera)">ENCUESTAS</ion-button>
+    <ion-button expand="block" class="full-button" (click)="navTo('/cliente-menu')" [disabled]="!showMenu">VER
+      MENÚ</ion-button>
     <ion-button expand="block" class="full-button">PRÓXIMAMENTE</ion-button>
   </div>
 </main>
