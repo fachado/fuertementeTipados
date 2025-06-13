@@ -41,6 +41,10 @@ export const routes: Routes = [
   {
     path: 'asignar-mesa-maitre/:id',
     loadComponent: () => import('./page/maitre/asignar-mesa-maitre/asignar-mesa-maitre.page').then( m => m.AsignarMesaMaitrePage)
+  },
+  {
+    path: 'home-cliente',
+    loadComponent: () => import('./page/cliente/home-cliente/home-cliente.page').then( m => m.HomeClientePage)
   }
 
 
