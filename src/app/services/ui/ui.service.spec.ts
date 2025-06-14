@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { UiService } from './ui.service';
+import { UiService } from '../ui/ui.service';
 
 describe('UiService', () => {
   let service: UiService;

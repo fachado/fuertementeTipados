@@ -9,7 +9,7 @@ import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { IonicModule } from '@ionic/angular';
 import { AuthService } from 'src/app/services/auth/auth.service';
 import { Router } from '@angular/router';
-import { UiService } from '../../services/ui.service';
+import { UiService } from '../../services/ui/ui.service';
 
 @Component({
   selector: 'app-alta-cliente',
