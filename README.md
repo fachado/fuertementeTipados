@@ -83,7 +83,8 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnolog�
 | Agustin      | Home Clientes                                                        | 11/6/25           | 12/6/25      | Listo 🟢       | Cliente          |
 | Agustin      | Deshabilitar botones de menú y encuestas segun el estado del cliente | 11/6/25           | 12/6/25      | Listo 🟢       | Cliente          |
 | Agustin      | Chat Mozos-Cliente                                                   | 11/6/25           | 12/6/25      | Listo 🟢       | Mozo y Cliente   |
-| Ignacio      | Fix Spinner y Toasts                                                 | 11/6/25           | 12/6/25      | Listo 🟢       | General          |
+| Ignacio      | Fix Spinner                                                 | 11/6/25           | 12/6/25      | Listo 🟢       | General          |
+| Ignacio      | Fix Toasts                                                 | -           | -      | Listo 🟢       | General          |
 | Ignacio      | Registro rapido con QR                                               | -                 | -            | -             | General          |
 | Alejo        | Menú                                                                 | -                 | -            | -             | Cliente          |
 | No designado | QR de ingreso al local:                                              | -                 | -            | -             | Cliente y Maitre |
