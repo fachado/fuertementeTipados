@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment.prod';
 import { createClient } from '@supabase/supabase-js';
-import { Cliente, Mesa, ClienteMesa, Estado, EstadoMesas, EstadoListaDeEspera } from 'src/app/models';
+import { Cliente, Mesa, ClienteMesa, Estado, EstadoMesas, EstadoListaDeEspera, ListaDeEspera } from 'src/app/models';
 
 @Injectable({
   providedIn: 'root'
@@ -207,6 +207,27 @@ export class AuthService {
 
     return data;
   }
+
+async ingresarEnListaDeEspera() {
+  const { data: sessionData } = await this.supabase.auth.getUser();
+  const userId = sessionData.user?.id;
+
+  const listaDeEspera = {
+    cliente_id: userId,
+    estado: EstadoListaDeEspera.Esperando
+  };
+
+  const { data, error } = await this.supabase
+    .from('lista_de_espera')
+    .insert([listaDeEspera]);
+
+  if (error) {
+    console.error('Error al insertar en lista de espera:', error);
+    return { error };
+  }
+
+  return { data };
+}
 
   async estaEnListaDeEspera(clienteId: string): Promise<boolean> {
     const { data, error } = await this.supabase
