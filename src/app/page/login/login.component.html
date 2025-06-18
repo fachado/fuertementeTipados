@@ -67,5 +67,9 @@
     <span class="fab-label">Maitre</span>
   </div>
 </div>
+<div *ngIf="isLoading" class="custom-spinner">
+  <img src="../../../assets/icon/favicon.svg" alt="Cargando..." />
+</div>
+<app-custom-toast #toast></app-custom-toast>
 
 </main>

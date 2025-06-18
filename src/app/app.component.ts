@@ -1,23 +1,29 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
 import { VolverComponent } from './components/volver/volver.component';
 import { Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { CustomToastComponent } from './components/custom-toast/custom-toast.component';
 
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
-  imports: [IonApp, IonRouterOutlet, VolverComponent,CommonModule],
+  imports: [IonApp, IonRouterOutlet, VolverComponent,CommonModule,CustomToastComponent],
 })
 export class AppComponent {
+@ViewChild('toast') toast!: CustomToastComponent;
 
   showNavbar!: boolean;
   showLogOut!: boolean;
+public static instance: AppComponent;
 
-  constructor(private router: Router) { }
-
+  constructor(private router: Router) {   AppComponent.instance = this;
+}
+ngAfterViewInit() {
+  AppComponent.instance = this;
+}
   ngOnInit(): void {
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))

@@ -7,83 +7,103 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
 import { UiService } from '../../services/ui/ui.service';
-
+import { CustomToastComponent } from '../../components/custom-toast/custom-toast.component';
+import { ViewChild } from '@angular/core';
+import { AppComponent } from 'src/app/app.component';
 @Component({
   standalone: true,
   selector: 'app-login',
-  imports: [IonicModule, CommonModule, ReactiveFormsModule, RouterModule, FormsModule],
+  imports: [IonicModule, CommonModule, ReactiveFormsModule, RouterModule, FormsModule,CustomToastComponent,FormsModule],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent {
   loginForm: FormGroup;
   mensaje = '';
+isLoading = false;
+  @ViewChild('toast')
+  toast: CustomToastComponent = new CustomToastComponent;
 
   constructor(private fb: FormBuilder, private auth: AuthService, private router: Router,private ui: UiService) {
     this.loginForm = this.fb.group({
       correo: ['', [Validators.required, Validators.email]],
-      clave: ['', Validators.required],
+  clave: ['', [Validators.required, Validators.minLength(6)]],
     });
   }
-
 async onLogin() {
+  const correoCtrl = this.loginForm.get('correo');
+  const claveCtrl = this.loginForm.get('clave');
+
+  // Validaciones detalladas
+  if (correoCtrl?.invalid || claveCtrl?.invalid) {
+    this.loginForm.markAllAsTouched();
+
+    if (correoCtrl?.errors?.['required']) {
+      AppComponent.instance.toast.show('El correo es obligatorio.', 3000);
+      return;
+    }
+
+    if (correoCtrl?.errors?.['email']) {
+      AppComponent.instance.toast.show('El formato del correo no es válido.', 3000);
+      return;
+    }
+
+    if (claveCtrl?.errors?.['required']) {
+      AppComponent.instance.toast.show('La contraseña es obligatoria.', 3000);
+      return;
+    }
+
+    if (claveCtrl?.errors?.['minlength']) {
+      AppComponent.instance.toast.show('La contraseña debe tener al menos 6 caracteres.', 3000);
+      return;
+    }
+
+    return;
+  }
+  // Si pasa las validaciones, continuar con login
   const { correo, clave } = this.loginForm.value;
+  this.isLoading = true;
 
-  // Mostrar spinner
-this.ui.showLoading('Iniciando sesion...');
+  const { error, user } = await this.auth.login(correo, clave);
 
-// Espera que termine el login
-const { error, user } = await this.auth.login(correo, clave);
+  if (error) {
+    setTimeout(async () => {
+      AppComponent.instance.toast.show('Credenciales incorrectas o usuario no existente.', 3000);
+      this.isLoading = false;
+      await this.ui.hideLoading();
+    }, 1000);
+    return;
+  }
 
-// Cierra el spinner manualmente
-
-
-if (error) {
-  setTimeout(async () => {
-  this.mensaje = 'Credenciales incorrectas o usuario no existente.';
-  this.ui.showToast(this.mensaje, 'custom-toast-warning');
-  await this.ui.hideLoading();
-}, 1000);
-
-
-  return;
-} else {
-  setTimeout(async () => {
-  this.mensaje = 'Inicio sesión correctamente.';
-  this.ui.showToast(this.mensaje, 'custom-toast-success');
-  await this.ui.hideLoading();
-
-  }, 1000);
-
-}
-
-  this.mensaje = '';
+  // Éxito
+  AppComponent.instance.toast.showGod('Inicio de sesión exitoso');
   this.loginForm.reset();
 
-  // Redirigir según el rol del usuario
-  console.log(user);
+  // Redirección según rol
   switch (user.rol) {
     case 'cliente':
       this.router.navigate(['/home-cliente']);
-
       break;
     case 'mozo':
       this.router.navigate(['/mozo']);
-
       break;
     case 'supervisor':
       this.router.navigate(['/home-supervisor']);
-
       break;
-  case 'maitre':
+    case 'maitre':
       this.router.navigate(['/home-maitre']);
-
+      break;
   }
 }
+
 
 
 
   cargarUsuarioRapido(correo: string, clave: string) {
     this.loginForm.patchValue({ correo, clave });
   }
+
+
+
+  
 }

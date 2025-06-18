@@ -11,6 +11,7 @@ import { AuthService } from 'src/app/services/auth/auth.service';
 import { Router } from '@angular/router';
 import { UiService } from '../../services/ui/ui.service';
 import { QRCodeScannerService } from 'src/app/services/qRCodeScanenr/q-rcode-scanner.service';
+import { AppComponent } from 'src/app/app.component';
 
 @Component({
   selector: 'app-alta-cliente',
@@ -23,6 +24,7 @@ export class AltaClientePage implements OnInit, ViewWillEnter {
   esAnonimo = false;
   mensaje = '';
   fotoPreview: string | null = null;
+isLoading = false;
 
   constructor(
     private fb: FormBuilder,
@@ -110,7 +112,7 @@ export class AltaClientePage implements OnInit, ViewWillEnter {
 
     if (this.registroForm.invalid) {
       this.mensaje = 'Por favor completá todos los campos obligatorios.';
-      this.ui.showToast(this.mensaje, 'custom-toast-warning', 1500);
+      AppComponent.instance.toast.show(this.mensaje);
       return;
     }
 
@@ -119,7 +121,7 @@ export class AltaClientePage implements OnInit, ViewWillEnter {
       const repeatPass = this.registroForm.get('repetirContraseña')?.value;
       if (pass !== repeatPass) {
         this.mensaje = 'Las contraseñas no coinciden.';
-        this.ui.showToast(this.mensaje, 'custom-toast-warning', 1500);
+        AppComponent.instance.toast.show(this.mensaje);
         return;
       }
     }
@@ -128,13 +130,16 @@ export class AltaClientePage implements OnInit, ViewWillEnter {
     const { nombre, email, contraseña, foto } = datosCliente;
 
     try {
-      this.ui.showLoading('Registrando usuario...');
+          // Mostrar spinner
+
+        this.isLoading = true;
+
       const resultado = await this.authService.register(email, contraseña, nombre);
 
       if (resultado.error) {
         console.error('Error al registrar usuario:', resultado.error.message);
-        this.ui.showToast('No se pudo registrar el usuario.', 'custom-toast-warning', 1500);
-        setTimeout(() => this.ui.hideLoading(), 1500);
+        AppComponent.instance.toast.show('No se pudo registrar el usuario.');
+        setTimeout(() => this.isLoading = false, 1500);
         return;
       }
 
@@ -164,17 +169,19 @@ export class AltaClientePage implements OnInit, ViewWillEnter {
       await this.authService.createCliente(cliente);
 
       this.registroForm.reset();
-      this.ui.showToast('Usuario registrado correctamente.', 'custom-toast-success', 1500);
+      AppComponent.instance.toast.showGod('Usuario registrado correctamente.');
 
       setTimeout(() => {
-        this.ui.hideLoading();
+
+        this.isLoading = false;
+
         this.router.navigate(['/login']);
       }, 1500);
 
     } catch (err) {
       console.error('Error general durante el registro:', err);
-      this.ui.showToast('Ocurrió un error durante el registro.', 'custom-toast-warning', 1500);
-      setTimeout(() => this.ui.hideLoading(), 1500);
+      AppComponent.instance.toast.show('Ocurrió un error durante el registro.');
+      setTimeout(() =>         this.isLoading = false, 1500);
     }
   }
 
