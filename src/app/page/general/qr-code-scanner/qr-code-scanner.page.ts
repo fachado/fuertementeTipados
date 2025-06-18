@@ -4,8 +4,9 @@ import { IonContent, IonButton, IonIcon, IonCard, IonCardContent, AlertControlle
 import { addIcons } from 'ionicons';
 import { qrCodeOutline, cameraOutline, stopCircleOutline, infiniteOutline } from 'ionicons/icons';
 import { BarcodeScanner } from '@capacitor-community/barcode-scanner';
-import { JSONQr } from 'src/app/models';
+import { JSONQr,dniData1 } from 'src/app/models';
 import { AuthService } from 'src/app/services/auth/auth.service';
+import { QRCodeScannerService } from 'src/app/services/qRCodeScanenr/q-rcode-scanner.service';
 
 @Component({
   selector: 'app-qr-scanner',
@@ -15,9 +16,6 @@ import { AuthService } from 'src/app/services/auth/auth.service';
   imports: [
     CommonModule,
     IonContent,
-    IonCard,
-    IonCardContent,
-    IonCardHeader,
   ]
 })
 export class QrCodeScannerPage implements OnInit, OnDestroy {
@@ -36,6 +34,7 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
     private platform: Platform,
     private navController: NavController,
     private authService: AuthService,
+    private qRCodeScannerService: QRCodeScannerService
   ) {
     addIcons({ infiniteOutline, qrCodeOutline, cameraOutline, stopCircleOutline });
   }
@@ -271,41 +270,109 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
     }
   }
 
-  // También necesitas actualizar el método showResultAndGoBack para que sea async
-  private async showResultAndGoBack() {
-    if (this.scannedData) {
+private async showResultAndGoBack() {
+  if (!this.scannedData) {
+    this.goBack();
+    return;
+  }
 
-      let jsonScanedData: JSONQr = JSON.parse(this.scannedData);
+  try {
+    const jsonScanedData: JSONQr = JSON.parse(this.scannedData);
 
-      switch (jsonScanedData.type) {
-        case "ingresar_al_local":
-          const alert = await this.alertController.create({
-            header: '✅ QR Escaneado',
-            message: jsonScanedData.mensaje,
-            buttons: [
-              {
-                text: 'Aceptar',
-                handler: () => {
-                  this.processScanResult(this.scannedData);
-                  this.authService.ingresarEnListaDeEspera();
-                  this.goBack();
-                }
-              },
-              {
-                text: 'Volver a escanear',
-                handler: async () => {
-                  await this.restartScanner();
-                }
-              }
-            ]
-          });
-          await alert.present();
-          break;
+
+    if(this.scannedData.startsWith('00')){
+      const [codigo, apellido, nombre, genero, dni, fechaNacimiento, fechaExpedicion] = this.scannedData.split('@');
+      let dniDta : dniData1 = {
+        codigo: codigo,
+        apellido: apellido,
+        nombre: nombre,
+        genero: genero,
+        dni: dni,
+        fechaNacimiento: fechaNacimiento,
+        fechaExpedicion: fechaExpedicion,
       }
-    } else {
+      this.qRCodeScannerService.setQrData(JSON.stringify(dniDta));
       this.goBack();
     }
+
+    
+    switch (jsonScanedData.type) {
+      case "ingresar_al_local":
+        await this.handleIngresarAlLocal(jsonScanedData);
+        break;
+        
+      case "ingresar_a_mesa":
+        await this.handleIngresarAMesa(jsonScanedData);
+        break;
+        
+      default:
+        await this.showToast(`Tipo de QR no reconocido: ${jsonScanedData.type}`);
+        this.goBack();
+        break;
+    }
+    
+  } catch (error) {
+    console.error('Error parsing QR data:', error);
+    this.goBack();
   }
+}
+
+private async handleIngresarAlLocal(jsonScanedData: JSONQr) {
+  const alert = await this.createQrAlert(
+    jsonScanedData.mensaje,
+    () => {
+      this.processScanResult(this.scannedData);
+      this.authService.ingresarEnListaDeEspera();
+      this.goBack();
+    }
+  );
+  await alert.present();
+}
+
+private async handleIngresarAMesa(jsonScanedData: JSONQr) {
+  try {
+    const mesaAsignada = await this.authService.getMesaAsginada();
+    const mesaQR = parseInt(jsonScanedData.objeto['ID']);
+    
+    const mensaje = mesaAsignada !== mesaQR 
+      ? "Lo sentimos, esta mesa no fue asignada a su nombre"
+      : jsonScanedData.mensaje;
+
+    const alert = await this.createQrAlert(
+      mensaje,
+      () => {
+        this.processScanResult(this.scannedData);
+        this.authService.sentarseEnMesa();
+        this.goBack();
+      }
+    );
+    await alert.present();
+    
+  } catch (error) {
+    console.error('Error getting mesa asignada:', error);
+    await this.showToast('Error verificando mesa asignada');
+    this.goBack();
+  }
+}
+
+private async createQrAlert(message: string, acceptHandler: () => void) {
+  return await this.alertController.create({
+    header: '✅ QR Escaneado',
+    message: message,
+    buttons: [
+      {
+        text: 'Aceptar',
+        handler: acceptHandler
+      },
+      {
+        text: 'Volver a escanear',
+        handler: async () => {
+          await this.restartScanner();
+        }
+      }
+    ]
+  });
+}
 
   // Método adicional para procesar el resultado del escaneo
   private processScanResult(data: string) {

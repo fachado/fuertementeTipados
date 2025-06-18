@@ -46,8 +46,24 @@ export type ClienteMesa = {
 export type JSONQr = {
     type: string,
     mensaje: string,
-    objeto: object,
+     objeto: {
+        content?: string;
+        length?: number;
+        rawData?: string;
+        error?: any;
+        [key: string]: any;
+    },
 }
+
+export type dniData1 = {
+  codigo: string;
+  apellido: string;
+  nombre: string;
+  genero: string;
+  dni: string;
+  fechaNacimiento: string;
+  fechaExpedicion: string;
+};
 
 
 // Enums

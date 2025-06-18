@@ -29,7 +29,7 @@ export class HomeClientePage implements OnInit {
       console.log(this.showEncuesta);
       console.log(this.showMenu);
       console.log(this.estaEnListaDeEspera);
-      console.log(this.authService.ingresarEnListaDeEspera())
+      console.log(await this.authService.getMesaAsginada())
     });
 
   }

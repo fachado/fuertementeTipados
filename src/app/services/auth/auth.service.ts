@@ -208,6 +208,40 @@ export class AuthService {
     return data;
   }
 
+// Escribir  metodo para que el usuario se pueda sentar en la mensa. Hay que cambiar el estado de mesas-clientes a  
+  async sentarseEnMesa(){
+    const { data: sessionData } = await this.supabase.auth.getUser();
+    const userId = sessionData.user?.id;
+
+     let query = this.supabase
+      .from("mesas_clientes")
+      .select("mesa_id")
+      .eq("estado", EstadoListaDeEspera.Asginado)
+      .eq("cliente_id", userId)
+      .single();
+  }
+
+
+async getMesaAsginada(){
+    const { data: sessionData } = await this.supabase.auth.getUser();
+    const userId = sessionData.user?.id;
+
+    let query = this.supabase
+      .from("mesas_clientes")
+      .select("mesa_id")
+      .eq("estado", EstadoListaDeEspera.Asginado)
+      .eq("cliente_id", userId)
+      .single();
+
+    const { data, error } = await query;
+
+    if (error) {
+      console.error("Error al obtener mesa asignada:", error);
+      return null;
+    }
+
+    return data?.mesa_id;
+}
 async ingresarEnListaDeEspera() {
   const { data: sessionData } = await this.supabase.auth.getUser();
   const userId = sessionData.user?.id;
