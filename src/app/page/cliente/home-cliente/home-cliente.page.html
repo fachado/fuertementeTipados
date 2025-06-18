@@ -23,4 +23,7 @@
       MENÚ</ion-button>
     <ion-button expand="block" class="full-button">PRÓXIMAMENTE</ion-button>
   </div>
+  <div *ngIf="isLoading" class="custom-spinner">
+  <img src="../../../assets/icon/favicon.svg" alt="Cargando..." />
+</div>
 </main>

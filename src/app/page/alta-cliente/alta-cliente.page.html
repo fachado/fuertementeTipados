@@ -43,4 +43,8 @@
   </section>
 
   <a routerLink="/login" class="registro-link">¿Ya tenés cuenta? Iniciá sesión</a>
+
+  <div *ngIf="isLoading" class="custom-spinner">
+  <img src="../../../assets/icon/favicon.svg" alt="Cargando..." />
+</div>
 </main>
