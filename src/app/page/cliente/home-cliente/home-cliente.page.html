@@ -17,7 +17,7 @@
   <div class="button-list-container">
 
     <!-- Boton que tiene que abrir la camara para todas las interacciones con los qrs -->
-    <ion-button expand="block" class="full-button">ESCANEAR</ion-button>
+    <ion-button expand="block" class="full-button" (click)="navTo('/qr-code-scanner')">ESCANEAR</ion-button>
     <ion-button expand="block" class="full-button" [disabled]="!(showEncuesta || showMenu || estaEnListaDeEspera)">ENCUESTAS</ion-button>
     <ion-button expand="block" class="full-button" (click)="navTo('/cliente-menu')" [disabled]="!showMenu">VER
       MENÚ</ion-button>

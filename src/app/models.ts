@@ -23,8 +23,8 @@ export type ClienteAnonimo = {
 }
 
 export type ListaDeEspera = {
-    cliente: Cliente;
-    estado: Estado;
+    cliente: Cliente
+    estado: EstadoListaDeEspera;
 }
 
 export type Mesa = {
@@ -42,6 +42,29 @@ export type ClienteMesa = {
     mesa_id: string | undefined;
     estado: EstadoListaDeEspera;
 }
+
+export type JSONQr = {
+    type: string,
+    mensaje: string,
+     objeto: {
+        content?: string;
+        length?: number;
+        rawData?: string;
+        error?: any;
+        [key: string]: any;
+    },
+}
+
+export type dniData1 = {
+  codigo: string;
+  apellido: string;
+  nombre: string;
+  genero: string;
+  dni: string;
+  fechaNacimiento: string;
+  fechaExpedicion: string;
+};
+
 
 // Enums
 

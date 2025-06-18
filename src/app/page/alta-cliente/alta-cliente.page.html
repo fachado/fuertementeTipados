@@ -27,16 +27,15 @@
       <input type="text" type="password" placeholder="Repetir contraseña" formControlName="repetirContraseña" *ngIf="!esAnonimo" />
 
       <!-- DNI -->
-      <input type="number" placeholder="DNI" formControlName="dni" *ngIf="!esAnonimo" />
-
-      <!-- Edad -->
-      <input type="number" placeholder="Edad" formControlName="edad" *ngIf="!esAnonimo" />
+      <input type="text" placeholder="DNI" formControlName="dni" *ngIf="!esAnonimo" />
 
       <!-- Boton de tomar foto -->
-      <button type="button" (click)="tomarFoto()">Tomar Foto</button>
+      <button type="button" (click)="tomarFoto()">TOMAR FOTO</button>
 
       <!-- Botón de enviar -->
       <button type="submit">REGISTRARSE</button>
+
+      <button type="button" (click)="navTo('/qr-code-scanner')">ESCANEAR QR</button>
 
     </form>
 

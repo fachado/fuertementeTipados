@@ -6,7 +6,7 @@ import { Router, RouterModule } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
-import { UiService } from '../../services/ui.service';
+import { UiService } from '../../services/ui/ui.service';
 
 @Component({
   standalone: true,

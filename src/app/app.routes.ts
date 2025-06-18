@@ -45,6 +45,10 @@ export const routes: Routes = [
   {
     path: 'home-cliente',
     loadComponent: () => import('./page/cliente/home-cliente/home-cliente.page').then( m => m.HomeClientePage)
+  },
+  {
+    path: 'qr-code-scanner',
+    loadComponent: () => import('./page/general/qr-code-scanner/qr-code-scanner.page').then( m => m.QrCodeScannerPage)
   }
 
 

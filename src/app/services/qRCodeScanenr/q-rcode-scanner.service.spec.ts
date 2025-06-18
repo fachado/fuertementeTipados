@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { UiService } from './ui.service';
+import { QRCodeScannerService } from './q-rcode-scanner.service';
 
-describe('UiService', () => {
-  let service: UiService;
+describe('QRCodeScannerService', () => {
+  let service: QRCodeScannerService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(UiService);
+    service = TestBed.inject(QRCodeScannerService);
   });
 
   it('should be created', () => {
