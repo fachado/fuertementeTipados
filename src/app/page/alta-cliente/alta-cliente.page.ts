@@ -1,10 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { IonDatetime, IonInput, IonLabel, IonItem, IonSegmentButton, IonToggle } from "@ionic/angular/standalone";
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule } from '@angular/forms';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { IonicModule, ViewWillEnter } from '@ionic/angular';
 import { AuthService } from 'src/app/services/auth/auth.service';
@@ -24,7 +23,7 @@ export class AltaClientePage implements OnInit, ViewWillEnter {
   esAnonimo = false;
   mensaje = '';
   fotoPreview: string | null = null;
-isLoading = false;
+  isLoading = false;
 
   constructor(
     private fb: FormBuilder,
@@ -71,7 +70,6 @@ isLoading = false;
         apellido: valoresActuales.apellido || apellido,
         nombre: valoresActuales.nombre || nombre,
         fechaNacimiento: valoresActuales.fechaNacimiento || fechaNacimiento,
-
       });
     }
   }
@@ -79,8 +77,6 @@ isLoading = false;
   capitalize(text: string): string {
     return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
   }
-
-
 
   async tomarFoto() {
     const image = await Camera.getPhoto({
@@ -110,9 +106,26 @@ isLoading = false;
       });
     }
 
+    // Validaciones manuales
+    if (!this.esAnonimo) {
+      this.registroForm.get('apellido')?.setValidators([Validators.required]);
+      this.registroForm.get('email')?.setValidators([Validators.required, Validators.email]);
+      this.registroForm.get('contraseña')?.setValidators([Validators.required, Validators.minLength(6)]);
+      this.registroForm.get('repetirContraseña')?.setValidators([Validators.required]);
+      this.registroForm.get('dni')?.setValidators([Validators.required, Validators.minLength(8)]);
+    } else {
+      this.registroForm.get('apellido')?.clearValidators();
+      this.registroForm.get('email')?.clearValidators();
+      this.registroForm.get('contraseña')?.clearValidators();
+      this.registroForm.get('repetirContraseña')?.clearValidators();
+      this.registroForm.get('dni')?.clearValidators();
+    }
+
+    this.registroForm.updateValueAndValidity();
+
     if (this.registroForm.invalid) {
-      this.mensaje = 'Por favor completá todos los campos obligatorios.';
-      AppComponent.instance.toast.show(this.mensaje);
+      const mensaje = this.getFirstError();
+      AppComponent.instance.toast.show(mensaje);
       return;
     }
 
@@ -130,9 +143,7 @@ isLoading = false;
     const { nombre, email, contraseña, foto } = datosCliente;
 
     try {
-          // Mostrar spinner
-
-        this.isLoading = true;
+      this.isLoading = true;
 
       const resultado = await this.authService.register(email, contraseña, nombre);
 
@@ -172,16 +183,14 @@ isLoading = false;
       AppComponent.instance.toast.showGod('Usuario registrado correctamente.');
 
       setTimeout(() => {
-
         this.isLoading = false;
-
         this.router.navigate(['/login']);
       }, 1500);
 
     } catch (err) {
       console.error('Error general durante el registro:', err);
       AppComponent.instance.toast.show('Ocurrió un error durante el registro.');
-      setTimeout(() =>         this.isLoading = false, 1500);
+      setTimeout(() => this.isLoading = false, 1500);
     }
   }
 
@@ -195,5 +204,21 @@ isLoading = false;
       u8arr[n] = bstr.charCodeAt(n);
     }
     return new Blob([u8arr], { type: mime });
+  }
+
+  // Extra: método para mostrar primer error
+  getFirstError(): string {
+    for (const key in this.registroForm.controls) {
+      const control = this.registroForm.get(key);
+      if (control?.invalid) {
+        if (control.errors?.['required']) return `El campo ${key} es obligatorio`;
+        if (control.errors?.['email']) return `El campo ${key} debe ser un email válido`;
+        if (control.errors?.['minlength']) {
+          const min = control.errors['minlength'].requiredLength;
+          return `El campo ${key} debe tener al menos ${min} caracteres`;
+        }
+      }
+    }
+    return 'Formulario inválido';
   }
 }
