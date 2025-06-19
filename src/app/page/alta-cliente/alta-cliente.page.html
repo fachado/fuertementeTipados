@@ -24,7 +24,7 @@
       <input type="text" type="password" placeholder="Contraseña" formControlName="contraseña" *ngIf="!esAnonimo" />
 
       <!-- Repetir contraseña -->
-      <input type="text" type="password" placeholder="Repetir contraseña" formControlName="repetirContraseña" *ngIf="!esAnonimo" />
+      <input type="password" placeholder="Repetir contraseña" formControlName="repetirContraseña" *ngIf="!esAnonimo" />
 
       <!-- DNI -->
       <input type="text" placeholder="DNI" formControlName="dni" *ngIf="!esAnonimo" />
@@ -38,8 +38,6 @@
       <button type="button" (click)="navTo('/qr-code-scanner')">ESCANEAR QR</button>
 
     </form>
-
-    <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
   </section>
 
   <a routerLink="/login" class="registro-link">¿Ya tenés cuenta? Iniciá sesión</a>
