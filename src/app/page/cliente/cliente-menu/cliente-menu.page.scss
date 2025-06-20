@@ -17,6 +17,7 @@ overflow-y: auto; /* 👈 Habilita el scroll vertical */
   text-align: center;
   padding-top: var(--altura-header);
   z-index: 10;
+  color: var(--blanco);
 }
 
 .card-list-container {
@@ -47,6 +48,7 @@ overflow-y: auto; /* 👈 Habilita el scroll vertical */
   font-weight: 800;
   margin-bottom: 1.5rem;
   text-align: center;
+  color: var(--blanco);
 }
 
 /* Contenido reorganizado */
@@ -113,14 +115,6 @@ overflow-y: auto; /* 👈 Habilita el scroll vertical */
   font-size: 1.1rem;
 }
 
-/* Botón cancelar (rojo) */
-.cancel-btn {
-  --background: var(--rojo);
-  --color: white;
-  font-weight: 700;
-  font-size: 1.1rem;
-}
-
 /* Botones grandes y redondeados */
 ion-button {
   height: 50px;
@@ -161,4 +155,119 @@ ion-button {
   border-radius: var(--redondeado);
   height: 45px;
   padding: 0 1.5rem;
+}
+.overlay-fotos {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  flex-direction: column;
+}
+
+.foto-grande {
+  max-width: 90vw;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 0 20px black;
+}
+
+.zona-clic {
+  position: absolute;
+  top: 0;
+  bottom: 60px;
+  width: 50%;
+}
+
+.izquierda {
+  left: 0;
+}
+
+.derecha {
+  right: 0;
+}
+
+
+// Overlay orden
+
+
+.overlay-orden {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--naranja);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 2rem 1.5rem;
+  z-index: 9999;
+  font-size: 1.2rem;
+  color: var(--blanco);
+  overflow-y: auto;
+}
+
+.overlay-orden h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.orden-linea {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  padding-bottom: 0.3rem;
+}
+
+.orden-total {
+  margin-top: 2rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: right;
+}
+
+.cerrar-btn {
+  --background: var(--rojo); 
+  border-radius: var(--redondeado);
+  --color: var(--blanco);    
+  width: 80%;
+  margin: 20px auto;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 12px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.aceptar-btn {
+  --background: var(--verde-menta); 
+  border-radius: var(--redondeado);       
+  --color: var(--blanco);        
+  width: 80%;
+  margin: 20px auto;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 12px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.logo-container{
+  align-self: center;
+  justify-content: center;
+  width: 300px;
+  height: 300px;;
 }

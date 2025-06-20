@@ -1,33 +1,94 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonCard, IonCardHeader, IonCardTitle, IonCardContent } from '@ionic/angular/standalone';
 import { AuthService } from 'src/app/services/auth/auth.service';
 import { Producto, Orden } from 'src/app/models';
-import { ModalController } from '@ionic/angular';
-import { ClientePrevisualizarOrdenPage } from '../cliente-previsualizar-orden/cliente-previsualizar-orden.page';
-import { IonicModule } from '@ionic/angular';
+import { UiService } from 'src/app/services/ui/ui.service';
+import { IonCard, IonCardTitle, IonCardHeader, IonCardContent, IonButton } from "@ionic/angular/standalone";
+import { AppComponent } from 'src/app/app.component';
+import { App } from '@capacitor/app';
+import { Router } from '@angular/router';
+
 
 @Component({
   selector: 'app-cliente-menu',
   templateUrl: './cliente-menu.page.html',
   styleUrls: ['./cliente-menu.page.scss'],
   standalone: true,
-  imports: [IonicModule, CommonModule, FormsModule]
+  imports: [CommonModule, IonCard, IonCardTitle, IonCardHeader, IonCardContent, IonButton]
 })
 export class ClienteMenuPage implements OnInit {
 
+  verOrdenOverlay: boolean = false;
+  verFotosOverlay: boolean = false;
+  fotosActuales: string[] = [];
+  fotoIndex: number = 0;
   productos: Producto[] = [];
   order: Orden = {};
+  isLoading: boolean = false;
+  mostrarFotosId: string | null = null;
+  currentSlideIndex: { [key: string]: number } = {};
 
-  constructor(private authService: AuthService, private ModalController: ModalController) { }
+  constructor(private authService: AuthService, private uiService: UiService, private router: Router) { }
 
   async ngOnInit() {
+    this.isLoading = true;
     this.productos = await this.authService.getProductos();
+    this.isLoading = false;
   }
 
-  public verFotos(producto: Producto) {
+  async verFotos(producto: Producto) {
+    this.isLoading = true;
 
+    setTimeout(async () => {
+      document.body.classList.add('overlay-activo');
+      this.fotosActuales = [producto.foto1, producto.foto2, producto.foto3].filter(Boolean);
+      this.fotoIndex = 0;
+      this.verFotosOverlay = true;
+
+      this.isLoading = false;
+    }, 1000);
+  }
+
+  cerrarFotosOverlay() {
+    this.verFotosOverlay = false;
+    document.body.classList.remove('overlay-activo');
+  }
+
+  abrirOverlayOrden() {
+    this.isLoading = true;
+    setTimeout(async () => {
+      this.verOrdenOverlay = true;
+      document.body.classList.add('overlay-activo');
+
+      this.isLoading = false;
+    }, 1000);
+  }
+
+  cerrarOverlayOrden() {
+    this.verOrdenOverlay = false;
+    document.body.classList.remove('overlay-activo');
+  }
+
+  get productosSeleccionados() {
+    return Object.entries(this.order)
+      .map(([id, cantidad]) => {
+        const producto = this.productos.find(p => String(p.id) === id);
+        return producto ? { producto, cantidad } : null;
+      })
+      .filter((entry): entry is { producto: Producto; cantidad: number } => entry !== null);
+  }
+
+  calcularSubtotal(entry: { producto?: Producto, cantidad: number }): number {
+    return entry.producto?.precio ? entry.producto.precio * entry.cantidad : 0;
+  }
+
+
+  cambiarFoto(delta: number) {
+    const nueva = this.fotoIndex + delta;
+    if (nueva >= 0 && nueva < this.fotosActuales.length) {
+      this.fotoIndex = nueva;
+    }
   }
 
   public agregarProducto(producto: Producto) {
@@ -38,6 +99,7 @@ export class ClienteMenuPage implements OnInit {
     } else {
       this.order[id] = 1;
     }
+    AppComponent.instance.toast.show("Producto agregado a la orden", 1000);
   }
 
   get totalOrden(): number {
@@ -51,25 +113,18 @@ export class ClienteMenuPage implements OnInit {
     return Object.values(this.order).reduce((a, b) => a + b, 0);
   }
 
-async verOrden() {
-  const modal = await this.ModalController.create({
-    component: ClientePrevisualizarOrdenPage,
-    componentProps: {
-      productos: this.productos,
-      orden: this.order
-    }
-  });
-
-  await modal.present();
-
-  const { data } = await modal.onDidDismiss();
-
-  if (data?.aceptado) {
-    console.log('✅ Orden confirmada');
-    this.order = {};
-  } else {
-    console.log('❌ Orden cancelada');
+  public confirmarOrden() {
+    this.isLoading = true;
+    setTimeout(async () => {
+      this.navTo('home-cliente')
+      this.cerrarOverlayOrden();
+    }, 1000);
+    AppComponent.instance.toast.show("Orden creada correctamente");
+    this.isLoading = false;
   }
-}
+
+  navTo(path: string) {
+    this.router.navigate([path]);
+  }
 
 }
