@@ -13,7 +13,7 @@ import { Cliente } from 'src/app/models';
   templateUrl: './asignar-mesa-maitre.page.html',
   styleUrls: ['./asignar-mesa-maitre.page.scss'],
   standalone: true,
-  imports: [IonButton, IonCardContent, IonCardTitle, IonCardHeader, IonCard, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
+  imports: [IonButton, IonCardContent, IonCardTitle, IonCardHeader, IonCard, CommonModule, FormsModule]
 })
 export class AsignarMesaMaitrePage implements OnInit {
 
