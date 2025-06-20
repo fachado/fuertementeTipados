@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment.prod';
 import { createClient } from '@supabase/supabase-js';
-import { Cliente, Mesa, ClienteMesa, Estado, EstadoMesas, EstadoListaDeEspera, ListaDeEspera } from 'src/app/models';
+import { Cliente, Mesa, ClienteMesa, Estado, EstadoMesas, EstadoListaDeEspera, ListaDeEspera, Producto } from 'src/app/models';
 
 @Injectable({
   providedIn: 'root'
@@ -91,6 +91,18 @@ export class AuthService {
     return data.publicUrl;
   }
 
+  async getProductos() {
+    const { data, error } = await this.supabase
+      .from("productos")
+      .select("*");
+
+    if (error) {
+      console.error("Error al obtener clientes pendientes de alta:", error);
+      return [];
+    }
+
+    return data as Producto[];
+  }
 
 
   async createCliente(clienteData: {
