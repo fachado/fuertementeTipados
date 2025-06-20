@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
   templateUrl: './home-supervisor.page.html',
   styleUrls: ['./home-supervisor.page.scss'],
   standalone: true,
-  imports: [IonIcon, IonCard, IonButton, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
+  imports: [IonIcon, IonButton, CommonModule, FormsModule]
 })
 export class HomeSupervisorPage implements OnInit {
 
