@@ -17,7 +17,7 @@ export class HomeClientePage implements OnInit {
   showEncuesta!: boolean;
   estaEnListaDeEspera!: boolean;
   showMenu!: boolean;
-isLoading = false;
+  isLoading = false;
 
   constructor(private authService: AuthService, private router: Router) { }
 

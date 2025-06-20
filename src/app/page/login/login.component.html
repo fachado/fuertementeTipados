@@ -23,53 +23,58 @@
   <a routerLink="/alta-cliente" class="registro-link">¿Sos un cliente nuevo? Registrate</a>
 
 
-<div class="quick-access-grid">
-  <!-- 1 -->
-  <div class="quick-access-item">
-    <ion-button fill="solid" class="quick-btn btn-circle" (click)="cargarUsuarioRapido('alfa@gmail.com', '12345678')">
-      <ion-icon name="shield-checkmark-outline"></ion-icon>
-    </ion-button>
-    <span class="fab-label">Bartender</span>
+  <div class="quick-access-grid">
+    <!-- 1 -->
+    <div class="quick-access-item">
+      <ion-button fill="solid" class="quick-btn btn-circle" (click)="cargarUsuarioRapido('alfa@gmail.com', '12345678')">
+        <ion-icon name="shield-checkmark-outline"></ion-icon>
+      </ion-button>
+      <span class="fab-label">Bartender</span>
+    </div>
+    <!-- 2 -->
+    <div class="quick-access-item">
+      <ion-button fill="solid" class="quick-btn btn-rounded"
+        (click)="cargarUsuarioRapido('facha@gmail.com', '12345678')">
+        <ion-icon name="people-outline"></ion-icon>
+      </ion-button>
+      <span class="fab-label">Mozo</span>
+    </div>
+    <!-- 3 -->
+    <div class="quick-access-item">
+      <ion-button fill="solid" class="quick-btn btn-rectangle"
+        (click)="cargarUsuarioRapido('aleefalcone@gmail.com', '1234567')">
+        <ion-icon name="person-outline"></ion-icon>
+      </ion-button>
+      <span class="fab-label">Cliente</span>
+    </div>
+    <!-- 4 -->
+    <div class="quick-access-item">
+      <ion-button fill="solid" class="quick-btn btn-rectangle"
+        (click)="cargarUsuarioRapido('supervisor@gmail.com', '12345678')">
+        <ion-icon name="help-circle-outline"></ion-icon>
+      </ion-button>
+      <span class="fab-label">Supervisor</span>
+    </div>
+    <!-- 5 -->
+    <div class="quick-access-item">
+      <ion-button fill="solid" class="quick-btn btn-rounded"
+        (click)="cargarUsuarioRapido('anonimo@gmail.com', '12345678')">
+        <ion-icon name="briefcase-outline"></ion-icon>
+      </ion-button>
+      <span class="fab-label">Cliente anonimo</span>
+    </div>
+    <!-- 6 -->
+    <div class="quick-access-item">
+      <ion-button fill="solid" class="quick-btn btn-circle"
+        (click)="cargarUsuarioRapido('maitre@gmail.com', '1234567')">
+        <ion-icon name="star-outline"></ion-icon>
+      </ion-button>
+      <span class="fab-label">Maitre</span>
+    </div>
   </div>
-  <!-- 2 -->
-  <div class="quick-access-item">
-    <ion-button fill="solid" class="quick-btn btn-rounded" (click)="cargarUsuarioRapido('facha@gmail.com', '12345678')">
-      <ion-icon name="people-outline"></ion-icon>
-    </ion-button>
-    <span class="fab-label">Mozo</span>
+  <div *ngIf="isLoading" class="custom-spinner">
+    <img src="../../../assets/icon/favicon.svg" alt="Cargando..." />
   </div>
-  <!-- 3 -->
-  <div class="quick-access-item">
-    <ion-button fill="solid" class="quick-btn btn-rectangle" (click)="cargarUsuarioRapido('aleefalcone@gmail.com', '1234567')">
-      <ion-icon name="person-outline"></ion-icon>
-    </ion-button>
-    <span class="fab-label">Cliente</span>
-  </div>
-  <!-- 4 -->
-  <div class="quick-access-item">
-    <ion-button fill="solid" class="quick-btn btn-rectangle" (click)="cargarUsuarioRapido('supervisor@gmail.com', '12345678')">
-      <ion-icon name="help-circle-outline"></ion-icon>
-    </ion-button>
-    <span class="fab-label">Supervisor</span>
-  </div>
-  <!-- 5 -->
-  <div class="quick-access-item">
-    <ion-button fill="solid" class="quick-btn btn-rounded" (click)="cargarUsuarioRapido('anonimo@gmail.com', '12345678')">
-      <ion-icon name="briefcase-outline"></ion-icon>
-    </ion-button>
-    <span class="fab-label">Cliente anonimo</span>
-  </div>
-  <!-- 6 -->
-  <div class="quick-access-item">
-    <ion-button fill="solid" class="quick-btn btn-circle" (click)="cargarUsuarioRapido('maitre@gmail.com', '1234567')">
-      <ion-icon name="star-outline"></ion-icon>
-    </ion-button>
-    <span class="fab-label">Maitre</span>
-  </div>
-</div>
-<div *ngIf="isLoading" class="custom-spinner">
-  <img src="../../../assets/icon/favicon.svg" alt="Cargando..." />
-</div>
-<app-custom-toast #toast></app-custom-toast>
+  <app-custom-toast #toast></app-custom-toast>
 
 </main>
