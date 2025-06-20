@@ -10,20 +10,21 @@ import { CustomToastComponent } from './components/custom-toast/custom-toast.com
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
-  imports: [IonApp, IonRouterOutlet, VolverComponent,CommonModule,CustomToastComponent],
+  imports: [IonApp, IonRouterOutlet, VolverComponent, CommonModule, CustomToastComponent],
 })
 export class AppComponent {
-@ViewChild('toast') toast!: CustomToastComponent;
+  @ViewChild('toast') toast!: CustomToastComponent;
 
   showNavbar!: boolean;
   showLogOut!: boolean;
-public static instance: AppComponent;
+  public static instance: AppComponent;
 
-  constructor(private router: Router) {   AppComponent.instance = this;
-}
-ngAfterViewInit() {
-  AppComponent.instance = this;
-}
+  constructor(private router: Router) {
+    AppComponent.instance = this;
+  }
+  ngAfterViewInit() {
+    AppComponent.instance = this;
+  }
   ngOnInit(): void {
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
@@ -33,6 +34,10 @@ ngAfterViewInit() {
           || rutaActual === '/home-maitre' || rutaActual === '/home-cliente'
         );
       });
+
+    const observer = new MutationObserver(() => {
+      this.showNavbar = !document.body.classList.contains('overlay-activo');
+    });
+    observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
-  
 }
