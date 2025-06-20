@@ -65,6 +65,21 @@ export type dniData1 = {
   fechaExpedicion: string;
 };
 
+export type Producto = {
+    id: string,
+    nombre: string,
+    descripcion: string,
+    foto1: string,
+    foto2: string,
+    foto3: string,
+    precio: number,
+    tiempoEstimadoDePreparacion: number,
+    areaDePreparacion: number
+}
+
+export type Orden = {
+  [productoId: string]: number;
+};
 
 // Enums
 

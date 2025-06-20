@@ -1,0 +1,36 @@
+<header class="header header-nuevos-clientes">
+  <h1 class="title">Menú</h1>
+</header>
+
+<main class="home-supervisor-page">
+  <div class="card-list-container">
+    <ion-card class="menu-card" *ngFor="let producto of productos">
+      <ion-card-header>
+        <ion-card-title>{{ producto.nombre }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content class="cliente-card-content">
+        <div class="cliente-info">
+          <p><strong>Descripción:</strong> {{ producto.descripcion }}</p>
+          <p><strong>Precio:</strong> ${{ producto.precio }}</p>
+          <p><strong>Tiempo estimado de preparación:</strong> {{ producto.tiempoEstimadoDePreparacion }} min</p>
+        </div>
+
+        <div class="cliente-actions">
+          <ion-button class="accept-btn" (click)="verFotos(producto)">Ver Fotos</ion-button>
+          <ion-button class="accept-btn" (click)="agregarProducto(producto)">Agregar</ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+<footer class="footer-ver-orden">
+  <div class="footer-content">
+    <div class="footer-total-text">
+      TOTAL ${{ totalOrden }}
+    </div>
+    <ion-button (click)="verOrden()">
+      Ver Orden
+    </ion-button>
+  </div>
+</footer>
+</main>
