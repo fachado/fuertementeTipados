@@ -1,0 +1,16 @@
+<div *ngFor="let p of preguntas" class="card-respuesta">
+  <p><strong>Mesa:</strong> {{ p.mesa }}</p>
+  <p><strong>Pregunta:</strong> {{ p.pregunta }}</p>
+
+  <form (ngSubmit)="responder(p.id)" class="form-responder">
+    <ion-item class="input-card" lines="none">
+      <ion-input 
+        [(ngModel)]="p.respuestaTemp" 
+        [name]="'respuesta_' + p.id" 
+        placeholder="Responder..."
+        (ionInput)="p.respuestaTemp = $event.target.value">
+      </ion-input>
+    </ion-item>
+    <ion-button expand="full" type="submit" class="btn-responder">Responder</ion-button>
+  </form>
+</div>

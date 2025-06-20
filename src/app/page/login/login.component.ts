@@ -85,7 +85,7 @@ async onLogin() {
       this.router.navigate(['/home-cliente']);
       break;
     case 'mozo':
-      this.router.navigate(['/mozo']);
+      this.router.navigate(['/home-mozo']);
       break;
     case 'supervisor':
       this.router.navigate(['/home-supervisor']);

@@ -370,4 +370,42 @@ async ingresarEnListaDeEspera() {
 
   }
 
+  async crearPreguntaDelCliente(pregunta: string, mesa: string): Promise<boolean> {
+  const { data: sessionData } = await this.supabase.auth.getUser();
+  const userId = sessionData.user?.id;
+
+  const { error } = await this.supabase
+    .from('preguntas_mozo')
+    .insert([{
+      id_cliente: userId,
+      mesa,
+      pregunta
+    }]);
+
+  if (error) {
+    console.error('Error al crear pregunta del cliente:', error.message);
+    return false;
+  }
+
+  return true;
+}
+
+async getPreguntasYRespuestasDelCliente(): Promise<any[]> {
+  const { data: sessionData } = await this.supabase.auth.getUser();
+  const userId = sessionData.user?.id;
+
+  const { data, error } = await this.supabase
+    .from('preguntas_mozo')
+    .select('*')
+    .eq('id_cliente', userId)
+    .order('fecha_pregunta', { ascending: false });
+
+  if (error) {
+    console.error('Error al obtener preguntas del cliente:', error.message);
+    return [];
+  }
+
+  return data;
+}
+
 }
