@@ -40,8 +40,8 @@ export class AuthService {
       return { error: { message: "Usuario no encontrado." }, user: null };
     }
 
-    if (usuarioData.alta === 2) {
-      return { error: { message: "La petición de registro fue denegada por un supervisor." }, user: null };
+    if (usuarioData.alta == 2) {
+      return { error: { message: "denied" }, user: null };
     }
 
     if (usuarioData.alta !== 1) {
@@ -220,21 +220,27 @@ export class AuthService {
     return data;
   }
 
-// Escribir  metodo para que el usuario se pueda sentar en la mensa. Hay que cambiar el estado de mesas-clientes a  
-  async sentarseEnMesa(){
-    const { data: sessionData } = await this.supabase.auth.getUser();
-    const userId = sessionData.user?.id;
+  // Escribir  metodo para que el usuario se pueda sentar en la mensa. Hay que cambiar el estado de mesas-clientes a  
+async sentarseEnMesa() {
+  const { data: sessionData } = await this.supabase.auth.getUser();
+  const userId = sessionData.user?.id;
 
-     let query = this.supabase
-      .from("mesas_clientes")
-      .select("mesa_id")
-      .eq("estado", EstadoListaDeEspera.Asginado)
-      .eq("cliente_id", userId)
-      .single();
+
+  const { data, error } = await this.supabase
+    .from("mesas_clientes")
+    .update({ estado: EstadoListaDeEspera.Sentado })  // <-- el nuevo estado
+    .eq("estado", EstadoListaDeEspera.Asginado)
+    .eq("cliente_id", userId);
+
+  if (error) {
+    console.error("Error actualizando estado a Sentado:", error);
+    throw error;
   }
 
+  return data;
+}
 
-async getMesaAsginada(){
+  async getMesaAsginada() {
     const { data: sessionData } = await this.supabase.auth.getUser();
     const userId = sessionData.user?.id;
 
@@ -253,33 +259,37 @@ async getMesaAsginada(){
     }
 
     return data?.mesa_id;
-}
-async ingresarEnListaDeEspera() {
-  const { data: sessionData } = await this.supabase.auth.getUser();
-  const userId = sessionData.user?.id;
+  }
+  async ingresarEnListaDeEspera() {
+    const { data: sessionData } = await this.supabase.auth.getUser();
+    const userId = sessionData.user?.id;
 
-  const listaDeEspera = {
-    cliente_id: userId,
-    estado: EstadoListaDeEspera.Esperando
-  };
+    const listaDeEspera = {
+      cliente_id: userId,
+      estado: EstadoListaDeEspera.Esperando
+    };
 
-  const { data, error } = await this.supabase
-    .from('lista_de_espera')
-    .insert([listaDeEspera]);
+    const { data, error } = await this.supabase
+      .from('lista_de_espera')
+      .insert([listaDeEspera]);
 
-  if (error) {
-    console.error('Error al insertar en lista de espera:', error);
-    return { error };
+    if (error) {
+      console.error('Error al insertar en lista de espera:', error);
+      return { error };
+    }
+
+    return { data };
   }
 
-  return { data };
-}
+  async estaEnListaDeEspera(): Promise<boolean> {
 
-  async estaEnListaDeEspera(clienteId: string): Promise<boolean> {
+    const { data: sessionData } = await this.supabase.auth.getUser();
+    const userId = sessionData.user?.id;
+
     const { data, error } = await this.supabase
       .from("lista_de_espera")
       .select("id")
-      .eq("cliente_id", clienteId)
+      .eq("cliente_id", userId)
       .eq("estado", EstadoListaDeEspera.Esperando) // Solo los que están realmente en espera
       .maybeSingle();
 
@@ -291,12 +301,12 @@ async ingresarEnListaDeEspera() {
     return !!data;
   }
 
-    async estaSentadoEnMesa(clienteId: string): Promise<boolean> {
+  async estaSentadoEnMesa(clienteId: string): Promise<boolean> {
     const { data, error } = await this.supabase
       .from("lista_de_espera")
       .select("id")
       .eq("cliente_id", clienteId)
-      .eq("estado", EstadoListaDeEspera.Sentado) 
+      .eq("estado", EstadoListaDeEspera.Sentado)
       .maybeSingle();
 
     if (error) {
@@ -307,12 +317,12 @@ async ingresarEnListaDeEspera() {
     return !!data;
   }
 
-    async estaAsignadoAUnaMesa(clienteId: string): Promise<boolean> {
+  async estaAsignadoAUnaMesa(clienteId: string): Promise<boolean> {
     const { data, error } = await this.supabase
       .from("lista_de_espera")
       .select("id")
       .eq("cliente_id", clienteId)
-      .eq("estado", EstadoListaDeEspera.Asginado) 
+      .eq("estado", EstadoListaDeEspera.Asginado)
       .maybeSingle();
 
     if (error) {
@@ -363,10 +373,15 @@ async ingresarEnListaDeEspera() {
       .from('mesas_clientes')
       .insert([clienteMesa]);
 
-    await this.supabase
+    const { error: updateError } = await this.supabase
       .from('mesas')
-      .update(EstadoMesas.Ocupada)
-      .eq("id", clienteMesa.mesa_id)
+      .update({ estado: EstadoMesas.Ocupada })
+      .eq("id", mesa.id);
+
+    if (updateError) {
+      console.error('Error al actualizar el estado de la mesa:', updateError);
+      return;
+    }
 
   }
 

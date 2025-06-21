@@ -17,29 +17,45 @@ import { Cliente } from 'src/app/models';
 })
 export class AsignarMesaMaitrePage implements OnInit {
 
+  isLoading = false;
   cliente: Cliente | null = null;
   mesas: Mesa[] | null = null;
 
   constructor(private route: ActivatedRoute, private router: Router, private authService: AuthService) { }
 
   async ngOnInit() {
-    const id: string | null = this.route.snapshot.paramMap.get('id');
-    console.log('ID recibido:', id);
-    const cliente = await this.authService.getClienteById(id ?? undefined);
-    if (cliente) {
-      this.cliente = cliente;
-    } else {
-      console.error('Cliente no encontrado');
-
-    }
-    this.mesas = await this.authService.getMesas();
-    console.log(this.mesas)
+    this.init();
   }
 
-  async asignarClienteMesa(cliente:Cliente, mesa:Mesa) {
-    this.authService.asignarClienteAMesa(cliente, mesa);
-    this.mesas = await this.authService.getMesas();
-    console.log(this.mesas);
+  async init() {
+    this.isLoading = true;
+
+    setTimeout(async () => {
+      const id: string | null = this.route.snapshot.paramMap.get('id');
+      console.log('ID recibido:', id);
+      const cliente = await this.authService.getClienteById(id ?? undefined);
+      if (cliente) {
+        this.cliente = cliente;
+      } else {
+        console.error('Cliente no encontrado');
+
+      }
+      this.mesas = await this.authService.getMesas();
+      this.isLoading = false;
+    })
+  }
+
+
+  async asignarClienteMesa(cliente: Cliente, mesa: Mesa) {
+    this.isLoading = true;
+    setTimeout(async () => {
+      this.authService.asignarClienteAMesa(cliente, mesa);
+      this.mesas = await this.authService.getMesas();
+      console.log(this.mesas);
+      this.init();
+      this.isLoading = false;
+    })
+
   }
 
 }

@@ -16,14 +16,18 @@ import { Router } from '@angular/router';
 export class ListaDeEsperaMaitrePage implements OnInit {
 
   clientesPendientes: ListaDeEspera[] = [];
+  isLoading = false;
 
   constructor(private authService: AuthService, private router: Router) { }
 
-  async ngOnInit() {
-    this.clientesPendientes = await this.authService.getListaDeEspera()
+async ngOnInit() {
+  this.isLoading = true;
+  setTimeout(async () => {
+    this.clientesPendientes = await this.authService.getListaDeEspera();
     console.log(this.clientesPendientes);
-  }
-
+    this.isLoading = false; 
+  }, 1000);
+}
   VerMesasDisponibles(cliente: Cliente) {
     this.navTo('/asignar-mesa-maitre', cliente.id)
   }

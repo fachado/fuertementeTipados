@@ -321,7 +321,6 @@ private async handleIngresarAlLocal(jsonScanedData: JSONQr) {
   const alert = await this.createQrAlert(
     jsonScanedData.mensaje,
     () => {
-      this.processScanResult(this.scannedData);
       this.authService.ingresarEnListaDeEspera();
       this.goBack();
     }
@@ -331,25 +330,44 @@ private async handleIngresarAlLocal(jsonScanedData: JSONQr) {
 
 private async handleIngresarAMesa(jsonScanedData: JSONQr) {
   try {
-    const mesaAsignada = await this.authService.getMesaAsginada();
-    const mesaQR = parseInt(jsonScanedData.objeto['ID']);
-    
-    const mensaje = mesaAsignada !== mesaQR 
-      ? "Lo sentimos, esta mesa no fue asignada a su nombre"
-      : jsonScanedData.mensaje;
+    const mesaAsignada = await this.authService.getMesaAsginada(); // Ej: 3
+    const mesaQR = parseInt(jsonScanedData.objeto['ID']); // Ej: "3" => 3
 
+    if (isNaN(mesaQR)) {
+      await this.showToast('El código QR no contiene una mesa válida');
+      this.goBack();
+      return;
+    }
+
+    if(await this.authService.estaEnListaDeEspera()){
+      await this.showToast('Lo sentimos, el maitre debe asignarte una mesa antes');
+      this.goBack();
+      return;
+    }
+
+
+    // Si la mesa QR no coincide con la asignada
+    if (mesaQR !== mesaAsignada) {
+      await this.showToast('Lo sentimos, esta mesa no fue asignada a su nombre');
+      this.goBack();
+      return;
+    }
+
+
+    // Si coinciden, mostrar el alert para confirmar
     const alert = await this.createQrAlert(
-      mensaje,
-      () => {
-        this.processScanResult(this.scannedData);
-        this.authService.sentarseEnMesa();
+      jsonScanedData.mensaje,
+      async () => {
+        await this.authService.sentarseEnMesa();
         this.goBack();
-      }
+      },
+
     );
+
     await alert.present();
-    
+
   } catch (error) {
-    console.error('Error getting mesa asignada:', error);
+    console.error('Error verificando mesa asignada:', error);
     await this.showToast('Error verificando mesa asignada');
     this.goBack();
   }
@@ -373,13 +391,6 @@ private async createQrAlert(message: string, acceptHandler: () => void) {
     ]
   });
 }
-
-  // Método adicional para procesar el resultado del escaneo
-  private processScanResult(data: string) {
-    // Implementa aquí la lógica para manejar el dato escaneado
-    console.log('Procesando dato escaneado:', data);
-    // Ejemplo: guardar en storage, enviar a API, etc.
-  }
 
 
 

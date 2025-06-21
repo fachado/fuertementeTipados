@@ -66,6 +66,27 @@ export class LoginComponent {
 
     const { error, user } = await this.auth.login(correo, clave);
 
+      if (error?.message == 'alta_false' ) {
+        console.log(error)
+      setTimeout(async () => {
+        AppComponent.instance.toast.show('Un administrador debe aceptarte.', 3000);
+        this.isLoading = false;
+        await this.ui.hideLoading();
+      }, 1000);
+      return;
+    }
+
+    
+      if (error?.message == 'denied' ) {
+        console.log(error)
+      setTimeout(async () => {
+        AppComponent.instance.toast.show("La petición de registro fue denegada por un supervisor.", 3000);
+        this.isLoading = false;
+        await this.ui.hideLoading();
+      }, 1000);
+      return;
+    }
+
     if (error) {
       setTimeout(async () => {
         AppComponent.instance.toast.show('Credenciales incorrectas o usuario no existente.', 3000);
