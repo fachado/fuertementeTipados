@@ -65,6 +65,10 @@ export const routes: Routes = [
   {
     path: 'preguntas-mozo',
     loadComponent: () => import('./page/mozo/preguntas-mozo/preguntas-mozo.page').then( m => m.PreguntasMozoPage)
+  },
+    {
+    path: 'cliente-menu',
+    loadComponent: () => import('./page/cliente/cliente-menu/cliente-menu.page').then( m => m.ClienteMenuPage)
   }
 
 
