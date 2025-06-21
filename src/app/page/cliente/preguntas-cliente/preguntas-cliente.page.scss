@@ -1,0 +1,120 @@
+:host {
+  display: block;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  position: relative;
+}
+
+.contenido {
+  --background: linear-gradient(to bottom, var(--durazno), var(--blanco));
+  padding: 20px 16px;
+  /* Bajamos padding-bottom para que el contenido no quede oculto */
+  padding-bottom: 100px; 
+  overflow-y: auto;
+  height: 100%;
+}
+
+.preguntas-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Card */
+.pregunta-card {
+  background-color: #fff;
+  border-radius: var(--redondeado);
+  padding: 18px 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.pregunta-card:hover {
+  transform: scale(1.01);
+}
+
+.pregunta-titulo {
+  margin: 0 0 6px;
+  color: var(--naranja);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pregunta-texto {
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+.respuesta-box {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 10px;
+}
+
+.respuesta-box.respondida {
+  background-color: #f4fff3;
+  border-left: 4px solid #4caf50;
+  padding-left: 10px;
+}
+
+.respuesta-texto {
+  font-size: 14px;
+  color: #2e7d32;
+  margin: 0;
+}
+
+.esperando {
+  font-size: 14px;
+  font-style: italic;
+  color: #999;
+  margin: 0;
+}
+
+/* FORMULARIO FIJO ABAJO */
+
+.formulario-fijo {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  background: var(--blanco);
+  padding: 12px;
+  border-radius: var(--redondeado);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* El ion-item que contiene el input se adapta para ocupar todo el espacio disponible */
+.formulario-fijo ion-item.input-card {
+  flex: 1;
+  --background: #fff;
+  --border-radius: var(--redondeado);
+  box-shadow: none;
+  padding: 0 12px;
+  height: 44px;
+  margin: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+/* Ajustes para que ion-input no tenga margenes extra */
+.formulario-fijo ion-input {
+  height: 100%;
+  padding-left: 4px;
+}
+
+/* Botón de enviar ocupa sólo el tamaño necesario */
+.formulario-fijo ion-button {
+  --background: var(--naranja);
+  --background-activated: var(--durazno);
+  --color: var(--blanco);
+  --border-radius: var(--redondeado);
+  font-weight: 700;
+  font-size: 1rem;
+  height: 44px;
+  min-width: 100px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}

@@ -1,0 +1,38 @@
+<ion-header class="header header-nuevos-clientes">
+  <app-volver></app-volver>
+  <ion-toolbar>
+    <ion-title class="title">Preguntar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="contenido">
+  <div class="preguntas-container">
+    <div *ngFor="let p of preguntas" class="pregunta-card">
+      <h3 class="pregunta-titulo">Tu pregunta</h3>
+      <p class="pregunta-texto">{{ p.pregunta }}</p>
+
+      <div class="respuesta-box" [class.respondida]="p.respuesta">
+        <p *ngIf="p.respuesta" class="respuesta-texto">
+          <strong>Respuesta:</strong> {{ p.respuesta }}
+        </p>
+        <p *ngIf="!p.respuesta" class="esperando">
+          <em>Esperando respuesta...</em>
+        </p>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Formulario fijo abajo -->
+<form class="formulario-fijo" (ngSubmit)="enviarPregunta()">
+  <ion-item class="input-card" lines="none">
+    <ion-input
+      type="text"
+      [(ngModel)]="nuevaPregunta"
+      name="nuevaPregunta"
+      placeholder="Escribí tu pregunta"
+      required
+    ></ion-input>
+  </ion-item>
+  <ion-button expand="full" type="submit">Enviar pregunta</ion-button>
+</form>

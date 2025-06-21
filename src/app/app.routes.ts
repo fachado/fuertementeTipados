@@ -47,6 +47,10 @@ export const routes: Routes = [
     loadComponent: () => import('./page/cliente/home-cliente/home-cliente.page').then( m => m.HomeClientePage)
   },
   {
+    path: 'home-mozo',
+    loadComponent: () => import('./page/mozo/home-mozo/home-mozo.page').then( m => m.HomeMozoPage)
+  },
+  {
     path: 'qr-code-scanner',
     loadComponent: () => import('./page/general/qr-code-scanner/qr-code-scanner.page').then( m => m.QrCodeScannerPage)
   },
@@ -54,4 +58,14 @@ export const routes: Routes = [
     path: 'menu-cliente',
     loadComponent: () => import('./page/cliente/cliente-menu/cliente-menu.page').then( m => m.ClienteMenuPage)
   },
+  {
+    path: 'preguntas-cliente',
+    loadComponent: () => import('./page/cliente/preguntas-cliente/preguntas-cliente.page').then( m => m.PreguntasClientePage)
+  },
+  {
+    path: 'preguntas-mozo',
+    loadComponent: () => import('./page/mozo/preguntas-mozo/preguntas-mozo.page').then( m => m.PreguntasMozoPage)
+  }
+
+
 ]

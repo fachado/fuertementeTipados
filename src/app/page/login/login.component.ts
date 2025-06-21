@@ -101,22 +101,22 @@ export class LoginComponent {
     this.loginForm.reset();
     this.isLoading = false;
 
-    // Redirección según rol
-    switch (user.rol) {
-      case 'cliente':
-        this.router.navigate(['/home-cliente']);
-        break;
-      case 'mozo':
-        this.router.navigate(['/mozo']);
-        break;
-      case 'supervisor':
-        this.router.navigate(['/home-supervisor']);
-        break;
-      case 'maitre':
-        this.router.navigate(['/home-maitre']);
-        break;
-    }
+  // Redirección según rol
+  switch (user.rol) {
+    case 'cliente':
+      this.router.navigate(['/home-cliente']);
+      break;
+    case 'mozo':
+      this.router.navigate(['/home-mozo']);
+      break;
+    case 'supervisor':
+      this.router.navigate(['/home-supervisor']);
+      break;
+    case 'maitre':
+      this.router.navigate(['/home-maitre']);
+      break;
   }
+}
 
 
 
