@@ -13,71 +13,93 @@ import { AppComponent } from 'src/app/app.component';
 @Component({
   standalone: true,
   selector: 'app-login',
-  imports: [IonicModule, CommonModule, ReactiveFormsModule, RouterModule, FormsModule,CustomToastComponent,FormsModule],
+  imports: [IonicModule, CommonModule, ReactiveFormsModule, RouterModule, FormsModule, CustomToastComponent, FormsModule],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent {
   loginForm: FormGroup;
   mensaje = '';
-isLoading = false;
+  isLoading = false;
   @ViewChild('toast')
   toast: CustomToastComponent = new CustomToastComponent;
 
-  constructor(private fb: FormBuilder, private auth: AuthService, private router: Router,private ui: UiService) {
+  constructor(private fb: FormBuilder, private auth: AuthService, private router: Router, private ui: UiService) {
     this.loginForm = this.fb.group({
       correo: ['', [Validators.required, Validators.email]],
-  clave: ['', [Validators.required, Validators.minLength(6)]],
+      clave: ['', [Validators.required, Validators.minLength(6)]],
     });
   }
-async onLogin() {
-  const correoCtrl = this.loginForm.get('correo');
-  const claveCtrl = this.loginForm.get('clave');
+  async onLogin() {
+    const correoCtrl = this.loginForm.get('correo');
+    const claveCtrl = this.loginForm.get('clave');
 
-  // Validaciones detalladas
-  if (correoCtrl?.invalid || claveCtrl?.invalid) {
-    this.loginForm.markAllAsTouched();
+    // Validaciones detalladas
+    if (correoCtrl?.invalid || claveCtrl?.invalid) {
+      this.loginForm.markAllAsTouched();
 
-    if (correoCtrl?.errors?.['required']) {
-      AppComponent.instance.toast.show('El correo es obligatorio.', 3000);
+      if (correoCtrl?.errors?.['required']) {
+        AppComponent.instance.toast.show('El correo es obligatorio.', 1000);
+        return;
+      }
+
+      if (correoCtrl?.errors?.['email']) {
+        AppComponent.instance.toast.show('El formato del correo no es válido.', 1000);
+        return;
+      }
+
+      if (claveCtrl?.errors?.['required']) {
+        AppComponent.instance.toast.show('La contraseña es obligatoria.', 1000);
+        return;
+      }
+
+      if (claveCtrl?.errors?.['minlength']) {
+        AppComponent.instance.toast.show('La contraseña debe tener al menos 6 caracteres.', 1000);
+        return;
+      }
+
+      return;
+    }
+    // Si pasa las validaciones, continuar con login
+    const { correo, clave } = this.loginForm.value;
+    this.isLoading = true;
+
+    const { error, user } = await this.auth.login(correo, clave);
+
+      if (error?.message == 'alta_false' ) {
+        console.log(error)
+      setTimeout(async () => {
+        AppComponent.instance.toast.show('Un administrador debe aceptarte.', 3000);
+        this.isLoading = false;
+        await this.ui.hideLoading();
+      }, 1000);
       return;
     }
 
-    if (correoCtrl?.errors?.['email']) {
-      AppComponent.instance.toast.show('El formato del correo no es válido.', 3000);
+    
+      if (error?.message == 'denied' ) {
+        console.log(error)
+      setTimeout(async () => {
+        AppComponent.instance.toast.show("La petición de registro fue denegada por un supervisor.", 3000);
+        this.isLoading = false;
+        await this.ui.hideLoading();
+      }, 1000);
       return;
     }
 
-    if (claveCtrl?.errors?.['required']) {
-      AppComponent.instance.toast.show('La contraseña es obligatoria.', 3000);
+    if (error) {
+      setTimeout(async () => {
+        AppComponent.instance.toast.show('Credenciales incorrectas o usuario no existente.', 3000);
+        this.isLoading = false;
+        await this.ui.hideLoading();
+      }, 1000);
       return;
     }
 
-    if (claveCtrl?.errors?.['minlength']) {
-      AppComponent.instance.toast.show('La contraseña debe tener al menos 6 caracteres.', 3000);
-      return;
-    }
-
-    return;
-  }
-  // Si pasa las validaciones, continuar con login
-  const { correo, clave } = this.loginForm.value;
-  this.isLoading = true;
-
-  const { error, user } = await this.auth.login(correo, clave);
-
-  if (error) {
-    setTimeout(async () => {
-      AppComponent.instance.toast.show('Credenciales incorrectas o usuario no existente.', 3000);
-      this.isLoading = false;
-      await this.ui.hideLoading();
-    }, 1000);
-    return;
-  }
-
-  // Éxito
-  AppComponent.instance.toast.showGod('Inicio de sesión exitoso');
-  this.loginForm.reset();
+    // Éxito
+    AppComponent.instance.toast.showGod('Inicio de sesión exitoso');
+    this.loginForm.reset();
+    this.isLoading = false;
 
   // Redirección según rol
   switch (user.rol) {
@@ -105,5 +127,5 @@ async onLogin() {
 
 
 
-  
+
 }

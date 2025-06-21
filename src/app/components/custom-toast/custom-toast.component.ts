@@ -5,15 +5,15 @@ import { Component, Input } from '@angular/core';
   selector: 'app-custom-toast',
   templateUrl: './custom-toast.component.html',
   styleUrls: ['./custom-toast.component.scss'],
-  imports:[CommonModule]
+  imports: [CommonModule]
 })
 export class CustomToastComponent {
   @Input() message = '';
   @Input() duration = 3000;
 
   visible = false;
-visibleGod = false;
-messageGod = '';
+  visibleGod = false;
+  messageGod = '';
 
   show(message: string, duration = 3000) {
     this.message = message;
@@ -22,8 +22,8 @@ messageGod = '';
     setTimeout(() => this.visible = false, this.duration);
   }
   showGod(msg: string, duration = 3000) {
-  this.messageGod = msg;
-  this.visibleGod = true;
-  setTimeout(() => this.visibleGod = false, duration);
-}
+    this.messageGod = msg;
+    this.visibleGod = true;
+    setTimeout(() => this.visibleGod = false, duration);
+  }
 }

@@ -17,15 +17,15 @@ export class HomeClientePage implements OnInit {
   showEncuesta!: boolean;
   estaEnListaDeEspera!: boolean;
   showMenu!: boolean;
-isLoading = false;
+  isLoading = false;
 
   constructor(private authService: AuthService, private router: Router) { }
 
   async ngOnInit() {
     this.authService.getSession().then(async (user) => {
-      this.showEncuesta = await this.authService.estaEnListaDeEspera(user!.user.id);
+      this.showEncuesta = await this.authService.estaEnListaDeEspera();
       this.showMenu = await this.authService.estaSentadoEnMesa(user!.user.id);
-      this.estaEnListaDeEspera = await this.authService.estaEnListaDeEspera(user!.user.id);
+      this.estaEnListaDeEspera = await this.authService.estaEnListaDeEspera();
 
       console.log(this.showEncuesta);
       console.log(this.showMenu);
