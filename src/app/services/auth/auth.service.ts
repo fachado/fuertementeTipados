@@ -221,34 +221,34 @@ export class AuthService {
   }
 
   // Escribir  metodo para que el usuario se pueda sentar en la mensa. Hay que cambiar el estado de mesas-clientes a  
-async sentarseEnMesa() {
-  const { data: sessionData } = await this.supabase.auth.getUser();
-  const userId = sessionData.user?.id;
+  async sentarseEnMesa() {
+    const { data: sessionData } = await this.supabase.auth.getUser();
+    const userId = sessionData.user?.id;
 
 
-  const { data, error } = await this.supabase
-    .from("mesas_clientes")
-    .update({ estado: EstadoListaDeEspera.Sentado })  // <-- el nuevo estado
-    .eq("estado", EstadoListaDeEspera.Asginado)
-    .eq("cliente_id", userId);
+    const { data, error } = await this.supabase
+      .from("mesas_clientes")
+      .update({ estado: EstadoListaDeEspera.Sentado })  // <-- el nuevo estado
+      .eq("estado", EstadoListaDeEspera.Asginado)
+      .eq("cliente_id", userId);
 
-  if (error) {
-    console.error("Error actualizando estado a Sentado:", error);
-    throw error;
+    if (error) {
+      console.error("Error actualizando estado a Sentado:", error);
+      throw error;
+    }
+
+    return data;
   }
-
-  return data;
-}
 
   async getMesaAsginada() {
     const { data: sessionData } = await this.supabase.auth.getUser();
     const userId = sessionData.user?.id;
-
+    console.log(userId)
     let query = this.supabase
       .from("mesas_clientes")
-      .select("mesa_id")
-      .eq("estado", EstadoListaDeEspera.Asginado)
+      .select("*")
       .eq("cliente_id", userId)
+      .in("estado", [EstadoListaDeEspera.Sentado, EstadoListaDeEspera.Asginado])
       .single();
 
     const { data, error } = await query;
@@ -260,6 +260,7 @@ async sentarseEnMesa() {
 
     return data?.mesa_id;
   }
+
   async ingresarEnListaDeEspera() {
     const { data: sessionData } = await this.supabase.auth.getUser();
     const userId = sessionData.user?.id;
@@ -386,41 +387,41 @@ async sentarseEnMesa() {
   }
 
   async crearPreguntaDelCliente(pregunta: string, mesa: string): Promise<boolean> {
-  const { data: sessionData } = await this.supabase.auth.getUser();
-  const userId = sessionData.user?.id;
+    const { data: sessionData } = await this.supabase.auth.getUser();
+    const userId = sessionData.user?.id;
 
-  const { error } = await this.supabase
-    .from('preguntas_mozo')
-    .insert([{
-      id_cliente: userId,
-      mesa,
-      pregunta
-    }]);
+    const { error } = await this.supabase
+      .from('preguntas_mozo')
+      .insert([{
+        id_cliente: userId,
+        mesa,
+        pregunta
+      }]);
 
-  if (error) {
-    console.error('Error al crear pregunta del cliente:', error.message);
-    return false;
+    if (error) {
+      console.error('Error al crear pregunta del cliente:', error.message);
+      return false;
+    }
+
+    return true;
   }
 
-  return true;
-}
+  async getPreguntasYRespuestasDelCliente(): Promise<any[]> {
+    const { data: sessionData } = await this.supabase.auth.getUser();
+    const userId = sessionData.user?.id;
 
-async getPreguntasYRespuestasDelCliente(): Promise<any[]> {
-  const { data: sessionData } = await this.supabase.auth.getUser();
-  const userId = sessionData.user?.id;
+    const { data, error } = await this.supabase
+      .from('preguntas_mozo')
+      .select('*')
+      .eq('id_cliente', userId)
+      .order('fecha_pregunta', { ascending: false });
 
-  const { data, error } = await this.supabase
-    .from('preguntas_mozo')
-    .select('*')
-    .eq('id_cliente', userId)
-    .order('fecha_pregunta', { ascending: false });
+    if (error) {
+      console.error('Error al obtener preguntas del cliente:', error.message);
+      return [];
+    }
 
-  if (error) {
-    console.error('Error al obtener preguntas del cliente:', error.message);
-    return [];
+    return data;
   }
-
-  return data;
-}
 
 }

@@ -26,11 +26,6 @@ export class HomeClientePage implements OnInit {
       this.showEncuesta = await this.authService.estaEnListaDeEspera();
       this.showMenu = await this.authService.estaSentadoEnMesa(user!.user.id);
       this.estaEnListaDeEspera = await this.authService.estaEnListaDeEspera();
-
-      console.log(this.showEncuesta);
-      console.log(this.showMenu);
-      console.log(this.estaEnListaDeEspera);
-      console.log(await this.authService.getMesaAsginada())
     });
 
   }
