@@ -106,7 +106,7 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnolog�
 | Alejo            | Menú      | 18/6/25                | 19/6/25            | Listo 🟢             | Cliente
 | Alejo            | QR de ingreso al local      | 16/6/25                 | 17/6/25            | Listo 🟢             | Cliente
 | Agutin          | QR Mesa      | 16/6/25                 | 17/6/25            | Listo 🟢             | Cliente y Mozo
-|           | Realizar pedido     | -               | -           | Pendiente 🔴             | -
+| No designado          | Realizar pedido     | -               | -           | Pendiente 🔴             | -
 
 ---
 📅 Semana 5 **PRESENTACION DE LOS REQUERIMIENTOS PARA EL SEGUNDO PARCIAL**: 21/06 - 27/06
