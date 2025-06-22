@@ -133,7 +133,7 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnolog�
 ### Icono
 ![El Bocado - Gestión Gastronómica](assets/icon-only.png)
 ### QR de ingreso al local
-![Ingreso al local](assets/ingreso-local.png)
+![Ingreso al local](assets/ingreso-local.jpg)
 ### QR Mesa 1
 ![Mesa 1](assets/mesa-1.png)
 ### QR Mesa 2
