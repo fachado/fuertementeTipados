@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from 'src/app/services/auth/auth.service';
-import { Producto, Orden } from 'src/app/models';
+import { Producto, Item, ItemPedido } from 'src/app/models';
 import { UiService } from 'src/app/services/ui/ui.service';
 import { IonCard, IonCardTitle, IonCardHeader, IonCardContent, IonButton } from "@ionic/angular/standalone";
 import { AppComponent } from 'src/app/app.component';
@@ -24,10 +24,11 @@ export class ClienteMenuPage implements OnInit {
   fotosActuales: string[] = [];
   fotoIndex: number = 0;
   productos: Producto[] = [];
-  order: Orden = {};
+  order: Item = {};
   isLoading: boolean = false;
   mostrarFotosId: string | null = null;
   currentSlideIndex: { [key: string]: number } = {};
+  tiempoEstimadoEnMinutos: number = 0
 
   constructor(private authService: AuthService, private uiService: UiService, private router: Router) { }
 
@@ -59,6 +60,7 @@ export class ClienteMenuPage implements OnInit {
     this.isLoading = true;
     setTimeout(async () => {
       this.verOrdenOverlay = true;
+      this.calcularTiempoEstimado();
       document.body.classList.add('overlay-activo');
 
       this.isLoading = false;
@@ -109,6 +111,16 @@ export class ClienteMenuPage implements OnInit {
     }, 0);
   }
 
+  calcularTiempoEstimado() {
+    let seleccionados = this.productosSeleccionados;  
+    seleccionados.forEach((item)=>{
+       if (item.producto.tiempoEstimadoDePreparacion > this.tiempoEstimadoEnMinutos){
+        console.log(item.producto.tiempoEstimadoDePreparacion)
+        this.tiempoEstimadoEnMinutos = item.producto.tiempoEstimadoDePreparacion;
+       }
+    })
+  }
+
   get cantidadTotal(): number {
     return Object.values(this.order).reduce((a, b) => a + b, 0);
   }
@@ -116,10 +128,12 @@ export class ClienteMenuPage implements OnInit {
   public confirmarOrden() {
     this.isLoading = true;
     setTimeout(async () => {
-      this.navTo('home-cliente')
+      //this.navTo('home-cliente')
       this.cerrarOverlayOrden();
+      this.authService.generarOrden(this.productosSeleccionados);
+      
     }, 1000);
-    AppComponent.instance.toast.show("Orden creada correctamente");
+    AppComponent.instance.toast.show("Orden creada correctamente. Aguardé a la confirmació del mozo");
     this.isLoading = false;
   }
 
