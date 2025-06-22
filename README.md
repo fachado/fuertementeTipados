@@ -106,6 +106,9 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnolog�
 | Alejo            | Menú      | 18/6/25                | 19/6/25            | Listo 🟢             | Cliente
 | Alejo            | QR de ingreso al local      | 16/6/25                 | 17/6/25            | Listo 🟢             | Cliente
 | Agutin          | QR Mesa      | 16/6/25                 | 17/6/25            | Listo 🟢             | Cliente y Mozo
+| Agutin          | Chat cliente Mozo      | 16/6/25                 | 19/6/25            | Listo 🟢             | Cliente y Mozo
+| Ignacio            | Arreglo de toast      | 16/6/25                 | 17/6/25            | Listo 🟢             | General
+| Ignacio            | Arreglo de spinner      | 18/6/25                 | 17/6/25            | Listo 🟢             | General
 | No designado          | Realizar pedido     | -               | -           | Pendiente 🔴             | -
 
 ---
@@ -127,6 +130,9 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnolog�
 - Registro rápido con escaneao de DNI
 - Menú disponíble para realizar un pedido
 - Lectura de QR's
+- Lista de espera
+- Asignación de mesas por el maitre
+- Chat 
 ---
 
 ## 📷 Imágenes
