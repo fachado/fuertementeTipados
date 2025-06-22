@@ -85,22 +85,28 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnolog�
 | Agustin      | Chat Mozos-Cliente                                                   | 11/6/25           | 12/6/25      | Listo 🟢       | Mozo y Cliente   |
 | Ignacio      | Fix Spinner                                                 | 11/6/25           | 12/6/25      | Listo 🟢       | General          |
 | Ignacio      | Fix Toasts                                                 | -           | -      | Listo 🟢       | General          |
-| Ignacio      | Registro rapido con QR                                               | -                 | -            | -             | General          |
-| Alejo        | Menú                                                                 | -                 | -            | -             | Cliente          |
-| No designado | QR de ingreso al local:                                              | -                 | -            | -             | Cliente y Maitre |
-| No designado | QR Mesa:                                                             | -                 | -            | -             | Mozo y Cliente   |
+| Ignacio      | Registro rapido con QR                                               | -                 | -            | Pendiente 🔴             | General          |
+| Alejo        | Menú                                                                 | -                 | -            | Pendiente 🔴             | Cliente          |
+| No designado | QR de ingreso al local:                                              | -                 | -            | Pendiente 🔴             | Cliente y Maitre |
+| No designado | QR Mesa:                                                             | -                 | -            | Pendiente 🔴             | Mozo y Cliente   |
 
 ---
 
 📅 Semana 4: 14/06 - 20/06
 
 🔁 **Tareas del sprint anterior no completadas:** 
+- Registro rapido con QR
+- Menú
+- QR de ingreso al local:
+- QR Mesa
 
-| Responsable | Tarea | Fecha de comienzo | Fecha de fin | Estado actual |
-| ----------- | ----- | ----------------- | ------------ | ------------- |
-|             |       | -                 | -            | -             |
-|             |       | -                 | -            | -             |
-|             |       | -                 | -            | -             |
+| Responsable | Tarea | Fecha de comienzo | Fecha de fin | Estado actual | Scope |
+| ----------- | ----- | ----------------- | ------------ | ------------- | ---------------- |
+| Alejo            | Registro rapido con QR       | 16/6/25                 | 17/6/25            | Listo 🟢             | Cliente
+| Alejo            | Menú      | 18/6/25                | 19/6/25            | Listo 🟢             | Cliente
+| Alejo            | QR de ingreso al local      | 16/6/25                 | 17/6/25            | Listo 🟢             | Cliente
+| Agutin          | QR Mesa      | 16/6/25                 | 17/6/25            | Listo 🟢             | Cliente y Mozo
+|           | Realizar pedido     | -               | -           | Pendiente 🔴             | -
 
 ---
 📅 Semana 5 **PRESENTACION DE LOS REQUERIMIENTOS PARA EL SEGUNDO PARCIAL**: 21/06 - 27/06
@@ -118,13 +124,22 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnolog�
 ## 📊 Funcionalidades
 - Registro de usuarios
 - Alta usuarios desde el perfil de supervisor
-
-
+- Registro rápido con escaneao de DNI
+- Menú disponíble para realizar un pedido
+- Lectura de QR's
 ---
 
 ## 📷 Imágenes
 ### Icono
 ![El Bocado - Gestión Gastronómica](assets/icon-only.png)
+### QR de ingreso al local
+![Ingreso al local](assets/ingreso-local.png)
+### QR Mesa 1
+![Mesa 1](assets/mesa-1.png)
+### QR Mesa 2
+![Mesa 1](assets/mesa-2.png)
+### QR Mesa 3
+![Mesa 1](assets/mesa-3.png)
 
 ---
 
