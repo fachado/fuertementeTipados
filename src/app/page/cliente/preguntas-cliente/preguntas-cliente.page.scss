@@ -1,22 +1,27 @@
-:host {
-  display: block;
-  height: 100vh;
-  font-family: 'Segoe UI', sans-serif;
-  position: relative;
+.preguntas-cliente-page {
+  flex-grow: 1;
+  min-height: calc(100vh - 60px);
+  background: linear-gradient(to top, var(--blanco), var(--naranja));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 30px 16px;
+  overflow-y: auto;
 }
 
-.contenido {
-  --background: linear-gradient(to bottom, var(--durazno), var(--blanco));
-  padding: 20px 16px;
-  /* Bajamos padding-bottom para que el contenido no quede oculto */
-  padding-bottom: 100px; 
-  overflow-y: auto;
-  height: 100%;
+.header-preguntas-cliente {
+  background-color: var(--naranja);
+  text-align: center;
+  padding-top: var(--altura-header);
+  z-index: 10;
+  color: var(--blanco);
 }
 
 .preguntas-container {
   display: flex;
   flex-direction: column;
+  width: 400px;
   gap: 20px;
 }
 
@@ -27,10 +32,6 @@
   padding: 18px 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   transition: transform 0.2s ease;
-}
-
-.pregunta-card:hover {
-  transform: scale(1.01);
 }
 
 .pregunta-titulo {
@@ -55,12 +56,13 @@
   background-color: #f4fff3;
   border-left: 4px solid #4caf50;
   padding-left: 10px;
+  padding-top: 5px;
 }
 
 .respuesta-texto {
   font-size: 14px;
   color: #2e7d32;
-  margin: 0;
+  margin-top: 0;
 }
 
 .esperando {
@@ -84,7 +86,6 @@
   display: flex;
   gap: 12px;
   align-items: center;
-  z-index: 1000;
 }
 
 /* El ion-item que contiene el input se adapta para ocupar todo el espacio disponible */
@@ -104,13 +105,14 @@
 .formulario-fijo ion-input {
   height: 100%;
   padding-left: 4px;
+  color: var(--negro);
 }
 
 /* Botón de enviar ocupa sólo el tamaño necesario */
 .formulario-fijo ion-button {
   --background: var(--naranja);
   --background-activated: var(--durazno);
-  --color: var(--blanco);
+  --color: var(--nergo);
   --border-radius: var(--redondeado);
   font-weight: 700;
   font-size: 1rem;

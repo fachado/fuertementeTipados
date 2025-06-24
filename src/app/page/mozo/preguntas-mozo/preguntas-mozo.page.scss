@@ -1,4 +1,18 @@
+.preguntas-mozo-page {
+  flex-grow: 1;
+  min-height: calc(100vh - 60px);
+  background: linear-gradient(to top, var(--blanco), var(--naranja));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 30px 16px;
+  overflow-y: auto;
+}
+
+
 .card-respuesta {
+  width: 400px;
   background-color: var(--blanco);
   border-radius: var(--redondeado);
   padding: 16px 20px;
@@ -7,14 +21,19 @@
   transition: transform 0.15s ease;
 }
 
-.card-respuesta:hover {
-  transform: scale(1.02);
+.header-preguntas-mozo {
+  background-color: var(--naranja);
+  text-align: center;
+  padding-top: var(--altura-header);
+  z-index: 10;
+  color: var(--blanco);
 }
 
 .card-respuesta p {
+
   margin: 6px 0;
   font-size: 15px;
-  color: #333;
+  color: var(--negro);
 }
 
 .card-respuesta strong {
@@ -31,9 +50,8 @@
 .input-card {
   --background: var(--blanco);
   --border-radius: var(--redondeado);
-  box-shadow: 0 2px 6px rgba(0,0,0,0.07);
-  padding: 10px 14px;
-  height: 44px;
+  box-shadow: 0 1px  var(--negro);
+  color: var(--negro);
 }
 
 .btn-responder {

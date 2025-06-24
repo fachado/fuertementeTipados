@@ -46,7 +46,7 @@ export type ClienteMesa = {
 export type JSONQr = {
     type: string,
     mensaje: string,
-     objeto: {
+    objeto: {
         content?: string;
         length?: number;
         rawData?: string;
@@ -56,13 +56,13 @@ export type JSONQr = {
 }
 
 export type dniData1 = {
-  codigo: string;
-  apellido: string;
-  nombre: string;
-  genero: string;
-  dni: string;
-  fechaNacimiento: string;
-  fechaExpedicion: string;
+    codigo: string;
+    apellido: string;
+    nombre: string;
+    genero: string;
+    dni: string;
+    fechaNacimiento: string;
+    fechaExpedicion: string;
 };
 
 export type Producto = {
@@ -77,9 +77,24 @@ export type Producto = {
     areaDePreparacion: number
 }
 
-export type Orden = {
-  [productoId: string]: number;
+export type Item = {
+    [productoId: string]: number;
 };
+
+export type ItemPedido = {
+    producto: Producto;
+    cantidad: number;
+    estado?: EstadoProducto;
+    pedido_id?: number;
+}
+
+export type Pedido = {
+    id: number;
+    cliente: string;
+    estado: EstadoPedido;
+    mesa: Mesa;
+}
+
 
 // Enums
 
@@ -114,4 +129,20 @@ export enum EstadoListaDeEspera {
     Esperando = 0,
     Asginado = 1,
     Sentado = 2
+}
+
+export enum EstadoPedido {
+    PendienteDeAprobacion = 0,
+    ComandaEnviada = 1,
+    EnProceso = 2,
+    Listo = 3,
+    Terminado = 4
+}
+
+export enum EstadoProducto {
+    PedidoPendienteDeAprobacion = 0,
+    ComandaRecibida = 1,
+    EnProceso = 2,
+    Listo = 3,
+    Terminado = 4
 }

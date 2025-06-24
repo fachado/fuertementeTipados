@@ -6,18 +6,19 @@ import { IonButton, IonItem, IonContent, IonList, IonLabel, IonInput, IonIcon, I
 import { AuthService } from 'src/app/services/auth/auth.service';
 import { Router } from '@angular/router';
 import { VolverComponent } from "../../../components/volver/volver.component";
+import { Mesa } from 'src/app/models';
 
 @Component({
   selector: 'app-preguntas-cliente',
   standalone: true,
   templateUrl: './preguntas-cliente.page.html',
   styleUrls: ['./preguntas-cliente.page.scss'],
-  imports: [IonToolbar, IonTitle, IonHeader, IonContent, IonItem, IonInput, IonButton, CommonModule, FormsModule, VolverComponent]
+  imports: [IonItem, IonInput, IonButton, CommonModule, FormsModule]
 })
 export class PreguntasClientePage implements OnInit {
   preguntas: any[] = [];
   nuevaPregunta: string = '';
-  mesa = "";
+  isLoading = false;
 
   constructor(
     private preguntaService: PreguntaService,
@@ -26,18 +27,27 @@ export class PreguntasClientePage implements OnInit {
   ) { }
 
   async ngOnInit() {
-    this.preguntas = await this.preguntaService.getPreguntasDelCliente();
-    this.mesa = await this.auth.getMesaAsginada()
+
+    setTimeout(async () => {
+      this.isLoading = true;
+      this.preguntas = await this.preguntaService.getPreguntasDelCliente();
+      this.isLoading = false;
+    }, 1000)
   }
 
   async enviarPregunta() {
     if (!this.nuevaPregunta.trim()) return;
+    setTimeout(async () => {
+      this.isLoading = true;
+      const success = await this.preguntaService.crearPregunta(this.nuevaPregunta, await this.auth.getMesaAsginada());
+      if (success) {
+        this.nuevaPregunta = '';
+        this.preguntas = await this.preguntaService.getPreguntasDelCliente();
+      }
+      this.isLoading = false;
+    }, 1000)
 
-    const success = await this.preguntaService.crearPregunta(this.nuevaPregunta, this.mesa);
-    if (success) {
-      this.nuevaPregunta = '';
-      this.preguntas = await this.preguntaService.getPreguntasDelCliente();
-    }
+
   }
 
   CerrarCesion() {

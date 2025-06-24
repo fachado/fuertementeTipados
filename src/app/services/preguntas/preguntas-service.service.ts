@@ -12,9 +12,6 @@ export class PreguntaService {
     const { data: session } = await this.supabase.auth.getSession();
     const userId = session?.session?.user?.id;
 
-    console.log('userId:', userId);  // Confirmación
-    console.log('pruebita');
-
     if (!userId) {
       console.error('No se pudo obtener el ID del usuario.');
       return false;
@@ -23,8 +20,8 @@ export class PreguntaService {
     const { error } = await this.supabase.from('preguntas_mozo').insert([
       {
         id_cliente: userId,
-        mesa,
-        pregunta,
+        mesa: mesa,
+        pregunta: pregunta,
         fecha_pregunta: new Date().toISOString()
       }
     ]);

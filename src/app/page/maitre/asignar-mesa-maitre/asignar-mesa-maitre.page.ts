@@ -7,6 +7,7 @@ import { Router } from '@angular/router';
 import { ClienteMesa, Mesa } from 'src/app/models';
 import { AuthService } from 'src/app/services/auth/auth.service';
 import { Cliente } from 'src/app/models';
+import { AppComponent } from 'src/app/app.component';
 
 @Component({
   selector: 'app-asignar-mesa-maitre',
@@ -54,8 +55,13 @@ export class AsignarMesaMaitrePage implements OnInit {
       console.log(this.mesas);
       this.init();
       this.isLoading = false;
+      AppComponent.instance.toast.show("Mesa asignada correctamente");
+      this.navTo('/home-maitre')
     })
-
   }
 
+
+  navTo(path: string) {
+    this.router.navigate([path]);
+  }
 }
