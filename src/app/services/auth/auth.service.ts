@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment.prod';
 import { createClient } from '@supabase/supabase-js';
-import { Cliente, Mesa, ClienteMesa, Estado, EstadoMesas, EstadoListaDeEspera, ListaDeEspera, Producto } from 'src/app/models';
+import { Cliente, Mesa, ClienteMesa, Pedido, EstadoMesas, EstadoListaDeEspera, ListaDeEspera, Producto, ItemPedido, EstadoPedido, EstadoProducto } from 'src/app/models';
 
 @Injectable({
   providedIn: 'root'
@@ -419,6 +419,159 @@ export class AuthService {
     if (error) {
       console.error('Error al obtener preguntas del cliente:', error.message);
       return [];
+    }
+
+    return data;
+  }
+
+  async generarOrden(pedido: ItemPedido[]) {
+    const { data: sessionData } = await this.supabase.auth.getUser();
+    const userId = sessionData.user?.id;
+
+    if (!userId) {
+      throw new Error('Usuario no autenticado');
+    }
+
+    // Create the main order
+    const { data, error } = await this.supabase
+      .from('pedidos')
+      .insert({
+        cliente_id: userId,
+        estado: EstadoPedido.PendienteDeAprobacion,
+        mesa_id: this.getMesaAsginada()
+      })
+      .select();
+
+    if (error) {
+      throw new Error(`Error creating order: ${error.message}`);
+    }
+
+    const pedido_id = data[0].id;
+    console.log('Created order:', data);
+
+    const itemsToInsert: any[] = [];
+
+    for (const item of pedido) {
+      for (let i = 0; i < item.cantidad; i++) {
+        itemsToInsert.push({
+          pedido_id: pedido_id,
+          producto_id: item.producto.id,
+          estado: EstadoProducto.PedidoPendienteDeAprobacion,
+        });
+      }
+    }
+
+    if (itemsToInsert.length > 0) {
+      const { data: itemsData, error: itemsError } = await this.supabase
+        .from('pedidos_productos')
+        .insert(itemsToInsert);
+
+      if (itemsError) {
+        console.error('Batch insert error:', itemsError);
+        throw new Error(`Error creating order items: ${itemsError.message}`);
+      }
+
+      console.log(`Successfully inserted ${itemsToInsert.length} items`);
+      return { order: data[0], items: itemsData };
+    }
+
+    return { order: data[0], items: [] };
+  }
+
+  async aceptarPedidoMozo(pedido: { id: number }) {
+    const pedidoId = pedido.id;
+
+    if (!pedidoId) {
+      throw new Error('Pedido inválido: falta el ID');
+    }
+
+    // 1. Actualizar el estado del pedido
+    const { error: pedidoError } = await this.supabase
+      .from('pedidos')
+      .update({ estado: EstadoPedido.ComandaEnviada })
+      .eq('id', pedidoId);
+
+    if (pedidoError) {
+      console.error('Error actualizando el pedido:', pedidoError);
+      throw new Error(`No se pudo actualizar el pedido: ${pedidoError.message}`);
+    }
+
+    // 2. Actualizar el estado de los productos del pedido
+    const { error: productosError } = await this.supabase
+      .from('pedidos_productos')
+      .update({ estado: EstadoProducto.ComandaRecibida })
+      .eq('pedido_id', pedidoId);
+
+    if (productosError) {
+      console.error('Error actualizando productos:', productosError);
+      throw new Error(`No se pudo actualizar los productos: ${productosError.message}`);
+    }
+
+    console.log(`Pedido ${pedidoId} aceptado por mozo.`);
+  }
+
+  async rechazarPedidoMozo(pedido: { id: number }) {
+    const pedidoId = pedido.id;
+
+    if (!pedidoId) {
+      throw new Error('Pedido inválido: falta el ID');
+    }
+
+    // 1. Actualizar el estado del pedido
+    const { error: pedidoError } = await this.supabase
+      .from('pedidos')
+      .update({ estado: EstadoPedido.Terminado })
+      .eq('id', pedidoId);
+
+    if (pedidoError) {
+      console.error('Error actualizando el pedido:', pedidoError);
+      throw new Error(`No se pudo actualizar el pedido: ${pedidoError.message}`);
+    }
+
+    // 2. Actualizar el estado de los productos del pedido
+    const { error: productosError } = await this.supabase
+      .from('pedidos_productos')
+      .update({ estado: EstadoProducto.Terminado })
+      .eq('pedido_id', pedidoId);
+
+    if (productosError) {
+      console.error('Error actualizando productos:', productosError);
+      throw new Error(`No se pudo actualizar los productos: ${productosError.message}`);
+    }
+
+    console.log(`Pedido ${pedidoId} aceptado por mozo.`);
+  }
+
+
+
+
+  async getPedidosPendientes(): Promise<Pedido[]> {
+    const { data } = await this.supabase
+      .from('pedidos')
+      .select("*,mesa:mesa_id(*)")
+      .eq('estado', EstadoPedido.PendienteDeAprobacion)
+
+    return data as Pedido[];
+  }
+
+  async getProductosDePedido(pedidoId: number): Promise<any[]> {
+    if (!pedidoId) {
+      throw new Error('ID de pedido no proporcionado');
+    }
+
+    const { data, error } = await this.supabase
+      .from('pedidos_productos')
+      .select(`
+      *,
+      producto:producto_id (
+        id, nombre, descripcion, precio, tiempoEstimadoDePreparacion
+      )
+    `)
+      .eq('pedido_id', pedidoId);
+
+    if (error) {
+      console.error('Error al obtener productos del pedido:', error.message);
+      throw error;
     }
 
     return data;

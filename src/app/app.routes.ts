@@ -69,7 +69,12 @@ export const routes: Routes = [
     {
     path: 'cliente-menu',
     loadComponent: () => import('./page/cliente/cliente-menu/cliente-menu.page').then( m => m.ClienteMenuPage)
+  },
+  {
+    path: 'pedidos-pendientes-mozo',
+    loadComponent: () => import('./page/mozo/pedidos-pendientes-mozo/pedidos-pendientes-mozo.page').then( m => m.PedidosPendientesMozoPage)
   }
+
 
 
 ]

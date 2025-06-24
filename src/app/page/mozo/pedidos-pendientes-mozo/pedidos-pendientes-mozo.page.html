@@ -1,0 +1,34 @@
+<header class=" header-nuevos-clientes">
+  <h1 class="title">Pendientes</h1>
+</header>
+
+<ion-content>
+  <main class="home-supervisor-page">
+    <div class="card-list-container">
+      <ion-card class="menu-card" *ngFor="let pedido of pedidosPendientes">
+        <ion-card-header>
+          <ion-card-title>MESA {{ pedido.mesa.id }}</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content class="cliente-card-content">
+          <div class="cliente-info">
+            <p><strong>Tiempo estimado:</strong>
+              {{ getTiempoMaximo(pedido.id) }} min
+            </p>
+            <p><strong>Ubicación:</strong>
+              {{ pedido.mesa.ubicacion || 'No disponible' }}
+            </p>
+          </div>
+
+          <div class="cliente-actions">
+            <ion-button class="accept-btn" (click)="aceptarPedido(pedido)">Aceptar</ion-button>
+            <ion-button class="cancel-btn" (click)="rechazarPedido(pedido)">Rechazar</ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+    <div *ngIf="isLoading" class="custom-spinner">
+      <img src="../../../assets/icon/favicon.svg" alt="Cargando..." />
+    </div>
+  </main>
+</ion-content>
