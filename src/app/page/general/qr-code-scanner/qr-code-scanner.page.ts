@@ -4,7 +4,7 @@ import { IonContent, IonButton, IonIcon, IonCard, IonCardContent, AlertControlle
 import { addIcons } from 'ionicons';
 import { qrCodeOutline, cameraOutline, stopCircleOutline, infiniteOutline } from 'ionicons/icons';
 import { BarcodeScanner } from '@capacitor-community/barcode-scanner';
-import { JSONQr,dniData1 } from 'src/app/models';
+import { JSONQr, dniData1 } from 'src/app/models';
 import { AuthService } from 'src/app/services/auth/auth.service';
 import { QRCodeScannerService } from 'src/app/services/qRCodeScanenr/q-rcode-scanner.service';
 
@@ -270,127 +270,128 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
     }
   }
 
-private async showResultAndGoBack() {
-  if (!this.scannedData) {
-    this.goBack();
-    return;
-  }
-
-  try {
-    const jsonScanedData: JSONQr = JSON.parse(this.scannedData);
-
-
-    if(this.scannedData.startsWith('00')){
-      const [codigo, apellido, nombre, genero, dni, fechaNacimiento, fechaExpedicion] = this.scannedData.split('@');
-      let dniDta : dniData1 = {
-        codigo: codigo,
-        apellido: apellido,
-        nombre: nombre,
-        genero: genero,
-        dni: dni,
-        fechaNacimiento: fechaNacimiento,
-        fechaExpedicion: fechaExpedicion,
-      }
-      this.qRCodeScannerService.setQrData(JSON.stringify(dniDta));
+  private async showResultAndGoBack() {
+    if (!this.scannedData) {
       this.goBack();
+      return;
     }
 
-    
-    switch (jsonScanedData.type) {
-      case "ingresar_al_local":
-        await this.handleIngresarAlLocal(jsonScanedData);
-        break;
-        
-      case "ingresar_a_mesa":
-        await this.handleIngresarAMesa(jsonScanedData);
-        break;
-        
-      default:
-        await this.showToast(`Tipo de QR no reconocido: ${jsonScanedData.type}`);
+    try {
+      const jsonScanedData: JSONQr = JSON.parse(this.scannedData);
+
+
+      if (this.scannedData.startsWith('00')) {
+        const [codigo, apellido, nombre, genero, dni, fechaNacimiento, fechaExpedicion] = this.scannedData.split('@');
+        let dniDta: dniData1 = {
+          codigo: codigo,
+          apellido: apellido,
+          nombre: nombre,
+          genero: genero,
+          dni: dni,
+          fechaNacimiento: fechaNacimiento,
+          fechaExpedicion: fechaExpedicion,
+        }
+        this.qRCodeScannerService.setQrData(JSON.stringify(dniDta));
         this.goBack();
-        break;
+      }
+
+
+      switch (jsonScanedData.type) {
+        case "ingresar_al_local":
+          await this.handleIngresarAlLocal(jsonScanedData);
+          break;
+
+        case "ingresar_a_mesa":
+          await this.handleIngresarAMesa(jsonScanedData);
+          break;
+
+        default:
+          await this.showToast(`Tipo de QR no reconocido: ${jsonScanedData.type}`);
+          this.goBack();
+          break;
+      }
+
+    } catch (error) {
+      console.error('Error parsing QR data:', error);
+      this.goBack();
     }
-    
-  } catch (error) {
-    console.error('Error parsing QR data:', error);
-    this.goBack();
   }
-}
 
-private async handleIngresarAlLocal(jsonScanedData: JSONQr) {
-  const alert = await this.createQrAlert(
-    jsonScanedData.mensaje,
-    () => {
-      this.authService.ingresarEnListaDeEspera();
-      this.goBack();
-    }
-  );
-  await alert.present();
-}
-
-private async handleIngresarAMesa(jsonScanedData: JSONQr) {
-  try {
-    const mesaAsignada = await this.authService.getMesaAsginada(); // Ej: 3
-    const mesaQR = parseInt(jsonScanedData.objeto['ID']); // Ej: "3" => 3
-
-    if (isNaN(mesaQR)) {
-      await this.showToast('El código QR no contiene una mesa válida');
-      this.goBack();
-      return;
-    }
-
-    if(await this.authService.estaEnListaDeEspera()){
-      await this.showToast('Lo sentimos, el maitre debe asignarte una mesa antes');
-      this.goBack();
-      return;
-    }
-
-
-    // Si la mesa QR no coincide con la asignada
-    if (mesaQR !== mesaAsignada) {
-      await this.showToast('Lo sentimos, esta mesa no fue asignada a su nombre');
-      this.goBack();
-      return;
-    }
-
-
-    // Si coinciden, mostrar el alert para confirmar
+  private async handleIngresarAlLocal(jsonScanedData: JSONQr) {
     const alert = await this.createQrAlert(
       jsonScanedData.mensaje,
-      async () => {
-        await this.authService.sentarseEnMesa();
+      () => {
+        this.authService.ingresarEnListaDeEspera();
         this.goBack();
-      },
-
-    );
-
-    await alert.present();
-
-  } catch (error) {
-    console.error('Error verificando mesa asignada:', error);
-    await this.showToast('Error verificando mesa asignada');
-    this.goBack();
-  }
-}
-
-private async createQrAlert(message: string, acceptHandler: () => void) {
-  return await this.alertController.create({
-    header: '✅ QR Escaneado',
-    message: message,
-    buttons: [
-      {
-        text: 'Aceptar',
-        handler: acceptHandler
-      },
-      {
-        text: 'Volver a escanear',
-        handler: async () => {
-          await this.restartScanner();
-        }
       }
-    ]
-  });
-}
+    );
+    await alert.present();
+  }
+
+  private async handleIngresarAMesa(jsonScanedData: JSONQr) {
+    try {
+      const mesaAsignada = await this.authService.getMesaAsginada(); // Ej: 3
+      const mesaQR = parseInt(jsonScanedData.objeto['ID']); // Ej: "3" => 3
+
+      if (isNaN(mesaQR)) {
+        await this.showToast('El código QR no contiene una mesa válida');
+        this.goBack();
+        return;
+      }
+
+      // Si el cleinte quiere exacanear el QR de una mesa y no fue asignado
+      if (!(await this.authService.estaEnListaDeEspera())) {
+        await this.showToast('Lo sentimos, el maitre debe asignarte una mesa antes');
+        this.goBack();
+        return;
+      }
+
+
+      // Si la mesa QR no coincide con la asignada
+      if (mesaQR !== mesaAsignada) {
+        await this.showToast('Lo sentimos, esta mesa no fue asignada a su nombre');
+        this.goBack();
+        return;
+      }
+
+
+      // Si coinciden, mostrar el alert para confirmar
+      const alert = await this.createQrAlert(
+        jsonScanedData.mensaje,
+        async () => {
+          await this.authService.sentarseEnMesa();
+          this.goBack();
+        },
+
+      );
+
+      await alert.present();
+
+    } catch (error) {
+      console.error('Error verificando mesa asignada:', error);
+      await this.showToast('Error verificando mesa asignada');
+      this.goBack();
+    }
+  }
+
+  private async createQrAlert(message: string, acceptHandler: () => void) {
+    return await this.alertController.create({
+      header: '✅ QR Escaneado',
+      message: message,
+      buttons: [
+        {
+          text: 'Aceptar',
+          handler: acceptHandler
+        },
+        {
+          text: 'Volver a escanear',
+          handler: async () => {
+            await this.restartScanner();
+          }
+        }
+      ]
+    });
+  }
 
 
 
