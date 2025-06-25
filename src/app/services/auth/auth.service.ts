@@ -577,4 +577,55 @@ export class AuthService {
     return data;
   }
 
+  async clienteTienePedidoAceptado(): Promise<boolean> {
+    const { data: sessionData } = await this.supabase.auth.getUser();
+    const userId = sessionData.user?.id;
+
+    if (!userId) {
+      console.error("Usuario no autenticado");
+      return false;
+    }
+
+    const { data, error } = await this.supabase
+      .from("pedidos")
+      .select("*")
+      .eq("cliente_id", userId)
+      .eq("estado", EstadoPedido.ComandaEnviada)
+      .maybeSingle();
+
+    if (error) {
+      console.error("Error al verificar pedido pendiente:", error.message);
+      return false;
+    }
+
+    return !!data;
+  }
+
+  async getPedidoAsignadoAlCliente(): Promise<Pedido | null> {
+  const { data: sessionData } = await this.supabase.auth.getUser();
+  const userId = sessionData.user?.id;
+
+  if (!userId) {
+    console.error("Usuario no autenticado");
+    return null;
+  }
+
+  const { data, error } = await this.supabase
+    .from("pedidos")
+    .select("*")
+    .eq("cliente_id", userId)
+    .order("id", { ascending: false }) 
+    .limit(1)
+    .single();
+
+  if (error) {
+    console.error("Error al obtener pedido asignado:", error.message);
+    return null;
+  }
+
+  return data as Pedido;
+}
+
+
+
 }
