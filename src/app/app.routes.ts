@@ -81,7 +81,11 @@ export const routes: Routes = [
   {
     path: 'pedidos-cocina',
     loadComponent: () => import('./page/empleados/pedidos-cocinero/pedidos-cocinero.page').then( m => m.PedidosCocineroPage)
+  },  {
+    path: 'pedidos-bar',
+    loadComponent: () => import('./page/empleados/pedidos-bar/pedidos-bar.page').then( m => m.PedidosBarPage)
   },
+
 
 
 

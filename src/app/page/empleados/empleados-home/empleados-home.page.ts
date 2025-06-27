@@ -33,7 +33,7 @@ export class EmpleadosHomePage implements OnInit {
         if ( await rol === 'cocinero') {
     this.router.navigate(['pedidos-cocina']);
   } else if ( await rol === 'bartender') {
-    this.router.navigate(['/empleados/pedidos-bar']);
+    this.router.navigate(['pedidos-bar']);
   } else {
     // Opcional: mensaje o acceso restringido
   }

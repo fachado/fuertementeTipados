@@ -606,21 +606,19 @@ const mesaId = await this.getMesaAsginada();
 
 
 
-
 async getProductosPendientesPorArea(area: number): Promise<any[]> {
   // Paso 1: traer productos pendientes
   const { data: productosPedidos, error: errorPedidos } = await this.supabase
     .from('pedidos_productos')
     .select('*')
-    .in('estado', [0, 1, 2]); // estados pendientes, por ejemplo
+    .in('estado', [0, 1, 2]);
 
   if (errorPedidos) {
     console.error('Error en pedidos_productos:', errorPedidos);
     return [];
   }
-  console.log('Productos pedidos (pedidos_productos):', productosPedidos);
 
-  // Paso 2: traer todos los productos para filtrar por área
+  // Paso 2: traer productos para obtener el área
   const { data: productos, error: errorProductos } = await this.supabase
     .from('productos')
     .select('id, nombre, areaDePreparacion, tiempoEstimadoDePreparacion');
@@ -629,58 +627,54 @@ async getProductosPendientesPorArea(area: number): Promise<any[]> {
     console.error('Error en productos:', errorProductos);
     return [];
   }
-  console.log('Productos disponibles (productos):', productos);
 
-  // Paso 3: filtrar y combinar datos
- const productosFiltrados = productosPedidos
-  .map(pedidoProducto => {
-    // 1. Por cada elemento pedidoProducto del array productosPedidos (que es un pedido de producto),
-    //    busca en el array productos (que tiene los datos de productos) el producto cuyo id coincida
-    //    con el producto_id del pedidoProducto.
-    const productoDetalle = productos.find(prod => prod.id === pedidoProducto.producto_id);
+  // Paso 3: traer pedidos para saber la mesa asociada
+  const { data: pedidos, error: errorPedidosMesa } = await this.supabase
+    .from('pedidos')
+    .select('id, mesa_id');
 
-    // 2. Si encontró productoDetalle (no es undefined), hace un log con el nombre y área.
-    if (productoDetalle) {
-      console.log(`Producto ${productoDetalle.nombre} - areaDePreparacion:`, productoDetalle.areaDePreparacion);
-    }
+  if (errorPedidosMesa) {
+    console.error('Error en pedidos (para mesa_id):', errorPedidosMesa);
+    return [];
+  }
 
-    // 3. Compara la propiedad areaDePreparacion del productoDetalle con el parámetro 'area' que le pasaron a la función.
-    //    La comparación con '==' intenta ser menos estricta, acepta que uno sea string y otro number, por ejemplo.
-    //    Si coinciden, significa que ese pedidoProducto es del área que queremos (por ejemplo, cocina o bar).
-    if (productoDetalle && productoDetalle.areaDePreparacion == area) {
-      // 4. Si coincide, devuelve un nuevo objeto con toda la info de pedidoProducto,
-      //    pero le agrega la propiedad 'producto' con la info completa del productoDetalle para usarla luego.
-      return {
-        ...pedidoProducto,
-        producto: productoDetalle,
-      };
-    }
+  // Paso 4: combinar datos
+  const productosFiltrados = productosPedidos
+    .map(pedidoProducto => {
+      const productoDetalle = productos.find(prod => prod.id === pedidoProducto.producto_id);
+      const pedidoDetalle = pedidos.find(p => p.id === pedidoProducto.pedido_id);
 
-    // 5. Si no coincide, devuelve null para descartarlo luego en el filter.
-    return null;
-  })
-  // 6. Finalmente, filtra el array para remover todos los valores null y quedarse solo con los que sí coincidieron.
-  .filter(item => item !== null);
+      if (productoDetalle && productoDetalle.areaDePreparacion == area) {
+        return {
+          ...pedidoProducto,
+          producto: productoDetalle,
+          mesa_id: pedidoDetalle?.mesa_id ?? null // opcionalmente null si no encuentra
+        };
+      }
 
+      return null;
+    })
+    .filter(item => item !== null);
 
   console.log(`Productos filtrados por área (${area}):`, productosFiltrados);
-
   return productosFiltrados;
 }
 
 
 
-async marcarProductoEnPreparacion(id: number) {
+
+async marcarProductoEnPreparacion(id: number, tiempo: number) {
   await this.supabase
     .from('pedidos_productos')
-    .update({ estado: 'En Preparacion' })
+    .update({ estado: 2, tiempoPrometido: tiempo }) // estado 2 = EnProceso
     .eq('id', id);
 }
+
 
 async marcarProductoListo(id: number) {
   await this.supabase
     .from('pedidos_productos')
-    .update({ estado: 'Listo' })
+    .update({ estado: 4})
     .eq('id', id);
 }
 

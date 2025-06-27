@@ -1,10 +1,16 @@
 <header class="header header-nuevos-clientes">
   <h1 class="title">Menú</h1>
+  <ion-searchbar
+    [(ngModel)]="searchTerm"
+    debounce="300"
+    placeholder="Buscar producto..."
+    (ionInput)="filtrarProductos()"
+  ></ion-searchbar>
 </header>
 
 <main class="home-supervisor-page">
   <div class="card-list-container">
-    <ion-card class="menu-card" *ngFor="let producto of productos">
+    <ion-card class="menu-card" *ngFor="let producto of productosFiltrados">
       <ion-card-header>
         <ion-card-title>{{ producto.nombre }}</ion-card-title>
       </ion-card-header>
