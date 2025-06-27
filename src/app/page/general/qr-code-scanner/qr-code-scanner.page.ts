@@ -7,6 +7,9 @@ import { BarcodeScanner } from '@capacitor-community/barcode-scanner';
 import { JSONQr, dniData1 } from 'src/app/models';
 import { AuthService } from 'src/app/services/auth/auth.service';
 import { QRCodeScannerService } from 'src/app/services/qRCodeScanenr/q-rcode-scanner.service';
+import { AppComponent } from 'src/app/app.component';
+import { Router } from '@angular/router';
+
 
 @Component({
   selector: 'app-qr-scanner',
@@ -34,13 +37,13 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
     private platform: Platform,
     private navController: NavController,
     private authService: AuthService,
-    private qRCodeScannerService: QRCodeScannerService
+    private qRCodeScannerService: QRCodeScannerService,
+    private router: Router
   ) {
     addIcons({ infiniteOutline, qrCodeOutline, cameraOutline, stopCircleOutline });
   }
 
   async ngOnInit() {
-    console.log('QR Scanner iniciando...');
 
     // Esperar a que la vista se cargue completamente
     setTimeout(async () => {
@@ -49,42 +52,34 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
   }
 
   async ngOnDestroy() {
-    console.log('QR Scanner destruyendo...');
     await this.stopCameraPreview();
   }
 
   private async initializeCamera() {
     this.isInitializing = true;
-    console.log('Inicializando cámara...');
 
     try {
       // Verificar si estamos en un dispositivo real
       if (!this.platform.is('capacitor')) {
-        console.warn('No se puede usar la cámara en el navegador');
-        this.showToast('Función disponible solo en dispositivo móvil');
+AppComponent.instance.toast.show('Función disponible solo en dispositivo móvil');
         this.isInitializing = false;
         return;
       }
 
       // Verificar disponibilidad del plugin
       if (!BarcodeScanner) {
-        console.error('Plugin BarcodeScanner no disponible');
-        this.showToast('Error: Plugin no disponible');
+AppComponent.instance.toast.show('Error: Plugin no disponible');
         this.isInitializing = false;
         return;
       }
 
-      // Verificar y solicitar permisos
-      console.log('Verificando permisos...');
+
       const permission = await BarcodeScanner.checkPermission({ force: true });
-      console.log('Estado de permisos:', permission);
 
       if (!permission.granted) {
         if (permission.denied) {
-          console.log('Permisos denegados permanentemente');
           this.showPermissionDeniedAlert();
         } else {
-          console.log('Solicitando permisos...');
           const newPermission = await BarcodeScanner.checkPermission({ force: true });
           if (!newPermission.granted) {
             this.showPermissionAlert();
@@ -94,12 +89,11 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
         }
       }
 
-      console.log('Permisos concedidos, iniciando preview...');
       await this.startCameraPreview();
 
     } catch (error) {
-      console.error('Error inicializando cámara:', error);
-      this.showToast('Error inicializando cámara: ' + error);
+
+AppComponent.instance.toast.show('Error inicializando cámara: ' + error);
     } finally {
       this.isInitializing = false;
     }
@@ -107,10 +101,10 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
 
   async startCameraPreview() {
     try {
-      console.log('Iniciando preview de cámara...');
+
 
       if (this.cameraPreviewActive) {
-        console.log('Preview ya está activo');
+
         return;
       }
 
@@ -121,8 +115,6 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
         // Ignorar errores si no hay escaneo activo
       }
 
-      // Preparar la cámara
-      console.log('Preparando cámara...');
       await BarcodeScanner.prepare();
 
       // Hacer que el background sea transparente para ver la cámara
@@ -133,8 +125,6 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
       body.style.background = 'transparent';
 
       this.cameraPreviewActive = true;
-      console.log('Preview de cámara iniciado exitosamente');
-
       // Iniciar escaneo automáticamente
       setTimeout(() => {
         if (this.cameraPreviewActive) {
@@ -143,8 +133,7 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
       }, 1000);
 
     } catch (error) {
-      console.error('Error iniciando preview:', error);
-      this.showToast('Error iniciando cámara: ' + error);
+AppComponent.instance.toast.show('Error iniciando cámara: ' + error);
       this.cameraPreviewActive = false;
 
       // Limpiar clases CSS en caso de error
@@ -154,7 +143,7 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
 
   async stopCameraPreview() {
     try {
-      console.log('Deteniendo preview de cámara...');
+
 
       if (this.cameraPreviewActive || this.isScanning) {
         await BarcodeScanner.stopScan();
@@ -165,10 +154,10 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
 
         this.cameraPreviewActive = false;
         this.isScanning = false;
-        console.log('Preview de cámara detenido');
+
       }
     } catch (error) {
-      console.error('Error deteniendo preview:', error);
+
       // Forzar limpieza en caso de error
       document.body.classList.remove('scanner-active');
       document.body.style.background = '';
@@ -179,27 +168,15 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
 
   async startScan() {
     try {
-      console.log('Iniciando escaneo...');
-
       if (!this.cameraPreviewActive) {
-        console.log('Preview no activo, iniciando...');
         await this.startCameraPreview();
         await new Promise(resolve => setTimeout(resolve, 1000));
       }
 
-      if (this.isScanning) {
-        console.log('Ya está escaneando');
-        return;
-      }
-
       this.isScanning = true;
-
-      console.log('Llamando a BarcodeScanner.startScan()...');
       const result = await BarcodeScanner.startScan();
-      console.log('Resultado del escaneo:', result);
 
       if (result && result.hasContent) {
-        console.log('QR detectado:', result.content);
         this.scannedData = result.content;
         this.scanResult = result;
 
@@ -218,14 +195,14 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
           this.showResultAndGoBack();
         }, 1500);
       } else {
-        console.log('No se detectó contenido en el QR');
-        this.showToast('No se pudo leer el código QR');
+;
+AppComponent.instance.toast.show('No se pudo leer el código QR');
         this.isScanning = false;
       }
 
     } catch (error) {
-      console.error('Error al escanear:', error);
-      this.showToast('Error al escanear: ' + error);
+
+AppComponent.instance.toast.show('Error al escanear: ' + error);
       this.isScanning = false;
 
       // Reintentar si el escaneo continuo está activo
@@ -241,7 +218,7 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
     try {
 
       // Mostrar toast de reinicio
-      this.showToast('Reiniciando escáner...');
+AppComponent.instance.toast.show('Reiniciando escáner...');
 
       // Limpiar datos anteriores
       this.scannedData = '';
@@ -262,8 +239,7 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
       await this.startScan();
 
     } catch (error) {
-      console.error('Error reiniciando escáner:', error);
-      this.showToast('Error reiniciando escáner: ' + error);
+AppComponent.instance.toast.show('Error reiniciando escáner: ' + error);
 
       // En caso de error, intentar reinicializar completamente
       await this.restartCamera();
@@ -306,13 +282,12 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
           break;
 
         default:
-          await this.showToast(`Tipo de QR no reconocido: ${jsonScanedData.type}`);
+          AppComponent.instance.toast.show(`Tipo de QR no reconocido: ${jsonScanedData.type}`);
           this.goBack();
           break;
       }
 
     } catch (error) {
-      console.error('Error parsing QR data:', error);
       this.goBack();
     }
   }
@@ -334,22 +309,27 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
       const mesaQR = parseInt(jsonScanedData.objeto['ID']); // Ej: "3" => 3
 
       if (isNaN(mesaQR)) {
-        await this.showToast('El código QR no contiene una mesa válida');
+        AppComponent.instance.toast.show('El código QR no contiene una mesa válida');
         this.goBack();
         return;
       }
 
       // Si el cleinte quiere exacanear el QR de una mesa y no fue asignado
       if (!(await this.authService.estaEnListaDeEspera())) {
-        await this.showToast('Lo sentimos, el maitre debe asignarte una mesa antes');
+        AppComponent.instance.toast.show('Lo sentimos, el maitre debe asignarte una mesa antes');
         this.goBack();
         return;
       }
 
+      if (mesaQR == mesaAsignada) {
+      AppComponent.instance.toast.show('');
+      this.navTo('/estado-pedido-cliente')
+      return;
+      }
 
       // Si la mesa QR no coincide con la asignada
       if (mesaQR !== mesaAsignada) {
-        await this.showToast('Lo sentimos, esta mesa no fue asignada a su nombre');
+        AppComponent.instance.toast.show('Lo sentimos, esta mesa no fue asignada a su nombre');
         this.goBack();
         return;
       }
@@ -368,8 +348,7 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
       await alert.present();
 
     } catch (error) {
-      console.error('Error verificando mesa asignada:', error);
-      await this.showToast('Error verificando mesa asignada');
+      AppComponent.instance.toast.show('Error verificando mesa asignada');
       this.goBack();
     }
   }
@@ -413,7 +392,6 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
   }
 
   async restartCamera() {
-    console.log('Reiniciando cámara...');
     await this.stopCameraPreview();
     await new Promise(resolve => setTimeout(resolve, 1000));
     await this.initializeCamera();
@@ -433,11 +411,6 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
 
   private processQrData(rawData: string) {
     try {
-      console.log('Procesando datos QR:', rawData);
-      // Aquí implementarías el procesamiento con tu servicio
-      // this.processedQrData = this.qrDataService.transformQrToJSON(rawData);
-
-      // Por ahora, solo guardamos los datos raw
       this.processedQrData = {
         type: 'text',
         mensaje: 'Datos QR procesados',
@@ -445,7 +418,6 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
       };
 
     } catch (error) {
-      console.error('Error procesando datos QR:', error);
       this.processedQrData = {
         type: 'error',
         mensaje: 'Error procesando datos',
@@ -500,13 +472,7 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
     await alert.present();
   }
 
-  private async showToast(message: string) {
-    const toast = await this.toastController.create({
-      message,
-      duration: 3000,
-      position: 'bottom',
-      color: 'dark'
-    });
-    await toast.present();
+    navTo(path: string) {
+    this.router.navigate([path]);
   }
 }
