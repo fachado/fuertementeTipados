@@ -40,30 +40,11 @@ async ngOnInit() {
     const pedido = await this.authService.getPedidoAsignadoAlCliente();
     if (pedido) {
       this.pedido = pedido;
-      this.formatEstadoPedido();
     }
 
     this.isLoading = false;
   }, 1000);
 }
-
-formatEstadoPedido() {
-  switch (this.pedido?.estado) {
-    case 1:
-      this.estadoPedido = "PEDIDO EN PROCESO";
-      break;
-    case 2:
-      this.estadoPedido = "PEDIDO LISTO PARA SERVIRSE";
-      break;
-    case 3:
-      this.estadoPedido = "¡PEDIDO ENTREGADO! BUEN PROVECHO";
-      break;
-    default:
-      this.estadoPedido = "";
-      break;
-  }
-}
-
 
 
   CerrarCesion() {
