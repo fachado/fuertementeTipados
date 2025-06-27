@@ -66,8 +66,8 @@ export class LoginComponent {
 
     const { error, user } = await this.auth.login(correo, clave);
 
-      if (error?.message == 'alta_false' ) {
-        console.log(error)
+    if (error?.message == 'alta_false') {
+      console.log(error)
       setTimeout(async () => {
         AppComponent.instance.toast.show('Un administrador debe aceptarte.', 3000);
         this.isLoading = false;
@@ -76,9 +76,9 @@ export class LoginComponent {
       return;
     }
 
-    
-      if (error?.message == 'denied' ) {
-        console.log(error)
+
+    if (error?.message == 'denied') {
+      console.log(error)
       setTimeout(async () => {
         AppComponent.instance.toast.show("La petición de registro fue denegada por un supervisor.", 3000);
         this.isLoading = false;
@@ -101,28 +101,28 @@ export class LoginComponent {
     this.loginForm.reset();
     this.isLoading = false;
 
-  // Redirección según rol
-  switch (user.rol) {
-    case 'cliente':
-      this.router.navigate(['/home-cliente']);
-      break;
-    case 'mozo':
-      this.router.navigate(['/home-mozo']);
-      break;
-    case 'supervisor':
-      this.router.navigate(['/home-supervisor']);
-      break;
-    case 'maitre':
-      this.router.navigate(['/home-maitre']);
-      break;
+    // Redirección según rol
+    switch (user.rol) {
+      case 'cliente':
+        this.router.navigate(['/home-cliente']);
+        break;
+      case 'mozo':
+        this.router.navigate(['/home-mozo']);
+        break;
+      case 'supervisor':
+        this.router.navigate(['/home-supervisor']);
+        break;
+      case 'maitre':
+        this.router.navigate(['/home-maitre']);
+        break;
           case 'cocinero':
       this.router.navigate(['/empleados-home']);
       break;
           case 'bartender':
       this.router.navigate(['/empleados-home']);
       break;
+    }
   }
-}
 
 
 

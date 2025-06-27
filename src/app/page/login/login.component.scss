@@ -10,7 +10,7 @@ body, html {
   padding: 20px 0;
   text-align: center;
   position: sticky;
-  padding-top: var(--altura-header);
+  padding-top: 3dvh;
   z-index: 10;
 }
 
@@ -31,6 +31,7 @@ body, html {
   align-items: center;
   justify-content: flex-start;
   padding: 30px 16px;
+  overflow-y: auto; 
 }
 
 .logo-container {
@@ -38,8 +39,8 @@ body, html {
 }
 
 .login-logo {
-  width: 110px;
-  height: 110px;
+  width: 80px;
+  height: 80px;
   object-fit: contain;
 }
 
@@ -152,7 +153,6 @@ body, html {
   font-weight: 400;
   text-align: center;
   white-space: nowrap;
-  overflow: hidden;
   text-overflow: ellipsis;
   width: 100%;
   box-sizing: border-box;

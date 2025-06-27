@@ -1,4 +1,3 @@
-
 <header class="header header-nuevos-clientes">
   <h1 class="title">NUEVOS CLIENTES</h1>
 </header>
@@ -33,5 +32,8 @@
         </div>
       </ion-card-content>
     </ion-card>
-  </div> <!-- <-- Cierra card-list-container -->
+  </div>
+  <div *ngIf="isLoading" class="custom-spinner">
+    <img src="../../../assets/icon/favicon.svg" alt="Cargando..." />
+  </div>
 </main>

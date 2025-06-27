@@ -74,6 +74,10 @@ export const routes: Routes = [
     path: 'pedidos-pendientes-mozo',
     loadComponent: () => import('./page/mozo/pedidos-pendientes-mozo/pedidos-pendientes-mozo.page').then( m => m.PedidosPendientesMozoPage)
   },
+  {
+    path: 'estado-pedido-cliente',
+    loadComponent: () => import('./page/cliente/estado-pedido-cliente/estado-pedido-cliente.page').then( m => m.EstadoPedidoClientePage)
+  },
     {
     path: 'empleados-home',
     loadComponent: () => import('./page/empleados/empleados-home/empleados-home.page').then( m => m.EmpleadosHomePage)
@@ -81,10 +85,12 @@ export const routes: Routes = [
   {
     path: 'pedidos-cocina',
     loadComponent: () => import('./page/empleados/pedidos-cocinero/pedidos-cocinero.page').then( m => m.PedidosCocineroPage)
-  },  {
+  },
+  {
     path: 'pedidos-bar',
     loadComponent: () => import('./page/empleados/pedidos-bar/pedidos-bar.page').then( m => m.PedidosBarPage)
   },
+
 
 
 

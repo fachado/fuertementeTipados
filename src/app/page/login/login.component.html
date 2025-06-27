@@ -57,7 +57,7 @@
     <ion-button fill="solid" class="quick-btn btn-rounded" (click)="cargarUsuarioRapido('anonimo@gmail.com', '12345678')">
       <ion-icon name="briefcase-outline"></ion-icon>
     </ion-button>
-    <span class="fab-label">Cliente anonimo</span>
+    <span class="fab-label">Anónimo</span>
   </div>
   <!-- 6 -->
   <div class="quick-access-item">
@@ -65,6 +65,12 @@
       <ion-icon name="star-outline"></ion-icon>
     </ion-button>
     <span class="fab-label">Maitre</span>
+  </div>
+   <div class="quick-access-item">
+    <ion-button fill="solid" class="quick-btn btn-rectangle" (click)="cargarUsuarioRapido('cocinero@gmail.com', '12345678')">
+      <ion-icon name="help-circle-outline"></ion-icon>
+    </ion-button>
+    <span class="fab-label">Cocinero</span>
   </div>
 </div>
 <div *ngIf="isLoading" class="custom-spinner">

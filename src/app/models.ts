@@ -134,8 +134,8 @@ export enum EstadoListaDeEspera {
 export enum EstadoPedido {
     PendienteDeAprobacion = 0,
     ComandaEnviada = 1,
-    EnProceso = 2,
-    Listo = 3,
+    Listo = 2,
+    Entregado = 3,
     Terminado = 4
 }
 
@@ -145,4 +145,9 @@ export enum EstadoProducto {
     EnProceso = 2,
     Listo = 3,
     Terminado = 4
+}
+
+export enum AreaDePreparacion {
+    Cocina = 0,
+    Barra = 1,
 }
