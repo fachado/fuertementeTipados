@@ -146,3 +146,8 @@ export enum EstadoProducto {
     Listo = 3,
     Terminado = 4
 }
+
+export enum AreaDePreparacion {
+    Cocina = 0,
+    Barra = 1,
+}
