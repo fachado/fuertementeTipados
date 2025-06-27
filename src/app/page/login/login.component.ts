@@ -115,6 +115,12 @@ export class LoginComponent {
     case 'maitre':
       this.router.navigate(['/home-maitre']);
       break;
+          case 'cocinero':
+      this.router.navigate(['/empleados-home']);
+      break;
+          case 'barTender':
+      this.router.navigate(['/home-maitre']);
+      break;
   }
 }
 

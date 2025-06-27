@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Pedidos - Cocina</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-spinner *ngIf="isLoading" class="spinner-center"></ion-spinner>
+
+  <ion-card *ngFor="let item of productosPendientes">
+    <ion-card-header>
+      <ion-card-title>{{ item.producto?.nombre }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Mesa: {{ item.pedido?.mesa?.numero }} <br>
+      Cantidad: {{ item.cantidad || 1 }} <br>
+      Estado: {{ item.estado }}
+
+      <div class="ion-margin-top">
+<ion-button
+  expand="block"
+  color="primary"
+  (click)="tomarProducto(item)"
+  *ngIf="item.estado === EstadoProducto.PedidoPendienteDeAprobacion"
+>
+  Tomar
+</ion-button>
+
+<ion-button
+  expand="block"
+  color="success"
+  (click)="marcarComoListo(item)"
+  *ngIf="item.estado === EstadoProducto.EnProceso"
+>
+  Marcar como Listo
+</ion-button>
+
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
