@@ -99,6 +99,10 @@
   font-size: 1.1rem;
 }
 
+.precio-grande {
+  font-size: 2rem !important; /* Agregamos !important por si otro estilo de Ionic lo pisa */
+}
+
 /* Botones debajo de todo */
 .cliente-actions {
   display: flex;
