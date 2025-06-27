@@ -127,6 +127,28 @@ export class AuthService {
 
     return data;
   }
+async getUserRole(): Promise<string | null> {
+  const { data: sessionData, error: sessionError } = await this.supabase.auth.getUser();
+  if (sessionError || !sessionData.user) {
+    console.error('No hay usuario autenticado o error al obtener sesión:', sessionError);
+    return null;
+  }
+
+  const userId = sessionData.user.id;
+
+  const { data, error } = await this.supabase
+    .from('clientes')            // o la tabla donde guardas los usuarios y sus roles
+    .select('rol')               // columna que indica el rol: 'cocinero', 'bartender', etc.
+    .eq('id', userId)
+    .single();
+
+  if (error) {
+    console.error('Error al obtener rol del usuario:', error);
+    return null;
+  }
+
+  return data?.rol ?? null;
+}
 
   async getClientesPendientesDeAlta() {
     const { data, error } = await this.supabase
@@ -424,59 +446,60 @@ export class AuthService {
     return data;
   }
 
-  async generarOrden(pedido: ItemPedido[]) {
-    const { data: sessionData } = await this.supabase.auth.getUser();
-    const userId = sessionData.user?.id;
 
-    if (!userId) {
-      throw new Error('Usuario no autenticado');
-    }
+  
+async generarOrden(pedido: ItemPedido[]) {
+  const { data: sessionData } = await this.supabase.auth.getUser();
+  const userId = sessionData.user?.id;
 
-    // Create the main order
-    const { data, error } = await this.supabase
-      .from('pedidos')
-      .insert({
-        cliente_id: userId,
-        estado: EstadoPedido.PendienteDeAprobacion,
-        mesa_id: this.getMesaAsginada()
-      })
-      .select();
-
-    if (error) {
-      throw new Error(`Error creating order: ${error.message}`);
-    }
-
-    const pedido_id = data[0].id;
-    console.log('Created order:', data);
-
-    const itemsToInsert: any[] = [];
-
-    for (const item of pedido) {
-      for (let i = 0; i < item.cantidad; i++) {
-        itemsToInsert.push({
-          pedido_id: pedido_id,
-          producto_id: item.producto.id,
-          estado: EstadoProducto.PedidoPendienteDeAprobacion,
-        });
-      }
-    }
-
-    if (itemsToInsert.length > 0) {
-      const { data: itemsData, error: itemsError } = await this.supabase
-        .from('pedidos_productos')
-        .insert(itemsToInsert);
-
-      if (itemsError) {
-        console.error('Batch insert error:', itemsError);
-        throw new Error(`Error creating order items: ${itemsError.message}`);
-      }
-
-      console.log(`Successfully inserted ${itemsToInsert.length} items`);
-      return { order: data[0], items: itemsData };
-    }
-
-    return { order: data[0], items: [] };
+  if (!userId) {
+    throw new Error('Usuario no autenticado');
   }
+const mesaId = await this.getMesaAsginada();
+
+  // Crear el pedido principal
+  const { data: pedidoData, error: pedidoError } = await this.supabase
+    .from('pedidos')
+    .insert({
+      cliente_id: userId,
+      estado: EstadoPedido.PendienteDeAprobacion,
+  mesa_id: mesaId
+    })
+    .select();
+
+  if (pedidoError) {
+    throw new Error(`Error al crear el pedido: ${pedidoError.message}`);
+  }
+
+  const pedido_id = pedidoData[0].id;
+
+  // Preparar productos con cantidad
+  const itemsToInsert = pedido.map((item) => ({
+    pedido_id,
+    producto_id: item.producto.id,
+    cantidad: item.cantidad ?? 1,
+    estado: EstadoProducto.PedidoPendienteDeAprobacion,
+  }));
+
+  const { data: itemsData, error: itemsError } = await this.supabase
+    .from('pedidos_productos')
+    .insert(itemsToInsert);
+
+  if (itemsError) {
+    throw new Error(`Error al insertar productos: ${itemsError.message}`);
+  }
+
+  return { order: pedidoData[0], items: itemsData };
+}
+
+
+
+
+
+
+
+
+
 
   async aceptarPedidoMozo(pedido: { id: number }) {
     const pedidoId = pedido.id;
@@ -576,6 +599,98 @@ export class AuthService {
 
     return data;
   }
+
+
+
+
+
+
+
+async getProductosPendientesPorArea(area: number): Promise<any[]> {
+  // Paso 1: traer productos pendientes
+  const { data: productosPedidos, error: errorPedidos } = await this.supabase
+    .from('pedidos_productos')
+    .select('*')
+    .in('estado', [0, 1, 2]);
+
+  if (errorPedidos) {
+    console.error('Error en pedidos_productos:', errorPedidos);
+    return [];
+  }
+
+  // Paso 2: traer productos para obtener el área
+  const { data: productos, error: errorProductos } = await this.supabase
+    .from('productos')
+    .select('id, nombre, areaDePreparacion, tiempoEstimadoDePreparacion');
+
+  if (errorProductos) {
+    console.error('Error en productos:', errorProductos);
+    return [];
+  }
+
+  // Paso 3: traer pedidos para saber la mesa asociada
+  const { data: pedidos, error: errorPedidosMesa } = await this.supabase
+    .from('pedidos')
+    .select('id, mesa_id');
+
+  if (errorPedidosMesa) {
+    console.error('Error en pedidos (para mesa_id):', errorPedidosMesa);
+    return [];
+  }
+
+  // Paso 4: combinar datos
+  const productosFiltrados = productosPedidos
+    .map(pedidoProducto => {
+      const productoDetalle = productos.find(prod => prod.id === pedidoProducto.producto_id);
+      const pedidoDetalle = pedidos.find(p => p.id === pedidoProducto.pedido_id);
+
+      if (productoDetalle && productoDetalle.areaDePreparacion == area) {
+        return {
+          ...pedidoProducto,
+          producto: productoDetalle,
+          mesa_id: pedidoDetalle?.mesa_id ?? null // opcionalmente null si no encuentra
+        };
+      }
+
+      return null;
+    })
+    .filter(item => item !== null);
+
+  console.log(`Productos filtrados por área (${area}):`, productosFiltrados);
+  return productosFiltrados;
+}
+
+
+
+
+async marcarProductoEnPreparacion(id: number, tiempo: number) {
+  await this.supabase
+    .from('pedidos_productos')
+    .update({ estado: 2, tiempoPrometido: tiempo }) // estado 2 = EnProceso
+    .eq('id', id);
+}
+
+
+async marcarProductoListo(id: number) {
+  await this.supabase
+    .from('pedidos_productos')
+    .update({ estado: 4})
+    .eq('id', id);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   async clienteTienePedidoAceptado(): Promise<boolean> {
     const { data: sessionData } = await this.supabase.auth.getUser();
