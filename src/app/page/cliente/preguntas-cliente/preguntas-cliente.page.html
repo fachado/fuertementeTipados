@@ -3,6 +3,12 @@
 </header>
 <main class="preguntas-cliente-page">
 
+    <ion-card *ngIf="!isLoading && preguntas.length === 0" class="no-products-card">
+    <ion-card-header>
+      <ion-card-title>No hay preguntas</ion-card-title>
+    </ion-card-header>
+  </ion-card>
+
   <div class="preguntas-container">
     <div *ngFor="let p of preguntas" class="pregunta-card">
       <h3 class="pregunta-titulo">Tu pregunta</h3>

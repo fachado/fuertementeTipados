@@ -1,5 +1,5 @@
 <header class="header-nuevos-clientes">
-  <h1 class="title">Pendientes Cocinero</h1>
+  <h1 class="title">Cocina</h1>
 </header>
 
 <ion-content>
@@ -25,7 +25,6 @@
       <div class="ion-margin-top">
         <ion-button
           expand="block"
-          color="primary"
           (click)="tomarProducto(item)"
           *ngIf="item.estado === EstadoProducto.ComandaRecibida"
         >
@@ -34,7 +33,6 @@
 
         <ion-button
           expand="block"
-          color="success"
           (click)="marcarComoListo(item)"
           *ngIf="item.estado === EstadoProducto.EnProceso"
         >
@@ -49,17 +47,16 @@
     <h2>Tiempo estimado</h2>
     <p>¿Cuántos minutos tardará "{{ productoSeleccionado?.producto?.nombre }} x{{ productoSeleccionado?.cantidad }}"?</p>
 
-    <input
+    <ion-input
       type="number"
       min="1"
       [(ngModel)]="tiempoIngresado"
       placeholder="Minutos"
-      autofocus
     />
 
     <div class="modal-buttons">
-      <button (click)="cancelarTiempo()">Cancelar</button>
-      <button (click)="confirmarTiempo()">Confirmar</button>
+      <ion-button (click)="cancelarTiempo()">Cancelar</ion-button>
+      <ion-button (click)="confirmarTiempo()">Confirmar</ion-button>
     </div>
   </div>
 </div>

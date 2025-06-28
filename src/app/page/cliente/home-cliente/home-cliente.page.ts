@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterRenderRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonButton, IonIcon, IonContent } from '@ionic/angular/standalone';
 import { AuthService } from 'src/app/services/auth/auth.service';
 import { Router } from '@angular/router';
 import { Pedido } from 'src/app/models';
+
 
 @Component({
   selector: 'app-home-cliente',
@@ -25,26 +26,30 @@ export class HomeClientePage implements OnInit {
 
   constructor(private authService: AuthService, private router: Router) { }
 
-async ngOnInit() {
-  this.isLoading = true;
+  async ngOnInit() {
+    this.init()
+  }
 
-  setTimeout(async () => {
-    const user = await this.authService.getSession();
+  async init() {
 
-    this.showEncuesta = await this.authService.estaEnListaDeEspera();
-    this.showMenu = await this.authService.estaSentadoEnMesa(user!.user.id);
-    this.estaEnListaDeEspera = await this.authService.estaEnListaDeEspera();
-    this.showCompletarEncuesta = await this.authService.clienteTienePedidoAceptado();
+    this.isLoading = true;
+    setTimeout(async () => {
+      const user = await this.authService.getSession();
 
-    // Esperar correctamente el pedido
-    const pedido = await this.authService.getPedidoAsignadoAlCliente();
-    if (pedido) {
-      this.pedido = pedido;
-    }
+      this.showEncuesta = await this.authService.estaEnListaDeEspera();
+      this.showMenu = await this.authService.estaSentadoEnMesa(user!.user.id);
+      this.estaEnListaDeEspera = await this.authService.estaEnListaDeEspera();
+      this.showCompletarEncuesta = await this.authService.clienteTienePedidoAceptado();
 
-    this.isLoading = false;
-  }, 1000);
-}
+      // Esperar correctamente el pedido
+      const pedido = await this.authService.getPedidoAsignadoAlCliente();
+      if (pedido) {
+        this.pedido = pedido;
+      }
+
+      this.isLoading = false;
+    }, 1000);
+  }
 
 
   CerrarCesion() {

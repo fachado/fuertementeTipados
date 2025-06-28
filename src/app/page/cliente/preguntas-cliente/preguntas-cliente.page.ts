@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { PreguntaService } from 'src/app/services/preguntas/preguntas-service.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonButton, IonItem, IonContent, IonList, IonLabel, IonInput, IonIcon, IonFooter, IonHeader, IonTitle, IonToolbar } from "@ionic/angular/standalone";
+import { IonButton, IonItem, IonContent, IonList, IonLabel, IonInput, IonIcon, IonFooter, IonHeader, IonTitle, IonToolbar, IonCard, IonCardHeader, IonCardTitle } from "@ionic/angular/standalone";
 import { AuthService } from 'src/app/services/auth/auth.service';
 import { Router } from '@angular/router';
 import { VolverComponent } from "../../../components/volver/volver.component";
@@ -13,7 +13,7 @@ import { Mesa } from 'src/app/models';
   standalone: true,
   templateUrl: './preguntas-cliente.page.html',
   styleUrls: ['./preguntas-cliente.page.scss'],
-  imports: [IonItem, IonInput, IonButton, CommonModule, FormsModule]
+  imports: [IonCardTitle, IonCardHeader, IonCard, IonItem, IonInput, IonButton, CommonModule, FormsModule]
 })
 export class PreguntasClientePage implements OnInit {
   preguntas: any[] = [];

@@ -24,43 +24,42 @@ export class EstadoPedidoClientePage implements OnInit {
   estadoPedido = "";
   pedido!: Pedido;
 
-  constructor(private router: Router, private authService:AuthService) { }
+  constructor(private router: Router, private authService: AuthService) { }
 
-async ngOnInit() {
-  this.isLoading = true;
+  async ngOnInit() {
+    this.isLoading = true;
 
-  setTimeout(async () => {
+    setTimeout(async () => {
 
-    // Esperar correctamente el pedido
-    const pedido = await this.authService.getPedidoAsignadoAlCliente();
-    if (pedido) {
-      this.pedido = pedido;
-      this.formatEstadoPedido();
-    }
+      // Esperar correctamente el pedido
+      const pedido = await this.authService.getPedidoAsignadoAlCliente();
+      if (pedido) {
+        this.pedido = pedido;
+        this.formatEstadoPedido();
+      }
 
-    this.isLoading = false;
-  }, 1000);
-}
+      this.isLoading = false;
+    }, 1000);
+  }
 
   navTo(path: string) {
     this.router.navigate([path]);
   }
 
   formatEstadoPedido() {
-  switch (this.pedido?.estado) {
-    case 1:
-      this.estadoPedido = "¡TU PEDIDO ESTA SIENDO PREPARADO!";
-      break;
-    case 2:
-      this.estadoPedido = "¡TU PEDIDO LISTO PARA SERVIRSE!";
-      break;
-    case 3:
-      this.estadoPedido = "¡PEDIDO ENTREGADO! BUEN PROVECHO";
-      break;
-    default:
-      this.estadoPedido = "";
-      break;
+    switch (this.pedido?.estado) {
+      case 0:
+        this.estadoPedido = "ESPERANDO CONFIRMACIÓN DEL MOZO";
+        break;
+      case 1:
+        this.estadoPedido = "¡TU PEDIDO ESTA SIENDO PREPARADO!";
+        break;
+      case 2:
+        this.estadoPedido = "¡TU PEDIDO LISTO PARA SERVIRSE!";
+        break;
+      case 3:
+        this.estadoPedido = "¡PEDIDO ENTREGADO! BUEN PROVECHO";
+        break;
+    }
   }
-
-}
 }

@@ -5,6 +5,15 @@
 <ion-content>
   <main class="home-supervisor-page">
     <div class="card-list-container">
+
+
+
+      <ion-card *ngIf="!isLoading && pedidosPendientes.length === 0" class="no-products-card">
+        <ion-card-header>
+          <ion-card-title>No hay pedidos pendientes</ion-card-title>
+        </ion-card-header>
+      </ion-card>
+
       <ion-card class="menu-card" *ngFor="let pedido of pedidosPendientes">
         <ion-card-header>
           <ion-card-title>MESA {{ pedido.mesa.id }}</ion-card-title>

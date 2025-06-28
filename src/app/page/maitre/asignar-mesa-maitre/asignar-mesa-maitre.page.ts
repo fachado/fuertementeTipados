@@ -43,7 +43,7 @@ export class AsignarMesaMaitrePage implements OnInit {
       }
       this.mesas = await this.authService.getMesas();
       this.isLoading = false;
-    })
+    }, 1000)
   }
 
 
@@ -57,7 +57,7 @@ export class AsignarMesaMaitrePage implements OnInit {
       this.isLoading = false;
       AppComponent.instance.toast.show("Mesa asignada correctamente");
       this.navTo('/home-maitre')
-    })
+    }, 1000)
   }
 
 

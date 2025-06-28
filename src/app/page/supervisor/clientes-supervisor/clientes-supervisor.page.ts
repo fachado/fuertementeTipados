@@ -35,7 +35,7 @@ export class ClientesSupervisorPage implements OnInit {
   }
 
   async aceptarCliente(cliente: any) {
-     this.isLoading = true;
+    this.isLoading = true;
     setTimeout(async () => {
       this.authService.aceptarCliente(cliente['id']);
       await this.recargarClientesPendientes();
@@ -43,7 +43,7 @@ export class ClientesSupervisorPage implements OnInit {
       AppComponent.instance.toast.show("Cliente aceptado")
     }, 1000)
 
-    
+
   }
 
   async rechazarCliente(cliente: any) {
@@ -52,13 +52,13 @@ export class ClientesSupervisorPage implements OnInit {
       this.authService.rechazarCliente(cliente['id']);
       await this.recargarClientesPendientes();
       this.isLoading = false;
-          AppComponent.instance.toast.show("Cliente rechazado");
+      AppComponent.instance.toast.show("Cliente rechazado");
     }, 1000)
 
   }
 
   private async recargarClientesPendientes() {
-      this.clientesPendientes = await this.authService.getClientesPendientesDeAlta();
+    this.clientesPendientes = await this.authService.getClientesPendientesDeAlta();
   }
 
 }
