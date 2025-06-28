@@ -2,14 +2,14 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { PreguntaService } from 'src/app/services/preguntas/preguntas-service.service';
-import { IonItem, IonButton } from "@ionic/angular/standalone";
+import { IonItem, IonButton, IonCard, IonCardHeader, IonCardTitle } from "@ionic/angular/standalone";
 import { AppComponent } from 'src/app/app.component';
 
 @Component({
   selector: 'app-preguntas-mozo',
   templateUrl: './preguntas-mozo.page.html',
   styleUrls: ['./preguntas-mozo.page.scss'],
-  imports: [IonButton, IonItem, CommonModule, FormsModule]
+  imports: [IonCardTitle, IonCardHeader, IonCard, IonButton, IonItem, CommonModule, FormsModule]
 
 })
 export class PreguntasMozoPage implements OnInit {

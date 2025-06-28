@@ -7,9 +7,11 @@
   <!-- Lista de tarjetas -->
   <div class="card-list-container">
 
-    <div *ngIf="!isLoading && clientesPendientes.length === 0" class="sin-clientes">
-      No hay nadie en lista de espera.
-    </div>
+    <ion-card *ngIf="!isLoading && clientesPendientes.length === 0" class="no-products-card">
+      <ion-card-header>
+        <ion-card-title>No hay nadie en lista de espera</ion-card-title>
+      </ion-card-header>
+    </ion-card>
 
     <ion-card class="menu-card" *ngFor="let listaDeEspera of clientesPendientes">
       <ion-card-header>

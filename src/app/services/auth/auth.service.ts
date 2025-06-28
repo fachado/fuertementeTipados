@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment.prod';
 import { createClient } from '@supabase/supabase-js';
 import { Cliente, Mesa, ClienteMesa, Pedido, EstadoMesas, EstadoListaDeEspera, ListaDeEspera, Producto, ItemPedido, EstadoPedido, EstadoProducto } from 'src/app/models';
+import { ListaDeEsperaMaitrePage } from 'src/app/page/maitre/lista-de-espera-maitre/lista-de-espera-maitre.page';
 
 @Injectable({
   providedIn: 'root'
@@ -127,28 +128,28 @@ export class AuthService {
 
     return data;
   }
-async getUserRole(): Promise<string | null> {
-  const { data: sessionData, error: sessionError } = await this.supabase.auth.getUser();
-  if (sessionError || !sessionData.user) {
-    console.error('No hay usuario autenticado o error al obtener sesión:', sessionError);
-    return null;
+  async getUserRole(): Promise<string | null> {
+    const { data: sessionData, error: sessionError } = await this.supabase.auth.getUser();
+    if (sessionError || !sessionData.user) {
+      console.error('No hay usuario autenticado o error al obtener sesión:', sessionError);
+      return null;
+    }
+
+    const userId = sessionData.user.id;
+
+    const { data, error } = await this.supabase
+      .from('clientes')            // o la tabla donde guardas los usuarios y sus roles
+      .select('rol')               // columna que indica el rol: 'cocinero', 'bartender', etc.
+      .eq('id', userId)
+      .single();
+
+    if (error) {
+      console.error('Error al obtener rol del usuario:', error);
+      return null;
+    }
+
+    return data?.rol ?? null;
   }
-
-  const userId = sessionData.user.id;
-
-  const { data, error } = await this.supabase
-    .from('clientes')            // o la tabla donde guardas los usuarios y sus roles
-    .select('rol')               // columna que indica el rol: 'cocinero', 'bartender', etc.
-    .eq('id', userId)
-    .single();
-
-  if (error) {
-    console.error('Error al obtener rol del usuario:', error);
-    return null;
-  }
-
-  return data?.rol ?? null;
-}
 
   async getClientesPendientesDeAlta() {
     const { data, error } = await this.supabase
@@ -242,7 +243,6 @@ async getUserRole(): Promise<string | null> {
     return data;
   }
 
-  // Escribir  metodo para que el usuario se pueda sentar en la mensa. Hay que cambiar el estado de mesas-clientes a  
   async sentarseEnMesa() {
     const { data: sessionData } = await this.supabase.auth.getUser();
     const userId = sessionData.user?.id;
@@ -253,6 +253,13 @@ async getUserRole(): Promise<string | null> {
       .update({ estado: EstadoListaDeEspera.Sentado })  // <-- el nuevo estado
       .eq("estado", EstadoListaDeEspera.Asginado)
       .eq("cliente_id", userId);
+
+    await this.supabase
+      .from("lista_de_espera")
+      .update({ estado: EstadoListaDeEspera.Sentado })  // <-- el nuevo estado
+      .eq("estado", EstadoListaDeEspera.Asginado)
+      .eq("cliente_id", userId);
+
 
     if (error) {
       console.error("Error actualizando estado a Sentado:", error);
@@ -313,7 +320,7 @@ async getUserRole(): Promise<string | null> {
       .from("lista_de_espera")
       .select("id")
       .eq("cliente_id", userId)
-      .eq("estado", EstadoListaDeEspera.Esperando) // Solo los que están realmente en espera
+      .in("estado", [EstadoListaDeEspera.Esperando, EstadoListaDeEspera.Asginado]) // ⬅️ múltiples estados
       .maybeSingle();
 
     if (error) {
@@ -385,6 +392,8 @@ async getUserRole(): Promise<string | null> {
   }
 
   async asignarClienteAMesa(cliente: Cliente, mesa: Mesa) {
+    const { data: sessionData } = await this.supabase.auth.getUser();
+    const userId = sessionData.user?.id;
 
     let clienteMesa: ClienteMesa = {
       cliente_id: cliente.id,
@@ -400,6 +409,18 @@ async getUserRole(): Promise<string | null> {
       .from('mesas')
       .update({ estado: EstadoMesas.Ocupada })
       .eq("id", mesa.id);
+
+    const { error: listaDeEspereError } = await this.supabase
+      .from("lista_de_espera")
+      .update({ estado: EstadoListaDeEspera.Asginado })  // <-- el nuevo estado
+      .eq("cliente_id", cliente.id);
+
+      console.log('Actualizando lista de espera para cliente_id:', cliente.id);
+
+    if (listaDeEspereError) {
+      console.error('Error al actualizar el estado de la lista de espera:', updateError);
+      return;
+    }
 
     if (updateError) {
       console.error('Error al actualizar el estado de la mesa:', updateError);
@@ -447,50 +468,50 @@ async getUserRole(): Promise<string | null> {
   }
 
 
-  
-async generarOrden(pedido: ItemPedido[]) {
-  const { data: sessionData } = await this.supabase.auth.getUser();
-  const userId = sessionData.user?.id;
 
-  if (!userId) {
-    throw new Error('Usuario no autenticado');
+  async generarOrden(pedido: ItemPedido[]) {
+    const { data: sessionData } = await this.supabase.auth.getUser();
+    const userId = sessionData.user?.id;
+
+    if (!userId) {
+      throw new Error('Usuario no autenticado');
+    }
+    const mesaId = await this.getMesaAsginada();
+
+    // Crear el pedido principal
+    const { data: pedidoData, error: pedidoError } = await this.supabase
+      .from('pedidos')
+      .insert({
+        cliente_id: userId,
+        estado: EstadoPedido.PendienteDeAprobacion,
+        mesa_id: mesaId
+      })
+      .select();
+
+    if (pedidoError) {
+      throw new Error(`Error al crear el pedido: ${pedidoError.message}`);
+    }
+
+    const pedido_id = pedidoData[0].id;
+
+    // Preparar productos con cantidad
+    const itemsToInsert = pedido.map((item) => ({
+      pedido_id,
+      producto_id: item.producto.id,
+      cantidad: item.cantidad ?? 1,
+      estado: EstadoProducto.PedidoPendienteDeAprobacion,
+    }));
+
+    const { data: itemsData, error: itemsError } = await this.supabase
+      .from('pedidos_productos')
+      .insert(itemsToInsert);
+
+    if (itemsError) {
+      throw new Error(`Error al insertar productos: ${itemsError.message}`);
+    }
+
+    return { order: pedidoData[0], items: itemsData };
   }
-const mesaId = await this.getMesaAsginada();
-
-  // Crear el pedido principal
-  const { data: pedidoData, error: pedidoError } = await this.supabase
-    .from('pedidos')
-    .insert({
-      cliente_id: userId,
-      estado: EstadoPedido.PendienteDeAprobacion,
-  mesa_id: mesaId
-    })
-    .select();
-
-  if (pedidoError) {
-    throw new Error(`Error al crear el pedido: ${pedidoError.message}`);
-  }
-
-  const pedido_id = pedidoData[0].id;
-
-  // Preparar productos con cantidad
-  const itemsToInsert = pedido.map((item) => ({
-    pedido_id,
-    producto_id: item.producto.id,
-    cantidad: item.cantidad ?? 1,
-    estado: EstadoProducto.PedidoPendienteDeAprobacion,
-  }));
-
-  const { data: itemsData, error: itemsError } = await this.supabase
-    .from('pedidos_productos')
-    .insert(itemsToInsert);
-
-  if (itemsError) {
-    throw new Error(`Error al insertar productos: ${itemsError.message}`);
-  }
-
-  return { order: pedidoData[0], items: itemsData };
-}
 
 
 
@@ -600,83 +621,77 @@ const mesaId = await this.getMesaAsginada();
     return data;
   }
 
+  async getProductosPendientesPorArea(area: number): Promise<any[]> {
+    // Paso 1: traer productos pendientes
+    const { data: productosPedidos, error: errorPedidos } = await this.supabase
+      .from('pedidos_productos')
+      .select('*')
+      .in('estado', [0, 1, 2]);
 
+    if (errorPedidos) {
+      console.error('Error en pedidos_productos:', errorPedidos);
+      return [];
+    }
 
+    // Paso 2: traer productos para obtener el área
+    const { data: productos, error: errorProductos } = await this.supabase
+      .from('productos')
+      .select('id, nombre, areaDePreparacion, tiempoEstimadoDePreparacion');
 
+    if (errorProductos) {
+      console.error('Error en productos:', errorProductos);
+      return [];
+    }
 
+    // Paso 3: traer pedidos para saber la mesa asociada
+    const { data: pedidos, error: errorPedidosMesa } = await this.supabase
+      .from('pedidos')
+      .select('id, mesa_id');
 
+    if (errorPedidosMesa) {
+      console.error('Error en pedidos (para mesa_id):', errorPedidosMesa);
+      return [];
+    }
 
-async getProductosPendientesPorArea(area: number): Promise<any[]> {
-  // Paso 1: traer productos pendientes
-  const { data: productosPedidos, error: errorPedidos } = await this.supabase
-    .from('pedidos_productos')
-    .select('*')
-    .in('estado', [0, 1, 2]);
+    // Paso 4: combinar datos
+    const productosFiltrados = productosPedidos
+      .map(pedidoProducto => {
+        const productoDetalle = productos.find(prod => prod.id === pedidoProducto.producto_id);
+        const pedidoDetalle = pedidos.find(p => p.id === pedidoProducto.pedido_id);
 
-  if (errorPedidos) {
-    console.error('Error en pedidos_productos:', errorPedidos);
-    return [];
+        if (productoDetalle && productoDetalle.areaDePreparacion == area) {
+          return {
+            ...pedidoProducto,
+            producto: productoDetalle,
+            mesa_id: pedidoDetalle?.mesa_id ?? null // opcionalmente null si no encuentra
+          };
+        }
+
+        return null;
+      })
+      .filter(item => item !== null);
+
+    console.log(`Productos filtrados por área (${area}):`, productosFiltrados);
+    return productosFiltrados;
   }
 
-  // Paso 2: traer productos para obtener el área
-  const { data: productos, error: errorProductos } = await this.supabase
-    .from('productos')
-    .select('id, nombre, areaDePreparacion, tiempoEstimadoDePreparacion');
 
-  if (errorProductos) {
-    console.error('Error en productos:', errorProductos);
-    return [];
+
+
+  async marcarProductoEnPreparacion(id: number, tiempo: number) {
+    await this.supabase
+      .from('pedidos_productos')
+      .update({ estado: 2, tiempoPrometido: tiempo }) // estado 2 = EnProceso
+      .eq('id', id);
   }
 
-  // Paso 3: traer pedidos para saber la mesa asociada
-  const { data: pedidos, error: errorPedidosMesa } = await this.supabase
-    .from('pedidos')
-    .select('id, mesa_id');
 
-  if (errorPedidosMesa) {
-    console.error('Error en pedidos (para mesa_id):', errorPedidosMesa);
-    return [];
+  async marcarProductoListo(id: number) {
+    await this.supabase
+      .from('pedidos_productos')
+      .update({ estado: 4 })
+      .eq('id', id);
   }
-
-  // Paso 4: combinar datos
-  const productosFiltrados = productosPedidos
-    .map(pedidoProducto => {
-      const productoDetalle = productos.find(prod => prod.id === pedidoProducto.producto_id);
-      const pedidoDetalle = pedidos.find(p => p.id === pedidoProducto.pedido_id);
-
-      if (productoDetalle && productoDetalle.areaDePreparacion == area) {
-        return {
-          ...pedidoProducto,
-          producto: productoDetalle,
-          mesa_id: pedidoDetalle?.mesa_id ?? null // opcionalmente null si no encuentra
-        };
-      }
-
-      return null;
-    })
-    .filter(item => item !== null);
-
-  console.log(`Productos filtrados por área (${area}):`, productosFiltrados);
-  return productosFiltrados;
-}
-
-
-
-
-async marcarProductoEnPreparacion(id: number, tiempo: number) {
-  await this.supabase
-    .from('pedidos_productos')
-    .update({ estado: 2, tiempoPrometido: tiempo }) // estado 2 = EnProceso
-    .eq('id', id);
-}
-
-
-async marcarProductoListo(id: number) {
-  await this.supabase
-    .from('pedidos_productos')
-    .update({ estado: 4})
-    .eq('id', id);
-}
 
 
 
@@ -717,29 +732,29 @@ async marcarProductoListo(id: number) {
   }
 
   async getPedidoAsignadoAlCliente(): Promise<Pedido | null> {
-  const { data: sessionData } = await this.supabase.auth.getUser();
-  const userId = sessionData.user?.id;
+    const { data: sessionData } = await this.supabase.auth.getUser();
+    const userId = sessionData.user?.id;
 
-  if (!userId) {
-    console.error("Usuario no autenticado");
-    return null;
+    if (!userId) {
+      console.error("Usuario no autenticado");
+      return null;
+    }
+
+    const { data, error } = await this.supabase
+      .from("pedidos")
+      .select("*")
+      .eq("cliente_id", userId)
+      .order("id", { ascending: false })
+      .limit(1)
+      .single();
+
+    if (error) {
+      console.error("Error al obtener pedido asignado:", error.message);
+      return null;
+    }
+
+    return data as Pedido;
   }
-
-  const { data, error } = await this.supabase
-    .from("pedidos")
-    .select("*")
-    .eq("cliente_id", userId)
-    .order("id", { ascending: false }) 
-    .limit(1)
-    .single();
-
-  if (error) {
-    console.error("Error al obtener pedido asignado:", error.message);
-    return null;
-  }
-
-  return data as Pedido;
-}
 
 
 

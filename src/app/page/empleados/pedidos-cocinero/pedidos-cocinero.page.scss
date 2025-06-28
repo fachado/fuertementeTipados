@@ -1,7 +1,7 @@
-
 ion-content {
   --background: linear-gradient(to top, var(--blanco), var(--naranja));
   padding: 16px;
+  color: var(--blanco);
 }
 
 .no-products-card {
@@ -13,7 +13,7 @@ ion-content {
   font-weight: bold;
   font-size: 1.3rem;
   border-radius: var(--redondeado);
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .spinner-center {
@@ -21,11 +21,13 @@ ion-content {
   margin: 100px auto;
   color: var(--naranja);
 }
+
 .header-nuevos-clientes {
   background-color: var(--naranja);
   text-align: center;
   padding-top: var(--altura-header);
 }
+
 ion-card {
   border-radius: var(--redondeado);
   box-shadow: 0 4px 10px rgba(255, 165, 82, 0.3);
@@ -68,23 +70,17 @@ ion-button {
   font-weight: 700;
   font-size: 1.1rem;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  --background: var(--verde-menta);
+  --color: var(--blanco);
+}
 
-  &.ion-color-primary {
-    --background: var(--blanco);
-    --color: var(--naranja);
-  }
-  
-  &.ion-color-success {
-    --background: var(--verde-menta);
-    --color: var(--negro);
-  }
-}.modal-backdrop {
+.modal-backdrop {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.5);
+  background: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -110,15 +106,4 @@ ion-button {
   padding: 10px 20px;
   border-radius: 6px;
   border: none;
-  cursor: pointer;
-}
-
-.modal-buttons button:first-child {
-  background: #ccc;
-  color: #333;
-}
-
-.modal-buttons button:last-child {
-  background: #4afc4d;
-  color: white;
 }

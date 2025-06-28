@@ -61,14 +61,14 @@ export class QrCodeScannerPage implements OnInit, OnDestroy {
     try {
       // Verificar si estamos en un dispositivo real
       if (!this.platform.is('capacitor')) {
-AppComponent.instance.toast.show('Función disponible solo en dispositivo móvil');
+        AppComponent.instance.toast.show('Función disponible solo en dispositivo móvil');
         this.isInitializing = false;
         return;
       }
 
       // Verificar disponibilidad del plugin
       if (!BarcodeScanner) {
-AppComponent.instance.toast.show('Error: Plugin no disponible');
+        AppComponent.instance.toast.show('Error: Plugin no disponible');
         this.isInitializing = false;
         return;
       }
@@ -93,7 +93,7 @@ AppComponent.instance.toast.show('Error: Plugin no disponible');
 
     } catch (error) {
 
-AppComponent.instance.toast.show('Error inicializando cámara: ' + error);
+      AppComponent.instance.toast.show('Error inicializando cámara: ' + error);
     } finally {
       this.isInitializing = false;
     }
@@ -133,7 +133,7 @@ AppComponent.instance.toast.show('Error inicializando cámara: ' + error);
       }, 1000);
 
     } catch (error) {
-AppComponent.instance.toast.show('Error iniciando cámara: ' + error);
+      AppComponent.instance.toast.show('Error iniciando cámara: ' + error);
       this.cameraPreviewActive = false;
 
       // Limpiar clases CSS en caso de error
@@ -195,14 +195,14 @@ AppComponent.instance.toast.show('Error iniciando cámara: ' + error);
           this.showResultAndGoBack();
         }, 1500);
       } else {
-;
-AppComponent.instance.toast.show('No se pudo leer el código QR');
+        ;
+        AppComponent.instance.toast.show('No se pudo leer el código QR');
         this.isScanning = false;
       }
 
     } catch (error) {
 
-AppComponent.instance.toast.show('Error al escanear: ' + error);
+      AppComponent.instance.toast.show('Error al escanear: ' + error);
       this.isScanning = false;
 
       // Reintentar si el escaneo continuo está activo
@@ -218,7 +218,7 @@ AppComponent.instance.toast.show('Error al escanear: ' + error);
     try {
 
       // Mostrar toast de reinicio
-AppComponent.instance.toast.show('Reiniciando escáner...');
+      AppComponent.instance.toast.show('Reiniciando escáner...');
 
       // Limpiar datos anteriores
       this.scannedData = '';
@@ -239,7 +239,7 @@ AppComponent.instance.toast.show('Reiniciando escáner...');
       await this.startScan();
 
     } catch (error) {
-AppComponent.instance.toast.show('Error reiniciando escáner: ' + error);
+      AppComponent.instance.toast.show('Error reiniciando escáner: ' + error);
 
       // En caso de error, intentar reinicializar completamente
       await this.restartCamera();
@@ -303,55 +303,66 @@ AppComponent.instance.toast.show('Error reiniciando escáner: ' + error);
     await alert.present();
   }
 
-  private async handleIngresarAMesa(jsonScanedData: JSONQr) {
-    try {
-      const mesaAsignada = await this.authService.getMesaAsginada(); // Ej: 3
-      const mesaQR = parseInt(jsonScanedData.objeto['ID']); // Ej: "3" => 3
+private async handleIngresarAMesa(jsonScanedData: JSONQr) {
+  try {
+    const mesaQR = parseInt(jsonScanedData.objeto['ID']); 
 
-      if (isNaN(mesaQR)) {
-        AppComponent.instance.toast.show('El código QR no contiene una mesa válida');
-        this.goBack();
-        return;
-      }
-
-      // Si el cleinte quiere exacanear el QR de una mesa y no fue asignado
-      if (!(await this.authService.estaEnListaDeEspera())) {
-        AppComponent.instance.toast.show('Lo sentimos, el maitre debe asignarte una mesa antes');
-        this.goBack();
-        return;
-      }
-
-      if (mesaQR == mesaAsignada) {
-      AppComponent.instance.toast.show('');
-      this.navTo('/estado-pedido-cliente')
+    // 1. Validar QR
+    if (isNaN(mesaQR)) {
+      AppComponent.instance.toast.show('El código QR no contiene una mesa válida');
+      this.goBack();
       return;
-      }
+    }
 
-      // Si la mesa QR no coincide con la asignada
+    const mesaAsignada = await this.authService.getMesaAsginada();
+
+    // 2. Si el cliente tiene mesa asignada
+    if (mesaAsignada) {
       if (mesaQR !== mesaAsignada) {
         AppComponent.instance.toast.show('Lo sentimos, esta mesa no fue asignada a su nombre');
         this.goBack();
         return;
+      }else{
+        
       }
 
+      // 2.1 Mesa escaneada coincide con la asignada
+      const pedido = await this.authService.getPedidoAsignadoAlCliente();
 
-      // Si coinciden, mostrar el alert para confirmar
-      const alert = await this.createQrAlert(
-        jsonScanedData.mensaje,
-        async () => {
-          await this.authService.sentarseEnMesa();
-          this.goBack();
-        },
-
-      );
-
-      await alert.present();
-
-    } catch (error) {
-      AppComponent.instance.toast.show('Error verificando mesa asignada');
-      this.goBack();
+      if (pedido) {
+        AppComponent.instance.toast.show('Mostrando tu pedido');
+        this.navTo('/estado-pedido-cliente');
+        return;
+      }
     }
+
+    // 3. Si no tiene mesa asignada, verificar si está en lista de espera
+    const enLista = await this.authService.estaEnListaDeEspera();
+    if (!enLista) {
+      AppComponent.instance.toast.show('Lo sentimos, el maitre debe asignarte una mesa antes');
+      this.goBack();
+      return;
+    }
+
+    // 4. Mostrar alerta para confirmar sentarse
+    const alert = await this.createQrAlert(
+      jsonScanedData.mensaje,
+      async () => {
+        await this.authService.sentarseEnMesa();
+        this.goBack();
+      },
+    );
+
+    await alert.present();
+
+  } catch (error) {
+    console.error(error);
+    AppComponent.instance.toast.show('Error verificando mesa asignada');
+    this.goBack();
   }
+}
+
+
 
   private async createQrAlert(message: string, acceptHandler: () => void) {
     return await this.alertController.create({
@@ -472,7 +483,7 @@ AppComponent.instance.toast.show('Error reiniciando escáner: ' + error);
     await alert.present();
   }
 
-    navTo(path: string) {
+  navTo(path: string) {
     this.router.navigate([path]);
   }
 }

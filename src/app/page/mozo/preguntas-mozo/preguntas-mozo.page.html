@@ -2,6 +2,13 @@
   <h1 class="title">Chat</h1>
 </header>
 <main class="preguntas-mozo-page">
+
+  <ion-card *ngIf="!isLoading && preguntas.length === 0" class="no-products-card">
+    <ion-card-header>
+      <ion-card-title>No hay preguntas</ion-card-title>
+    </ion-card-header>
+  </ion-card>
+
   <div *ngFor="let p of preguntas" class="card-respuesta">
     <p><strong>Mesa:</strong> {{ p.mesa }}</p>
     <p><strong>Pregunta:</strong> {{ p.pregunta }}</p>

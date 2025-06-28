@@ -109,3 +109,15 @@
   --background: #5cb85c; /* verde */
   --color: white;
 }
+
+.no-products-card {
+  max-width: 400px;
+  margin: 50px auto;
+  text-align: center;
+  --background: var(--naranja);
+  color: var(--blanco);
+  font-weight: bold;
+  font-size: 1.3rem;
+  border-radius: var(--redondeado);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
