@@ -90,6 +90,16 @@ export const routes: Routes = [
     path: 'pedidos-bar',
     loadComponent: () => import('./page/empleados/pedidos-bar/pedidos-bar.page').then( m => m.PedidosBarPage)
   },
+  {
+    path: 'ahorcado',
+    loadComponent: () => import('./page/juegos/ahorcado/ahorcado.page').then( m => m.AhorcadoPage)
+  },
+  {
+    path: 'mayor-menor',
+    loadComponent: () => import('./page/juegos/mayor-menor/mayor-menor.page').then( m => m.MayorMenorPage)
+  },
+
+
 
 
 
