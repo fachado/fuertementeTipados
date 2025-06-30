@@ -99,13 +99,4 @@ export const routes: Routes = [
     loadComponent: () => import('./page/juegos/mayor-menor/mayor-menor.page').then( m => m.MayorMenorPage)
   },
 
-
-
-
-
-
-
-
-
-
 ]
