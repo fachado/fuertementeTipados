@@ -133,6 +133,7 @@ ion-button {
   border-radius: var(--redondeado);
   --padding-start: 1.2rem;
   --padding-end: 1.2rem;
+  --background: var(--verde); 
 }
 
 .sin-clientes {
@@ -140,4 +141,24 @@ ion-button {
   color: var(--gris);
   font-size: 1.3rem;
   padding: 2rem;
+}
+
+.estado-badge {
+  --background: var(--blanco); 
+  --color: var(--naranja);               
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 12px;
+  text-transform: none;
+}
+
+.full-button {
+  --background: var(--verde-menta); // o usá otro color si querés diferenciar
+  --color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border-radius: var(--redondeado);
+  height: 50px;
+  --padding-start: 1.2rem;
+  --padding-end: 1.2rem;
 }

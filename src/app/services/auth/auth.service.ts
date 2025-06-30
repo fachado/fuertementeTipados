@@ -593,7 +593,8 @@ export class AuthService {
     const { data } = await this.supabase
       .from('pedidos')
       .select("*,mesa:mesa_id(*)")
-      .eq('estado', EstadoPedido.PendienteDeAprobacion)
+      .in("estado", [EstadoPedido.PendienteDeAprobacion, EstadoPedido.ComandaEnviada, EstadoPedido.Listo])
+      EstadoPedido
 
     return data as Pedido[];
   }
@@ -689,22 +690,9 @@ export class AuthService {
   async marcarProductoListo(id: number) {
     await this.supabase
       .from('pedidos_productos')
-      .update({ estado: 4 })
+      .update({ estado: EstadoProducto.Listo })
       .eq('id', id);
   }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
   async clienteTienePedidoAceptado(): Promise<boolean> {

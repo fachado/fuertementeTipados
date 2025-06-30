@@ -144,7 +144,6 @@ export enum EstadoProducto {
     ComandaRecibida = 1,
     EnProceso = 2,
     Listo = 3,
-    Terminado = 4
 }
 
 export enum AreaDePreparacion {
