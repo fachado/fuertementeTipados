@@ -90,12 +90,4 @@ export const routes: Routes = [
     path: 'pedidos-bar',
     loadComponent: () => import('./page/empleados/pedidos-bar/pedidos-bar.page').then( m => m.PedidosBarPage)
   },
-
-
-
-
-
-
-
-
 ]
