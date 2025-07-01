@@ -64,3 +64,20 @@
   --color: var(--naranja);
   
 }
+
+.survey-card {
+  margin-top: 0;
+}
+
+.home-supervisor-page {
+  padding-top: 0;
+  gap: 0;
+}
+
+.header-nuevos-clientes {
+  margin-bottom: 0;
+}
+
+main.home-supervisor-page > *:first-child {
+  margin-top: 0 !important;
+}

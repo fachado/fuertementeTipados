@@ -95,6 +95,17 @@ export type Pedido = {
     mesa: Mesa;
 }
 
+export type Encuesta = {
+    id?: number;
+    calificacionGeneral: number;
+    calificacionComida: number;
+    calificacionAtencion: number;
+    comentarios: string;
+    recomendado: boolean;
+    cliente_id: string | undefined;
+    pedido_id: string | undefined;
+}
+
 
 // Enums
 

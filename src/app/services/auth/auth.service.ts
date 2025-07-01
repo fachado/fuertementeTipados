@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment.prod';
 import { createClient } from '@supabase/supabase-js';
-import { Cliente, Mesa, ClienteMesa, Pedido, EstadoMesas, EstadoListaDeEspera, ListaDeEspera, Producto, ItemPedido, EstadoPedido, EstadoProducto } from 'src/app/models';
-import { ListaDeEsperaMaitrePage } from 'src/app/page/maitre/lista-de-espera-maitre/lista-de-espera-maitre.page';
+import { Cliente, Mesa, ClienteMesa, Pedido, EstadoMesas, EstadoListaDeEspera, Producto, ItemPedido, EstadoPedido, EstadoProducto,Encuesta } from 'src/app/models';
 
 @Injectable({
   providedIn: 'root'
@@ -744,6 +743,70 @@ export class AuthService {
     return data as Pedido;
   }
 
+
+  async crearEncuesta(encuestaData: {calificacionGeneral:number,calificacionComida:number,calificacionAtencion:number,comentarios:string,recomendado:boolean}){
+      const { data: sessionData } = await this.supabase.auth.getUser();
+    const userId = sessionData.user?.id;
+    let pedido =  await this.getPedidoAsignadoAlCliente();
+
+
+    let nuevaEncuesta: Encuesta = {
+      calificacionAtencion: encuestaData.calificacionAtencion,
+      calificacionComida: encuestaData.calificacionComida,
+      calificacionGeneral: encuestaData.calificacionGeneral,
+      comentarios: encuestaData.comentarios,
+      recomendado: encuestaData.recomendado,
+      cliente_id: userId,
+      pedido_id: pedido?.id.toString(),
+    } 
+  
+    const { data, error } = await this.supabase
+      .from('encuestas')
+      .insert([nuevaEncuesta]);
+
+    if (error) {
+      console.error('Error al crear cliente:', error.message);
+      throw error;
+    }
+
+    return data;
+  }
+
+  async puedeEnviarEncuesta(): Promise<boolean> {
+  const pedido = await this.getPedidoAsignadoAlCliente();
+
+  if (!pedido?.id) {
+    console.warn("No se encontró un pedido asignado al cliente.");
+    return false;
+  }
+
+  const { data, error } = await this.supabase
+    .from('encuestas')
+    .select('id')
+    .eq('pedido_id', pedido.id.toString())
+    .maybeSingle();
+
+  if (error) {
+    console.error('Error al verificar existencia de encuesta:', error.message);
+    return false;
+  }
+
+  return !data; 
+}
+
+async getTodasLasEncuestas(): Promise<Encuesta[]> {
+  const { data, error } = await this.supabase
+    .from('encuestas')
+    .select('*')
+    .order('id', { ascending: false });
+
+  if (error) {
+    console.error('Error al obtener encuestas:', error.message);
+    return [];
+  }
+
+  return data as Encuesta[];
+}
 
 
 }
