@@ -23,6 +23,7 @@ export class EstadoPedidoClientePage implements OnInit {
   isLoading = false;
   estadoPedido = "";
   pedido!: Pedido;
+  puedeLlenarEncuesta!: boolean;
 
   constructor(private router: Router, private authService: AuthService) { }
 
@@ -30,6 +31,10 @@ export class EstadoPedidoClientePage implements OnInit {
     this.isLoading = true;
 
     setTimeout(async () => {
+
+      this.puedeLlenarEncuesta = await this.authService.puedeEnviarEncuesta(); 
+
+      console.log(this.puedeLlenarEncuesta)
 
       // Esperar correctamente el pedido
       const pedido = await this.authService.getPedidoAsignadoAlCliente();

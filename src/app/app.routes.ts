@@ -98,5 +98,12 @@ export const routes: Routes = [
     path: 'mayor-menor',
     loadComponent: () => import('./page/juegos/mayor-menor/mayor-menor.page').then( m => m.MayorMenorPage)
   },
-
+  {
+    path: 'encuesta-cliente',
+    loadComponent: () => import('./page/cliente/encuesta-cliente/encuesta-cliente.page').then( m => m.EncuestaClientePage)
+  },
+  {
+    path: 'ver-encuesta-cliente',
+    loadComponent: () => import('./page/cliente/ver-encuesta-cliente/ver-encuesta-cliente.page').then( m => m.VerEncuestaClientePage)
+  },
 ]

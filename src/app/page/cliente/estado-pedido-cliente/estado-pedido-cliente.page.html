@@ -1,7 +1,7 @@
 <header class="header header-nuevos-clientes">
   <h1 class="title">Tu Pedido</h1>
 </header>
-  <ion-icon slot="start" name="arrow-back"></ion-icon>
+<ion-icon slot="start" name="arrow-back"></ion-icon>
 
 
 <main class="home-supervisor-page">
@@ -13,15 +13,13 @@
   <!-- Contenedor de botones -->
   <div class="button-list-container">
 
-  <ion-button expand="block" class="white-button full-button">
-    {{ estadoPedido}}
-  </ion-button>
-  
+    <ion-button expand="block" class="white-button full-button">
+      {{ estadoPedido}}
+    </ion-button>
 
-  <ion-button expand="block" class="full-button" (click)="navTo('/preguntas-cliente')"
-    >COMPLETAR ENCUESTA</ion-button>
-  <ion-button expand="block" class="full-button" (click)="navTo('/preguntas-cliente')"
-    >JUEGOS</ion-button>
+
+    <ion-button expand="block" class="full-button" [disabled]="!puedeLlenarEncuesta" (click)="navTo('/encuesta-cliente')">COMPLETAR ENCUESTA</ion-button>
+    <ion-button expand="block" class="full-button" (click)="navTo('/preguntas-cliente')">JUEGOS</ion-button>
 
   </div>
   <div *ngIf="isLoading" class="custom-spinner">
