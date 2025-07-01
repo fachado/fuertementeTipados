@@ -24,6 +24,7 @@ export class EstadoPedidoClientePage implements OnInit {
   estadoPedido = "";
   pedido!: Pedido;
   puedeLlenarEncuesta!: boolean;
+  puedePedirLaCuenta!: boolean;
 
   constructor(private router: Router, private authService: AuthService) { }
 
@@ -31,18 +32,15 @@ export class EstadoPedidoClientePage implements OnInit {
     this.isLoading = true;
 
     setTimeout(async () => {
+      this.puedeLlenarEncuesta = await this.authService.puedeEnviarEncuesta();
+      this.puedePedirLaCuenta = await this.authService.puedePedirLaCuenta();
+      console.log(this.puedePedirLaCuenta)
 
-      this.puedeLlenarEncuesta = await this.authService.puedeEnviarEncuesta(); 
-
-      console.log(this.puedeLlenarEncuesta)
-
-      // Esperar correctamente el pedido
       const pedido = await this.authService.getPedidoAsignadoAlCliente();
       if (pedido) {
         this.pedido = pedido;
         this.formatEstadoPedido();
       }
-
       this.isLoading = false;
     }, 1000);
   }
@@ -63,8 +61,29 @@ export class EstadoPedidoClientePage implements OnInit {
         this.estadoPedido = "¡TU PEDIDO LISTO PARA SERVIRSE!";
         break;
       case 3:
-        this.estadoPedido = "¡PEDIDO ENTREGADO! BUEN PROVECHO";
+        this.estadoPedido = "CONFIRMAR RECEPCIÓN DEL PEDIDO";
         break;
+      case 4:
+        this.estadoPedido = "¡BUEN PROVECHO!";
+        break;
+    }
+  }
+
+  async confirmarRecepcion() {
+    this.isLoading = true;
+    try {
+      await this.authService.confirmarRecepcionCliente();
+      const pedidoActualizado = await this.authService.getPedidoAsignadoAlCliente();
+      if (pedidoActualizado) {
+        this.pedido = pedidoActualizado;
+        this.formatEstadoPedido();
+      }
+      this.puedeLlenarEncuesta = await this.authService.puedeEnviarEncuesta();
+      this.puedePedirLaCuenta = await this.authService.puedePedirLaCuenta();
+    } catch (error) {
+      console.error('Error al confirmar recepción:', error);
+    } finally {
+      this.isLoading = false;
     }
   }
 }
