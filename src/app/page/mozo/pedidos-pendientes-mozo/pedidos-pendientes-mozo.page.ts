@@ -17,6 +17,7 @@ import { ItemPedido, Pedido } from 'src/app/models';
 import { AuthService } from 'src/app/services/auth/auth.service';
 import { AppComponent } from 'src/app/app.component';
 import { EstadoPedido, EstadoProducto } from 'src/app/models';
+import { settings } from 'ionicons/icons';
 
 type PedidoConProductos = Pedido & { productos: ItemPedido[] };
 
@@ -125,8 +126,9 @@ export class PedidosPendientesMozoPage implements OnInit {
     return pedido.productos.every(producto => producto.estado === EstadoProducto.Listo);
   }
 
-  entregarPedido(pedidoConProductos: PedidoConProductos) {
-    
+  async entregarPedido(pedidoConProductos: PedidoConProductos) {
+    this.authService.entregarPedidoMozo({ id: this.pedidosPendientes[0].id })
+    await this.init();
   }
 
 }

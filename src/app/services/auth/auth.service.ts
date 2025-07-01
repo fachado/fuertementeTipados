@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment.prod';
 import { createClient } from '@supabase/supabase-js';
-import { Cliente, Mesa, ClienteMesa, Pedido, EstadoMesas, EstadoListaDeEspera, Producto, ItemPedido, EstadoPedido, EstadoProducto,Encuesta } from 'src/app/models';
+import { Cliente, Mesa, ClienteMesa, Pedido, EstadoMesas, EstadoListaDeEspera, Producto, ItemPedido, EstadoPedido, EstadoProducto, Encuesta } from 'src/app/models';
 
 @Injectable({
   providedIn: 'root'
@@ -414,7 +414,7 @@ export class AuthService {
       .update({ estado: EstadoListaDeEspera.Asginado })  // <-- el nuevo estado
       .eq("cliente_id", cliente.id);
 
-      console.log('Actualizando lista de espera para cliente_id:', cliente.id);
+    console.log('Actualizando lista de espera para cliente_id:', cliente.id);
 
     if (listaDeEspereError) {
       console.error('Error al actualizar el estado de la lista de espera:', updateError);
@@ -593,7 +593,7 @@ export class AuthService {
       .from('pedidos')
       .select("*,mesa:mesa_id(*)")
       .in("estado", [EstadoPedido.PendienteDeAprobacion, EstadoPedido.ComandaEnviada, EstadoPedido.Listo])
-      EstadoPedido
+    EstadoPedido
 
     return data as Pedido[];
   }
@@ -744,10 +744,10 @@ export class AuthService {
   }
 
 
-  async crearEncuesta(encuestaData: {calificacionGeneral:number,calificacionComida:number,calificacionAtencion:number,comentarios:string,recomendado:boolean}){
-      const { data: sessionData } = await this.supabase.auth.getUser();
+  async crearEncuesta(encuestaData: { calificacionGeneral: number, calificacionComida: number, calificacionAtencion: number, comentarios: string, recomendado: boolean }) {
+    const { data: sessionData } = await this.supabase.auth.getUser();
     const userId = sessionData.user?.id;
-    let pedido =  await this.getPedidoAsignadoAlCliente();
+    let pedido = await this.getPedidoAsignadoAlCliente();
 
 
     let nuevaEncuesta: Encuesta = {
@@ -758,8 +758,8 @@ export class AuthService {
       recomendado: encuestaData.recomendado,
       cliente_id: userId,
       pedido_id: pedido?.id.toString(),
-    } 
-  
+    }
+
     const { data, error } = await this.supabase
       .from('encuestas')
       .insert([nuevaEncuesta]);
@@ -773,40 +773,132 @@ export class AuthService {
   }
 
   async puedeEnviarEncuesta(): Promise<boolean> {
-  const pedido = await this.getPedidoAsignadoAlCliente();
+    const pedido = await this.getPedidoAsignadoAlCliente();
 
-  if (!pedido?.id) {
-    console.warn("No se encontró un pedido asignado al cliente.");
-    return false;
+    if (!pedido?.id) {
+      console.warn("No se encontró un pedido asignado al cliente.");
+      return false;
+    }
+
+    const { data, error } = await this.supabase
+      .from('encuestas')
+      .select('id')
+      .eq('pedido_id', pedido.id.toString())
+      .maybeSingle();
+
+    if (error) {
+      console.error('Error al verificar existencia de encuesta:', error.message);
+      return false;
+    }
+
+    return !data;
   }
 
-  const { data, error } = await this.supabase
-    .from('encuestas')
-    .select('id')
-    .eq('pedido_id', pedido.id.toString())
-    .maybeSingle();
 
-  if (error) {
-    console.error('Error al verificar existencia de encuesta:', error.message);
-    return false;
+  
+  async puedePedirLaCuenta(): Promise<boolean> {
+    const pedido = await this.getPedidoAsignadoAlCliente();
+
+    if (!pedido?.id) {
+      console.warn("No se encontró un pedido asignado al cliente.");
+      return false;
+    }
+
+    console.log(pedido.id)
+
+    const { data, error } = await this.supabase
+      .from('pedidos')
+      .select('*')
+      .eq('id', pedido.id)
+
+      console.log(data);
+
+    if (data?.pedido?.estado == 4) {
+      return true
+    }else{
+      return false;
+    }
   }
 
-  return !data; 
-}
 
-async getTodasLasEncuestas(): Promise<Encuesta[]> {
-  const { data, error } = await this.supabase
-    .from('encuestas')
-    .select('*')
-    .order('id', { ascending: false });
+  async getTodasLasEncuestas(): Promise<Encuesta[]> {
+    const { data, error } = await this.supabase
+      .from('encuestas')
+      .select('*')
+      .order('id', { ascending: false });
 
-  if (error) {
-    console.error('Error al obtener encuestas:', error.message);
-    return [];
+    if (error) {
+      console.error('Error al obtener encuestas:', error.message);
+      return [];
+    }
+
+    return data as Encuesta[];
   }
 
-  return data as Encuesta[];
-}
+  async entregarPedidoMozo(pedido: { id: number }) {
+    const pedidoId = pedido.id;
 
+    if (!pedidoId) {
+      throw new Error('Pedido inválido: falta el ID');
+    }
+
+    // 1. Actualizar el estado del pedido
+    const { error: pedidoError } = await this.supabase
+      .from('pedidos')
+      .update({ estado: EstadoPedido.Entregado })
+      .eq('id', pedidoId);
+
+    if (pedidoError) {
+      console.error('Error actualizando el pedido:', pedidoError);
+      throw new Error(`No se pudo actualizar el pedido: ${pedidoError.message}`);
+    }
+
+    // 2. Actualizar el estado de los productos del pedido
+    const { error: productosError } = await this.supabase
+      .from('pedidos_productos')
+      .update({ estado: EstadoProducto.Entregado })
+      .eq('pedido_id', pedidoId);
+
+    if (productosError) {
+      console.error('Error actualizando productos:', productosError);
+      throw new Error(`No se pudo actualizar los productos: ${productosError.message}`);
+    }
+
+    console.log(`Pedido ${pedidoId} aceptado por mozo.`);
+  }
+
+
+  async confirmarRecepcionCliente() {
+
+    const pedido = await this.getPedidoAsignadoAlCliente() as Pedido;
+
+    if (!pedido) {
+      throw new Error('No hay un pedido asignado al cliente.');
+    }
+
+    console.log(pedido)
+
+    // 1. Actualizar el estado del pedido
+    // const { error: pedidoError } = await this.supabase
+    //   .from('pedidos')
+    //   .update({ estado: EstadoPedido.Entregado })
+    //   .eq('id', pedidoId);
+
+    // if (pedidoError) {
+    //   console.error('Error actualizando el pedido:', pedidoError);
+    //   throw new Error(`No se pudo actualizar el pedido: ${pedidoError.message}`);
+    // }
+
+    // 2. Actualizar el estado de los productos del pedido
+    const { error: productosError } = await this.supabase
+      .from('pedidos')
+      .update({ estado: EstadoPedido.RecepcionConfirmada })
+      .eq('id', pedido.id);
+
+    if (productosError) {
+      console.error('Error actualizando productos:', productosError);
+      throw new Error(`No se pudo actualizar los productos: ${productosError.message}`);
+    }
+  }
 
 }

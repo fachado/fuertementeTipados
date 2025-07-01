@@ -13,13 +13,15 @@
   <!-- Contenedor de botones -->
   <div class="button-list-container">
 
-    <ion-button expand="block" class="white-button full-button">
+    <ion-button expand="block" (click)="confirmarRecepcion()" class="white-button full-button">
       {{ estadoPedido}}
     </ion-button>
 
 
     <ion-button expand="block" class="full-button" [disabled]="!puedeLlenarEncuesta" (click)="navTo('/encuesta-cliente')">COMPLETAR ENCUESTA</ion-button>
-    <ion-button expand="block" class="full-button" (click)="navTo('/preguntas-cliente')">JUEGOS</ion-button>
+     <ion-button expand="block" class="full-button"  (click)="navTo('/mayor-menor')">PEDIR CUENTA</ion-button>
+    <ion-button expand="block" class="full-button"  (click)="navTo('/ahorcado')">JUEGO AHORCADO</ion-button>
+    <ion-button expand="block" class="full-button"  (click)="navTo('/mayor-menor')">JUEGO MAYOR O MENOR</ion-button>
 
   </div>
   <div *ngIf="isLoading" class="custom-spinner">
