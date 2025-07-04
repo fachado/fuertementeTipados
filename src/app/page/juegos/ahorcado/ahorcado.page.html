@@ -11,22 +11,20 @@
     </div>
 
     <div class="teclado">
-      <ion-button *ngFor="let letra of abecedario"
-                  class="tecla"
-                  [disabled]="letrasUsadas.includes(letra) || juegoTerminado"
-                  (click)="adivinar(letra)">
+      <ion-button *ngFor="let letra of abecedario" class="tecla"
+        [disabled]="letrasUsadas.includes(letra) || juegoTerminado" (click)="adivinar(letra)">
         {{ letra }}
       </ion-button>
     </div>
 
     <div class="modal-overlay" *ngIf="juegoTerminado">
-  <div class="modal-card">
-    <p *ngIf="gano" class="ganaste">¡Ganaste! 🎉</p>
-    <p *ngIf="!gano" class="perdiste">
-      Perdiste 😢<br><small>La palabra era:</small><br><strong>{{ palabra }}</strong>
-    </p>
-    <ion-button expand="block" (click)="reiniciarJuego()">Jugar otra vez</ion-button>
-  </div>
-</div>
+      <div class="modal-card">
+        <p *ngIf="gano" class="ganaste">¡Ganaste! 🎉</p>
+        <p *ngIf="!gano" class="perdiste">
+          Perdiste 😢<br><small>La palabra era:</small><br><strong>{{ palabra }}</strong>
+        </p>
+        <ion-button expand="block" (click)="reiniciarJuego()">Jugar otra vez</ion-button>
+      </div>
+    </div>
   </div>
 </ion-content>

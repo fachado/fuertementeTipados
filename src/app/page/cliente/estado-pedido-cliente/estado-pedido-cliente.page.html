@@ -50,8 +50,19 @@
       <div>${{ propinaSeleccionada }}</div>
     </div>
 
+    
+    <div class="orden-linea" *ngIf="descuento > 0">
+      Total sin descuento: ${{ totalOrden + propinaSeleccionada }}
+    </div>
+
+    <div *ngIf="descuento > 0" class="orden-linea descuento">
+      <div>Descuento por juegos</div>
+      <div>-$ {{ descuento }}</div>
+    </div>
+
+
     <div class="orden-total">
-      Total: ${{ totalOrden + propinaSeleccionada }}
+      Total: ${{ totalOrden + propinaSeleccionada - descuento }}
     </div>
 
     <ion-button expand="full" class="aceptar-btn" (click)="pagarCuenta()">

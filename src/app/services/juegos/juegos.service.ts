@@ -12,6 +12,7 @@ export class JuegosService {
 
   guardarResultadoAhorcado(resultado: boolean) {
     this.ganoAhorcado = resultado
+    console.log("Resultado Ahorcado",resultado)
   }
 
   guardarResultadoMayorOMenor(resultado: boolean) {

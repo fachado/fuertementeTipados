@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { AuthService } from 'src/app/services/auth/auth.service';
 import { Pedido, Producto, Item } from 'src/app/models';
 import { AppComponent } from 'src/app/app.component';
+import { JuegosService } from 'src/app/services/juegos/juegos.service';
 
 @Component({
   selector: 'app-estado-pedido-cliente',
@@ -32,9 +33,11 @@ export class EstadoPedidoClientePage implements OnInit {
   productosConCantidad: { producto: Producto; cantidad: number }[] = [];
   propinaSeleccionada: number = 0;
   propinaPersonalizada: number | null = null;
+  descuento: number = 0;
+  mostrarDescuento: boolean = false;
 
 
-  constructor(private router: Router, private authService: AuthService) { }
+  constructor(private router: Router, private authService: AuthService, private juegosService: JuegosService) { }
 
   async ngOnInit() {
     this.isLoading = true;
@@ -51,7 +54,6 @@ export class EstadoPedidoClientePage implements OnInit {
 
         this.productosConCantidad = await this.authService.getProductosDePedido(pedido.id);
       }
-
       this.isLoading = false;
     }, 1000);
   }
@@ -95,7 +97,7 @@ export class EstadoPedidoClientePage implements OnInit {
   async pedirCuenta() {
     this.verOrdenOverlay = true;
     document.body.classList.add('overlay-activo');
-
+    this.calcularDescuentoJuegos()
   }
 
   cerrarOverlayOrden() {
@@ -181,4 +183,21 @@ export class EstadoPedidoClientePage implements OnInit {
       this.isLoading = false;
     }
   }
+
+calcularDescuentoJuegos() {
+  const ganoAhorcado = this.juegosService.getResultadoAhorcado();
+  const ganoMayorOMenor = this.juegosService.getResultadoMayorOMenor();
+  const subtotal = this.totalOrden;
+
+  let porcentajeDescuento = 0;
+
+  if (ganoAhorcado && ganoMayorOMenor) {
+    porcentajeDescuento = 0.10; // 10% si ganó ambos
+  } else if (ganoAhorcado || ganoMayorOMenor) {
+    porcentajeDescuento = 0.05; // 5% si ganó uno solo
+  }
+
+  this.mostrarDescuento = porcentajeDescuento > 0;
+  this.descuento = Math.round(subtotal * porcentajeDescuento);
+}
 }
