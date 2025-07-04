@@ -896,6 +896,18 @@ export class AuthService {
     }
   }
 
+
+  async obtenerTodasLasEncuestas() {
+  const { data, error } = await this.supabase.from('encuestas').select('*');
+  console.log('Datos obtenidos de supabase:', data, 'Error:', error);
+  if (error) {
+    console.error('Error al traer encuestas:', error);
+    throw error;
+  }
+  return data;
+}
+
+
   
   async pagarCuentaCliente(): Promise<void> {
   const pedido = await this.getPedidoAsignadoAlCliente();
