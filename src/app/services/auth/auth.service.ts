@@ -686,6 +686,9 @@ export class AuthService {
       .update({ estado: 2, tiempoPrometido: tiempo }) // estado 2 = EnProceso
       .eq('id', id);
   }
+
+
+
 async liberarMesa(pedido: { id: number }) {
   const pedidoId = pedido.id;
 
@@ -715,10 +718,10 @@ async liberarMesa(pedido: { id: number }) {
     throw new Error(`No se pudo actualizar los productos: ${productosError.message}`);
   }
 
-  // 3. Obtener el ID de la mesa asociada al pedido
+  // 3. Obtener mesa_id y cliente_id asociados al pedido
   const { data: pedidoData, error: pedidoFetchError } = await this.supabase
     .from('pedidos')
-    .select('mesa_id')
+    .select('mesa_id, cliente_id')
     .eq('id', pedidoId)
     .single();
 
@@ -728,15 +731,16 @@ async liberarMesa(pedido: { id: number }) {
   }
 
   const mesaId = pedidoData?.mesa_id;
+  const clienteId = pedidoData?.cliente_id;
 
-  if (!mesaId) {
-    throw new Error('No se encontró la mesa asociada al pedido');
+  if (!mesaId || !clienteId) {
+    throw new Error('Faltan datos para liberar la mesa (mesa o cliente)');
   }
 
-  // 4. Actualizar el estado de la mesa a Libre
+  // 4. Liberar la mesa
   const { error: mesaUpdateError } = await this.supabase
     .from('mesas')
-    .update({ estado: EstadoMesas.Libre }) // O el valor que represente "libre"
+    .update({ estado: EstadoMesas.Libre })
     .eq('id', mesaId);
 
   if (mesaUpdateError) {
@@ -744,8 +748,31 @@ async liberarMesa(pedido: { id: number }) {
     throw new Error(`No se pudo liberar la mesa: ${mesaUpdateError.message}`);
   }
 
-  console.log(`Pedido ${pedidoId} finalizado y mesa ${mesaId} liberada.`);
+  // 5. Actualizar el estado del cliente en mesas_clientes
+  const { error: mesasClientesError } = await this.supabase
+    .from('mesas_clientes')
+    .update({ estado: 7 })
+    .eq('cliente_id', clienteId);
+
+  if (mesasClientesError) {
+    console.error('Error actualizando mesas_clientes:', mesasClientesError);
+    throw new Error(`No se pudo actualizar mesas_clientes: ${mesasClientesError.message}`);
+  }
+
+  // 6. Eliminar al cliente de la lista de espera
+  const { error: listaEsperaError } = await this.supabase
+    .from('lista_de_espera')
+    .delete()
+    .eq('cliente_id', clienteId);
+
+  if (listaEsperaError) {
+    console.error('Error eliminando de lista_de_espera:', listaEsperaError);
+    throw new Error(`No se pudo eliminar al cliente de la lista de espera: ${listaEsperaError.message}`);
+  }
+
+  console.log(`Pedido ${pedidoId} finalizado. Mesa ${mesaId} liberada. Cliente ${clienteId} actualizado y eliminado de la lista de espera.`);
 }
+
 
 
   async marcarProductoListo(id: number) {
