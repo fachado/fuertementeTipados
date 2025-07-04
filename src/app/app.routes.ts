@@ -105,5 +105,9 @@ export const routes: Routes = [
   {
     path: 'ver-encuesta-cliente',
     loadComponent: () => import('./page/cliente/ver-encuesta-cliente/ver-encuesta-cliente.page').then( m => m.VerEncuestaClientePage)
+  },  {
+    path: 'ver-encuestas',
+    loadComponent: () => import('./page/ver-encuestas/ver-encuestas.page').then( m => m.VerEncuestasPage)
   },
+
 ]
