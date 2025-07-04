@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { IonHeader, IonButton, IonContent, IonTitle, IonToolbar } from "@ionic/angular/standalone";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { JuegosService } from 'src/app/services/juegos/juegos.service';
 
 @Component({
   selector: 'app-ahorcado',
@@ -21,6 +22,10 @@ export class AhorcadoPage implements OnInit {
   ganoEnPrimerIntento: boolean = false; // ⬅️ nueva variable
 
   listaPalabras: string[] = ['NARANJA', 'MOZO', 'BEBIDA', 'CUENTA', 'MAITRE'];
+
+  constructor(private juegosService: JuegosService) {
+
+  }
 
   ngOnInit() {
     this.reiniciarJuego();
@@ -53,10 +58,16 @@ export class AhorcadoPage implements OnInit {
     if (!this.palabraMostrada.includes('_')) {
       this.juegoTerminado = true;
       this.gano = true;
+      if (!this.juegosService.getResultadoAhorcado()) {
+        this.juegosService.guardarResultadoAhorcado(true);
+      }
     }
 
     if (this.intentosRestantes === 0) {
       this.juegoTerminado = true;
+      if (!this.juegosService.getResultadoAhorcado()) {
+        this.juegosService.guardarResultadoAhorcado(false);
+      }
     }
   }
 }
