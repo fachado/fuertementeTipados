@@ -1,5 +1,5 @@
-<header class="header header-preguntas-cliente ion-padding-horizontal ion-padding-vertical">
-  <h1 class="title ion-text-center">ENCUESTAS</h1>
+<header class="header header-nuevos-clientes">
+  <h1 class="title">ENCUESTAS</h1>
 </header>
 
 <ion-content fullscreen class="ion-padding">
@@ -29,21 +29,27 @@
     </ion-button>
   </div>
 
-  <ion-list *ngIf="verComentarios" class="ion-margin-top">
+
+
+  <ion-list *ngIf="verComentarios" class="card-container">
+
+
     <ion-card *ngFor="let encuesta of encuestasConPromedio" class="comentario-card">
+      <ion-card-subtitle class="fecha-comentario">
+        {{ encuesta.created_at | date:'dd MMM yyyy' }}
+      </ion-card-subtitle>
       <ion-card-header>
-        <ion-card-title>{{ encuesta.clienteNombre }}</ion-card-title>
+        <ion-card-title class="card-title">{{ encuesta.clienteNombre }}</ion-card-title>
         <ion-card-subtitle>
-          Puntuación promedio: {{ encuesta.promedio }}
+          Puntuación promedio: {{ encuesta.promedio}}
           <span class="estrellas">
             <ng-container *ngFor="let star of [1,2,3,4,5]">
-              <ion-icon [name]="star <= redondear(encuesta.promedio) ? 'star' : 'star-outline'">
-              </ion-icon>
+              <ion-icon [name]="star <= redondear(encuesta.promedio) ? 'star' : 'star-outline'"></ion-icon>
             </ng-container>
           </span>
         </ion-card-subtitle>
       </ion-card-header>
-      <ion-card-content>
+      <ion-card-content class="card-comment">
         {{ encuesta.comentarios }}
       </ion-card-content>
     </ion-card>
