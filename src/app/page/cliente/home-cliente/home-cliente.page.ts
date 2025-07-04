@@ -58,6 +58,7 @@ export class HomeClientePage implements OnInit {
   }
 
   navTo(path: string) {
+          this.isLoading = false;
     this.router.navigate([path]);
   }
 }
