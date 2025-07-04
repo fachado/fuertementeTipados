@@ -18,12 +18,84 @@
     </ion-button>
 
 
-    <ion-button expand="block" class="full-button" [disabled]="!puedeLlenarEncuesta" (click)="navTo('/encuesta-cliente')">COMPLETAR ENCUESTA</ion-button>
-     <ion-button expand="block" class="full-button"  (click)="navTo('/mayor-menor')">PEDIR CUENTA</ion-button>
-    <ion-button expand="block" class="full-button"  (click)="navTo('/ahorcado')">JUEGO AHORCADO</ion-button>
-    <ion-button expand="block" class="full-button"  (click)="navTo('/mayor-menor')">JUEGO MAYOR O MENOR</ion-button>
+    <ion-button expand="block" class="full-button" [disabled]="!puedeLlenarEncuesta"
+      (click)="navTo('/encuesta-cliente')">COMPLETAR ENCUESTA</ion-button>
+    <ion-button expand="block" class="full-button" [disabled]="!puedePedirLaCuenta" (click)="pedirCuenta()">PEDIR
+      CUENTA</ion-button>
+    <ion-button expand="block" class="full-button" [disabled]="!puedePedirLaCuenta" (click)="navTo('/ahorcado')">JUEGO
+      AHORCADO</ion-button>
+    <ion-button expand="block" class="full-button" [disabled]="!puedePedirLaCuenta"
+      (click)="navTo('/mayor-menor')">JUEGO MAYOR O MENOR</ion-button>
+    <ion-button expand="block" class="full-button" [disabled]="!puedePedirLaCuenta"
+      (click)="abrirPropinaOverlay()">AGREGAR PROPINA</ion-button>
+
+
 
   </div>
+
+  <div class="overlay-orden" *ngIf="verOrdenOverlay">
+    <h2>TU CUENTA</h2>
+
+    <div class="logo-container-overlay">
+      <img src="../../../assets/icon/favicon.svg" alt="Icono" class="login-logo-overlay" />
+    </div>
+
+    <div *ngFor="let entry of productosConCantidad" class="orden-linea">
+      <div>{{ entry.producto.nombre }} x{{ entry.cantidad }}</div>
+      <div>${{ calcularSubtotal(entry) }}</div>
+    </div>
+
+    <div *ngIf="propinaSeleccionada > 0" class="orden-linea">
+      <div>Propina</div>
+      <div>${{ propinaSeleccionada }}</div>
+    </div>
+
+    <div class="orden-total">
+      Total: ${{ totalOrden + propinaSeleccionada }}
+    </div>
+
+    <ion-button expand="full" class="aceptar-btn" (click)="pagarCuenta()">
+      Aceptar
+    </ion-button>
+
+    <ion-button expand="full" class="cerrar-btn" (click)="cerrarOverlayOrden()">
+      Cerrar
+    </ion-button>
+  </div>
+
+
+  <div class="overlay-orden" *ngIf="verPropinaOverlay">
+    <h2>AGREGAR PROPINA</h2>
+
+    <div class="logo-container-overlay">
+      <img src="../../../assets/icon/favicon.svg" alt="Icono" class="login-logo-overlay" />
+    </div>
+
+    <!-- Mostrar propina en grande -->
+    <div class="propina-monto">
+      ${{ propinaSeleccionada || 0 }}
+    </div>
+
+    <!-- Botones de porcentaje -->
+    <div class="propina-buttons-container">
+      <ion-button class="propina-btn" (click)="seleccionarPropina(5)">5%</ion-button>
+      <ion-button class="propina-btn" (click)="seleccionarPropina(10)">10%</ion-button>
+      <ion-button class="propina-btn" (click)="seleccionarPropina(15)">15%</ion-button>
+    </div>
+
+    <ion-input class="input-propina" type="number" placeholder="Otro valor en $" [(ngModel)]="propinaPersonalizada"
+      (ionInput)="actualizarPropinaPersonalizada()"></ion-input>
+
+    <ion-button expand="full" class="aceptar-btn" (click)="confirmarPropina()">
+      Aceptar
+    </ion-button>
+
+    <ion-button expand="full" class="cerrar-btn" (click)="cerrarPropinaOverlay()">
+      Cerrar
+    </ion-button>
+  </div>
+
+
   <div *ngIf="isLoading" class="custom-spinner">
     <img src="../../../assets/icon/favicon.svg" alt="Cargando..." />
   </div>

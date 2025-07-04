@@ -12,22 +12,22 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './pedidos-cocinero.page.html',
   styleUrls: ['./pedidos-cocinero.page.scss'],
   standalone: true,
-  imports: [CommonModule, IonicModule,FormsModule]
+  imports: [CommonModule, IonicModule, FormsModule]
 })
 export class PedidosCocineroPage implements OnInit {
-showTiempoModal = false;
-productoSeleccionado: any = null;
-tiempoIngresado: number | null = null;
+  showTiempoModal = false;
+  productoSeleccionado: any = null;
+  tiempoIngresado: number | null = null;
   productosPendientes: any[] = [];
   isLoading = false;
   EstadoProducto = EstadoProducto; // <- Esto lo usás en el HTML
 
-  constructor(private authService: AuthService,  private alertController: AlertController
-) {}
+  constructor(private authService: AuthService, private alertController: AlertController
+  ) { }
 
   async ngOnInit() {
     await this.cargarProductosPendientes();
-              console.log('Productos cocina:', this.productosPendientes); // 🔍 VERIFICA ESTO EN CONSOLA
+    console.log('Productos cocina:', this.productosPendientes); // 🔍 VERIFICA ESTO EN CONSOLA
 
   }
 
@@ -35,43 +35,42 @@ tiempoIngresado: number | null = null;
     this.isLoading = true;
 
     try {
-      this.productosPendientes = await this.authService.getProductosPendientesPorArea(1); // 1 = Cocina
-          console.log('Productos cocina:', this.productosPendientes); // 🔍 VERIFICA ESTO EN CONSOLA
+      this.productosPendientes = await this.authService.getProductosPendientesPorArea(1); 
+      console.log('Productos cocina:', this.productosPendientes); 
 
     } catch (error) {
-      console.error('Error al cargar productos:', error);
     } finally {
       this.isLoading = false;
     }
   }
 
-tomarProducto(item: any) {
-  this.productoSeleccionado = item;
-  this.tiempoIngresado = null;
-  this.showTiempoModal = true;
-}
-
-cancelarTiempo() {
-  this.showTiempoModal = false;
-  this.productoSeleccionado = null;
-  this.tiempoIngresado = null;
-}
-
-async confirmarTiempo() {
-  if (!this.tiempoIngresado || this.tiempoIngresado <= 0) {
-    AppComponent.instance.toast.show('Debes ingresar un tiempo válido.', 2000);
-    return;
+  tomarProducto(item: any) {
+    this.productoSeleccionado = item;
+    this.tiempoIngresado = null;
+    this.showTiempoModal = true;
   }
 
-  await this.authService.marcarProductoEnPreparacion(this.productoSeleccionado.id, this.tiempoIngresado);
-  AppComponent.instance.toast.show(`Producto tomado. Tiempo estimado: ${this.tiempoIngresado} min.`, 2000);
+  cancelarTiempo() {
+    this.showTiempoModal = false;
+    this.productoSeleccionado = null;
+    this.tiempoIngresado = null;
+  }
 
-  this.showTiempoModal = false;
-  this.productoSeleccionado = null;
-  this.tiempoIngresado = null;
+  async confirmarTiempo() {
+    if (!this.tiempoIngresado || this.tiempoIngresado <= 0) {
+      AppComponent.instance.toast.show('Debes ingresar un tiempo válido.', 2000);
+      return;
+    }
 
-  this.cargarProductosPendientes();
-}
+    await this.authService.marcarProductoEnPreparacion(this.productoSeleccionado.id, this.tiempoIngresado);
+    AppComponent.instance.toast.show(`Producto tomado. Tiempo estimado: ${this.tiempoIngresado} min.`, 2000);
+
+    this.showTiempoModal = false;
+    this.productoSeleccionado = null;
+    this.tiempoIngresado = null;
+
+    this.cargarProductosPendientes();
+  }
 
 
   async marcarComoListo(item: any) {

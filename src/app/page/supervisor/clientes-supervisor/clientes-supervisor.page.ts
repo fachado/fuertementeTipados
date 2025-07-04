@@ -39,7 +39,7 @@ export class ClientesSupervisorPage implements OnInit {
     this.isLoading = true;
     setTimeout(async () => {
       this.authService.aceptarCliente(cliente['id']);
-      await this.recargarClientesPendientes();
+      this.clientesPendientes = await this.authService.getClientesPendientesDeAlta();
       this.isLoading = false;
       console.log(cliente["email"]);
       this.emailService.enviarCorreoCuentaAprobada({name: cliente['nombre'], to_email: cliente['email']})
@@ -51,9 +51,9 @@ export class ClientesSupervisorPage implements OnInit {
     this.isLoading = true;
     setTimeout(async () => {
       this.authService.rechazarCliente(cliente['id']);
-      await this.recargarClientesPendientes();
-      this.isLoading = false;
+      this.clientesPendientes = await this.authService.getClientesPendientesDeAlta();
       this.emailService.enviarCorreoCuentaRechazada({name: cliente['nombre'], to_email: cliente['email']})
+      this.isLoading = false;
       AppComponent.instance.toast.show("Cliente rechazado"); 
     }, 1000)
 

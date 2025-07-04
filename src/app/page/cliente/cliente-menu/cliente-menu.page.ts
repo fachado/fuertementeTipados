@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { AuthService } from 'src/app/services/auth/auth.service';
 import { Producto, Item, ItemPedido } from 'src/app/models';
 import { UiService } from 'src/app/services/ui/ui.service';
-import { IonCard, IonCardTitle, IonCardHeader, IonCardContent, IonButton,IonSearchbar } from "@ionic/angular/standalone";
+import { IonCard, IonCardTitle, IonCardHeader, IonCardContent, IonButton, IonSearchbar } from "@ionic/angular/standalone";
 import { AppComponent } from 'src/app/app.component';
 import { App } from '@capacitor/app';
 import { Router } from '@angular/router';
@@ -15,7 +15,7 @@ import { Router } from '@angular/router';
   templateUrl: './cliente-menu.page.html',
   styleUrls: ['./cliente-menu.page.scss'],
   standalone: true,
-  imports: [CommonModule, IonCard, IonCardTitle, IonCardHeader, IonCardContent, IonButton,IonSearchbar,FormsModule]
+  imports: [CommonModule, IonCard, IonCardTitle, IonCardHeader, IonCardContent, IonButton, IonSearchbar, FormsModule]
 })
 export class ClienteMenuPage implements OnInit {
 
@@ -29,16 +29,16 @@ export class ClienteMenuPage implements OnInit {
   mostrarFotosId: string | null = null;
   currentSlideIndex: { [key: string]: number } = {};
   tiempoEstimadoEnMinutos: number = 0
-searchTerm: string = '';
-productosFiltrados: Producto[] = [];
+  searchTerm: string = '';
+  productosFiltrados: Producto[] = [];
 
   constructor(private authService: AuthService, private uiService: UiService, private router: Router) { }
 
   async ngOnInit() {
-   this.isLoading = true;
-  this.productos = await this.authService.getProductos();
-  this.productosFiltrados = this.productos; // mostrar todos al iniciar
-  this.isLoading = false;
+    this.isLoading = true;
+    this.productos = await this.authService.getProductos();
+    this.productosFiltrados = this.productos; 
+    this.isLoading = false;
   }
 
   async verFotos(producto: Producto) {
@@ -54,17 +54,17 @@ productosFiltrados: Producto[] = [];
     }, 1000);
   }
 
-filtrarProductos() {
-  this.isLoading = true;
-  setTimeout(() => {
-    const term = this.searchTerm.toLowerCase();
-    this.productosFiltrados = this.productos.filter(p =>
-      p.nombre.toLowerCase().includes(term) ||
-      (p.descripcion && p.descripcion.toLowerCase().includes(term))
-    );
-    this.isLoading = false;
-  }, 300); // simula delay
-}
+  filtrarProductos() {
+    this.isLoading = true;
+    setTimeout(() => {
+      const term = this.searchTerm.toLowerCase();
+      this.productosFiltrados = this.productos.filter(p =>
+        p.nombre.toLowerCase().includes(term) ||
+        (p.descripcion && p.descripcion.toLowerCase().includes(term))
+      );
+      this.isLoading = false;
+    }, 300); // simula delay
+  }
 
 
   cerrarFotosOverlay() {
@@ -128,12 +128,12 @@ filtrarProductos() {
   }
 
   calcularTiempoEstimado() {
-    let seleccionados = this.productosSeleccionados;  
-    seleccionados.forEach((item)=>{
-       if (item.producto.tiempoEstimadoDePreparacion > this.tiempoEstimadoEnMinutos){
+    let seleccionados = this.productosSeleccionados;
+    seleccionados.forEach((item) => {
+      if (item.producto.tiempoEstimadoDePreparacion > this.tiempoEstimadoEnMinutos) {
         console.log(item.producto.tiempoEstimadoDePreparacion)
         this.tiempoEstimadoEnMinutos = item.producto.tiempoEstimadoDePreparacion;
-       }
+      }
     })
   }
 
@@ -147,7 +147,7 @@ filtrarProductos() {
       //this.navTo('home-cliente')
       this.cerrarOverlayOrden();
       this.authService.generarOrden(this.productosSeleccionados);
-      
+
     }, 1000);
     AppComponent.instance.toast.show("Orden creada correctamente. Aguardé a la confirmació del mozo");
     this.isLoading = false;
