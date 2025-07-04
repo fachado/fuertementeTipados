@@ -254,3 +254,68 @@ ion-button{
     transform: rotate(360deg);
   }
 }
+
+/* Accesos rápidos */
+.quick-access-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 500px;
+  margin: 40px auto 0;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+/* Botones rectangulares */
+.main-access-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+
+.access-btn {
+  font-weight: 600;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  height: 50px;
+  --color: white;
+  --border-radius: 12px;
+  --background: var(--naranja);
+}
+
+/* Botones redondos alineados y del mismo tamaño que los rectangulares */
+.circle-button-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+  width: 100%;
+}
+
+.circle-btn {
+  font-weight: 600;
+  height: 50px;
+  --border-radius: 12px;
+  --color: white;
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-align: center;
+  --padding-start: 0;
+  --padding-end: 0;
+
+  display: flex;
+  align-items: center;       /* CENTRADO VERTICAL */
+  justify-content: center;   /* CENTRADO HORIZONTAL */
+  --background: var(--naranja);
+
+  padding-left: 0;
+  padding-right: 0;
+}
+
+

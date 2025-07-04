@@ -51,7 +51,7 @@
     <ion-button  class="full-button" [disabled]="!puedePedirLaCuenta"
       (click)="abrirPropinaOverlay()">AGREGAR PROPINA</ion-button>
     <div class="orden-total">
-      Total: ${{ totalOrden + propinaSeleccionada }}
+      Total: ${{ totalOrden + propinaSeleccionada - descuento }}
     </div>
 
     <ion-button expand="full" class="aceptar-btn" (click)="pagarCuenta()">

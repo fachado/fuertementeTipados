@@ -18,11 +18,14 @@
     </div>
   </div>
 
-  <div class="modal-juego" *ngIf="mostrarModal">
-    <div class="modal-contenido">
-      <h3>¡Fin del juego!</h3>
-      <p>Aciertos: {{ aciertos }}</p>
-      <ion-button expand="block" (click)="reiniciar()">Jugar otra vez</ion-button>
-    </div>
+<div class="modal-overlay" *ngIf="mostrarModal">
+  <div class="modal-card">
+    <p *ngIf="gano" class="ganaste">¡Ganaste! 🎉</p>
+    <p *ngIf="!gano" class="perdiste">
+      Perdiste 😢<br />
+      <small>Te quedaste sin vidas</small>
+    </p>
+    <ion-button expand="block" (click)="reiniciarJuego()">Jugar otra vez</ion-button>
   </div>
+</div>
 </ion-content>

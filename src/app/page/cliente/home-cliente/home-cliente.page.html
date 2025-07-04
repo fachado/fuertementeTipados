@@ -17,7 +17,7 @@
   <div class="button-list-container">
 
     <ion-button expand="block" class="full-button" (click)="navTo('/qr-code-scanner')">ESCANEAR</ion-button>
-    <ion-button expand="block" class="full-button" [disabled]="!(showEncuesta || showMenu || estaEnListaDeEspera)">VER
+    <ion-button expand="block" class="full-button" (click)="navTo('/ver-encuestas')" [disabled]="!(showEncuesta || showMenu || estaEnListaDeEspera)">VER
       ENCUESTAS</ion-button>
     <ion-button expand="block" class="full-button" (click)="navTo('/cliente-menu')"
       [disabled]="!showMenu">MENÚ</ion-button>
