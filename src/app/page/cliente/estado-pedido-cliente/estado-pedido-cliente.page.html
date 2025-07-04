@@ -26,8 +26,7 @@
       AHORCADO</ion-button>
     <ion-button expand="block" class="full-button" [disabled]="!puedePedirLaCuenta"
       (click)="navTo('/mayor-menor')">JUEGO MAYOR O MENOR</ion-button>
-    <ion-button expand="block" class="full-button" [disabled]="!puedePedirLaCuenta"
-      (click)="abrirPropinaOverlay()">AGREGAR PROPINA</ion-button>
+
 
 
 
@@ -49,24 +48,14 @@
       <div>Propina</div>
       <div>${{ propinaSeleccionada }}</div>
     </div>
-
-    
-    <div class="orden-linea" *ngIf="descuento > 0">
-      Total sin descuento: ${{ totalOrden + propinaSeleccionada }}
-    </div>
-
-    <div *ngIf="descuento > 0" class="orden-linea descuento">
-      <div>Descuento por juegos</div>
-      <div>-$ {{ descuento }}</div>
-    </div>
-
-
+    <ion-button  class="full-button" [disabled]="!puedePedirLaCuenta"
+      (click)="abrirPropinaOverlay()">AGREGAR PROPINA</ion-button>
     <div class="orden-total">
       Total: ${{ totalOrden + propinaSeleccionada - descuento }}
     </div>
 
     <ion-button expand="full" class="aceptar-btn" (click)="pagarCuenta()">
-      Aceptar
+      Realizar Pago
     </ion-button>
 
     <ion-button expand="full" class="cerrar-btn" (click)="cerrarOverlayOrden()">
