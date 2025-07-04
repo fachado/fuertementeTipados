@@ -5,9 +5,12 @@
 }
 
 /* HEADER */
-.header-preguntas-cliente {
+.header-nuevos-clientes {
   background-color: var(--naranja);
-  max-height: 50px;
+  text-align: center;
+  padding-top: var(--altura-header);
+  z-index: 10;
+  color: var(--blanco);
 }
 
 .title {
@@ -17,23 +20,23 @@
   color: var(--blanco);
 }
 
-h2{
-    color: red;
+h2 {
+  color: red;
 }
 
 /* CONTENIDO PRINCIPAL */
 ion-content {
   --background: linear-gradient(to top, var(--blanco), var(--durazno));
   flex: 1;
-  overflow: hidden;
+  overflow-y: auto; /* ✅ Enables vertical scrolling */
 }
 
 /* CONTENEDOR DE GRÁFICOS */
 .graficos-container {
   display: grid;
-  height: 90%;
-  overflow: hidden;
-  gap: 0.2rem;
+  gap: 2rem;
+  padding-bottom: 1rem; 
+  
 }
 
 .chart-wrapper {
@@ -70,8 +73,9 @@ ion-button {
 .comentario-card {
   margin: 8px;
   border-left: 4px solid var(--verde-fuerte);
-  background: var(--durazno);
+  background: var(--blanco);
   border-radius: 10px;
+  margin-bottom: 5vh;
 }
 
 ion-card-title {
@@ -90,4 +94,41 @@ ion-card-subtitle {
   color: gold;
   font-size: 1.2rem;
   margin-left: 8px;
+  z-index: 1000;
+}
+
+.card-container{
+  background-color: transparent;
+}
+
+ion-card-title {
+  font-size: 1.2rem; /* aumentá según necesidad */
+  font-weight: bold;
+  color: var(--verde-fuerte);
+}
+
+ion-card-subtitle {
+  font-size: 1rem;
+}
+
+ion-card-content {
+  font-size: 1rem; /* aumentá según necesidad */
+  line-height: 1.5; /* mejor legibilidad */
+  color: #333; /* asegurate de que se lea bien */
+}
+
+ion-icon {
+  color: gold;
+  font-size: 1.2rem;
+}
+
+.fecha-comentario {
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  color: #666; /* gris medio para que no compita con el título */
+  font-style: italic;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 8px;
+  border-radius: 6px 6px 0 0; /* opcional, para redondear bordes arriba */
+  background-color: #f9f9f9; /* un fondo claro para distinguirlo */
 }

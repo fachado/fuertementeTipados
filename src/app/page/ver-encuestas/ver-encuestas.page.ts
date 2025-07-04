@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonList, IonCard, IonCardTitle, IonCardSubtitle, IonCardHeader, IonIcon, IonCardContent } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonList, IonCard, IonCardTitle, IonCardSubtitle, IonCardHeader, IonCardContent } from '@ionic/angular/standalone';
 import { NgChartsModule } from 'ng2-charts';
 import { AuthService } from 'src/app/services/auth/auth.service';
 import { ChartConfiguration, ChartType } from 'chart.js';
+import { IonIcon } from '@ionic/angular/standalone';
 
 @Component({
   selector: 'app-ver-encuestas',
@@ -91,18 +92,23 @@ export class VerEncuestasPage implements OnInit {
       ]
     };
 
-    this.barChartOptions = {
-      responsive: true,
-      scales: {
-        y: {
-          min: 0,
-          max: 10,
-          ticks: {
-            stepSize: 1
-          }
-        }
+this.barChartOptions = {
+  responsive: true,
+  plugins: {
+    legend: {
+      display: false // 👈 Esto oculta la leyenda ("Promedio")
+    }
+  },
+  scales: {
+    y: {
+      min: 0,
+      max: 10,
+      ticks: {
+        stepSize: 1
       }
-    };
+    }
+  }
+};
 
     this.pieChartData = {
       labels: ['Recomiendan', 'No Recomiendan'],
