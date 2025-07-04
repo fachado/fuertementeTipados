@@ -104,7 +104,7 @@ export class LoginComponent {
     // Redirección según rol
     switch (user.rol) {
       case 'cliente':
-        this.router.navigate(['/home-cliente']);
+        this.router.navigate(['/estado-pedido-cliente']);
         break;
       case 'mozo':
         this.router.navigate(['/home-mozo']);

@@ -599,6 +599,8 @@ export class AuthService {
   }
 
   async getProductosDePedido(pedidoId: number): Promise<any[]> {
+
+    
     if (!pedidoId) {
       throw new Error('ID de pedido no proporcionado');
     }
@@ -626,7 +628,7 @@ export class AuthService {
     const { data: productosPedidos, error: errorPedidos } = await this.supabase
       .from('pedidos_productos')
       .select('*')
-      .in('estado', [0, 1, 2]);
+      .in('estado', [1, 2]);
 
     if (errorPedidos) {
       console.error('Error en pedidos_productos:', errorPedidos);
@@ -795,7 +797,6 @@ export class AuthService {
   }
 
 
-  
   async puedePedirLaCuenta(): Promise<boolean> {
     const pedido = await this.getPedidoAsignadoAlCliente();
 
@@ -804,23 +805,18 @@ export class AuthService {
       return false;
     }
 
-    console.log(pedido.id)
-
     const { data, error } = await this.supabase
       .from('pedidos')
-      .select('*')
+      .select('estado')
       .eq('id', pedido.id)
+      .maybeSingle();
 
-      console.log(data);
-
-      // Add condition
-    if (true) {
-      return true
-    }else{
+    if (error) {
+      console.error("Error al obtener el estado del pedido:", error.message);
       return false;
     }
+    return data?.estado === EstadoPedido.RecepcionConfirmada;
   }
-
 
   async getTodasLasEncuestas(): Promise<Encuesta[]> {
     const { data, error } = await this.supabase
@@ -877,8 +873,6 @@ export class AuthService {
       throw new Error('No hay un pedido asignado al cliente.');
     }
 
-    console.log(pedido)
-
     // 1. Actualizar el estado del pedido
     // const { error: pedidoError } = await this.supabase
     //   .from('pedidos')
@@ -902,6 +896,7 @@ export class AuthService {
     }
   }
 
+
   async obtenerTodasLasEncuestas() {
   const { data, error } = await this.supabase.from('encuestas').select('*');
   console.log('Datos obtenidos de supabase:', data, 'Error:', error);
@@ -912,4 +907,16 @@ export class AuthService {
   return data;
 }
 
+
+  
+  async pagarCuentaCliente(): Promise<void> {
+  const pedido = await this.getPedidoAsignadoAlCliente();
+  if (!pedido) throw new Error("No hay pedido asignado.");
+
+  await this.supabase
+    .from('pedidos')
+    .update({ estado: EstadoPedido.PagoRealizado })
+    .eq('id', pedido.id);
 }
+}
+
