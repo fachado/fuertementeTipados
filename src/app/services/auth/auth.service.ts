@@ -592,7 +592,7 @@ export class AuthService {
     const { data } = await this.supabase
       .from('pedidos')
       .select("*,mesa:mesa_id(*)")
-      .in("estado", [EstadoPedido.PendienteDeAprobacion, EstadoPedido.ComandaEnviada, EstadoPedido.Listo])
+      .in("estado", [EstadoPedido.PendienteDeAprobacion, EstadoPedido.ComandaEnviada, EstadoPedido.Listo,EstadoPedido.PagoRealizado])
     EstadoPedido
 
     return data as Pedido[];
@@ -686,6 +686,66 @@ export class AuthService {
       .update({ estado: 2, tiempoPrometido: tiempo }) // estado 2 = EnProceso
       .eq('id', id);
   }
+async liberarMesa(pedido: { id: number }) {
+  const pedidoId = pedido.id;
+
+  if (!pedidoId) {
+    throw new Error('Pedido inválido: falta el ID');
+  }
+
+  // 1. Actualizar el estado del pedido
+  const { error: pedidoError } = await this.supabase
+    .from('pedidos')
+    .update({ estado: EstadoPedido.Terminado })
+    .eq('id', pedidoId);
+
+  if (pedidoError) {
+    console.error('Error actualizando el pedido:', pedidoError);
+    throw new Error(`No se pudo actualizar el pedido: ${pedidoError.message}`);
+  }
+
+  // 2. Actualizar el estado de los productos del pedido
+  const { error: productosError } = await this.supabase
+    .from('pedidos_productos')
+    .update({ estado: EstadoProducto.Terminado })
+    .eq('pedido_id', pedidoId);
+
+  if (productosError) {
+    console.error('Error actualizando productos:', productosError);
+    throw new Error(`No se pudo actualizar los productos: ${productosError.message}`);
+  }
+
+  // 3. Obtener el ID de la mesa asociada al pedido
+  const { data: pedidoData, error: pedidoFetchError } = await this.supabase
+    .from('pedidos')
+    .select('mesa_id')
+    .eq('id', pedidoId)
+    .single();
+
+  if (pedidoFetchError) {
+    console.error('Error obteniendo el pedido:', pedidoFetchError);
+    throw new Error(`No se pudo obtener el pedido: ${pedidoFetchError.message}`);
+  }
+
+  const mesaId = pedidoData?.mesa_id;
+
+  if (!mesaId) {
+    throw new Error('No se encontró la mesa asociada al pedido');
+  }
+
+  // 4. Actualizar el estado de la mesa a Libre
+  const { error: mesaUpdateError } = await this.supabase
+    .from('mesas')
+    .update({ estado: EstadoMesas.Libre }) // O el valor que represente "libre"
+    .eq('id', mesaId);
+
+  if (mesaUpdateError) {
+    console.error('Error liberando la mesa:', mesaUpdateError);
+    throw new Error(`No se pudo liberar la mesa: ${mesaUpdateError.message}`);
+  }
+
+  console.log(`Pedido ${pedidoId} finalizado y mesa ${mesaId} liberada.`);
+}
 
 
   async marcarProductoListo(id: number) {
@@ -795,7 +855,6 @@ export class AuthService {
 
     return !data;
   }
-
 
   async puedePedirLaCuenta(): Promise<boolean> {
     const pedido = await this.getPedidoAsignadoAlCliente();

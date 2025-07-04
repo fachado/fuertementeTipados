@@ -109,6 +109,12 @@ export class PedidosPendientesMozoPage implements OnInit {
     AppComponent.instance.toast.show('Pedido rechazado');
   }
 
+  async  liberarMesa(pedido:Pedido) {
+        await this.authService.liberarMesa(pedido);
+    await this.init();
+    AppComponent.instance.toast.show('Pedido liberado');
+    
+  }
   getNombreEstadoProducto(estado: EstadoProducto | undefined): string {
     switch (estado) {
       case EstadoProducto.PedidoPendienteDeAprobacion:

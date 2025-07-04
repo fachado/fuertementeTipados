@@ -55,7 +55,24 @@
               <ion-button class="cancel-btn" (click)="rechazarPedido(pedido)">Rechazar</ion-button>
             </div>
           </ng-container>
+          <!-- ✅ Pedido Pagado -->
 
+        <ng-container *ngSwitchCase="EstadoPedido.PagoRealizado">
+          <div class="cliente-info">
+            <p><strong>Estado:</strong> Pedido pagado</p>
+            <p><strong>Ubicación:</strong> {{ pedido.mesa.ubicacion || 'No disponible' }}</p>
+          </div>
+
+          <div class="cliente-actions">
+            <ion-button class="accept-btn" (click)="liberarMesa(pedido)">
+              Confirmar pago y liberar mesa
+            </ion-button>
+          </div>
+
+          <div class="verificacion">
+            <p>El cliente podrá verificar que la mesa está libre volviendo a escanear el QR.</p>
+          </div>
+        </ng-container>
           <!-- Otros estados -->
           <ng-container *ngSwitchDefault>
             <div class="cliente-info">
@@ -63,6 +80,8 @@
               <p><strong>Ubicación:</strong> {{ pedido.mesa.ubicacion || 'No disponible' }}</p>
             </div>
           </ng-container>
+
+
 
         </ion-card-content>
 
