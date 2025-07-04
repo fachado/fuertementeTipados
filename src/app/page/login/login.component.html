@@ -16,64 +16,50 @@
 
   <a routerLink="/alta-cliente" class="registro-link">¿Sos un cliente nuevo? Registrate</a>
 
+<div class="quick-access-wrapper">
+  <!-- Primera columna: 4 botones rectangulares -->
+  <div class="main-access-buttons">
+    <ion-button expand="block" class="access-btn btn-bartender"
+      (click)="cargarUsuarioRapido('barTender@gmail.com', '123456')">
+      Bartender
+    </ion-button>
 
-  <div class="quick-access-grid">
-    <!-- 1 -->
-    <div class="quick-access-item">
-      <ion-button fill="solid" class="quick-btn btn-circle"
-        (click)="cargarUsuarioRapido('barTender@gmail.com', '123456')">
-        <ion-icon name="shield-checkmark-outline"></ion-icon>
-      </ion-button>
-      <span class="fab-label">Bartender</span>
-    </div>
-    <!-- 2 -->
-    <div class="quick-access-item">
-      <ion-button fill="solid" class="quick-btn btn-rounded"
-        (click)="cargarUsuarioRapido('mozo1@gmail.com', '12345678')">
-        <ion-icon name="people-outline"></ion-icon>
-      </ion-button>
-      <span class="fab-label">Mozo</span>
-    </div>
-    <!-- 3 -->
-    <div class="quick-access-item">
-      <ion-button fill="solid" class="quick-btn btn-rectangle"
-        (click)="cargarUsuarioRapido('aleefalcone@gmail.com', '1234567')">
-        <ion-icon name="person-outline"></ion-icon>
-      </ion-button>
-      <span class="fab-label">Cliente</span>
-    </div>
-    <!-- 4 -->
-    <div class="quick-access-item">
-      <ion-button fill="solid" class="quick-btn btn-rectangle"
-        (click)="cargarUsuarioRapido('supervisor@gmail.com', '12345678')">
-        <ion-icon name="help-circle-outline"></ion-icon>
-      </ion-button>
-      <span class="fab-label">Supervisor</span>
-    </div>
-    <!-- 5 -->
-    <div class="quick-access-item">
-      <ion-button fill="solid" class="quick-btn btn-rounded"
-        (click)="cargarUsuarioRapido('anonimo@gmail.com', '12345678')">
-        <ion-icon name="briefcase-outline"></ion-icon>
-      </ion-button>
-      <span class="fab-label">Anónimo</span>
-    </div>
-    <!-- 6 -->
-    <div class="quick-access-item">
-      <ion-button fill="solid" class="quick-btn btn-circle"
-        (click)="cargarUsuarioRapido('maitre@gmail.com', '1234567')">
-        <ion-icon name="star-outline"></ion-icon>
-      </ion-button>
-      <span class="fab-label">Maitre</span>
-    </div>
-    <div class="quick-access-item">
-      <ion-button fill="solid" class="quick-btn btn-rectangle"
-        (click)="cargarUsuarioRapido('cocinero@gmail.com', '123456')">
-        <ion-icon name="help-circle-outline"></ion-icon>
-      </ion-button>
-      <span class="fab-label">Cocinero</span>
-    </div>
+    <ion-button expand="block" class="access-btn btn-mozo"
+      (click)="cargarUsuarioRapido('mozo1@gmail.com', '12345678')">
+      Mozo
+    </ion-button>
+
+    <ion-button expand="block" class="access-btn btn-supervisor"
+      (click)="cargarUsuarioRapido('supervisor@gmail.com', '12345678')">
+      Supervisor
+    </ion-button>
   </div>
+
+  <!-- Grid: 2 columnas de botones redondos -->
+  <div class="circle-button-grid">
+    <ion-button class="circle-btn"
+      (click)="cargarUsuarioRapido('anonimo@gmail.com', '12345678')">
+      ANÓNIMO
+    </ion-button>
+
+    <ion-button class=" circle-btn btn-cliente"
+      (click)="cargarUsuarioRapido('aleefalcone@gmail.com', '1234567')">
+      CLIENTE
+    </ion-button>
+
+    <ion-button class="circle-btn btn-maitre"
+      (click)="cargarUsuarioRapido('maitre@gmail.com', '1234567')">
+      MAITRE
+    </ion-button>
+
+    <ion-button class="circle-btn btn-cocinero"
+      (click)="cargarUsuarioRapido('cocinero@gmail.com', '123456')">
+      COCINERO
+    </ion-button>
+  </div>
+</div>
+
+  
   <div *ngIf="isLoading" class="custom-spinner">
     <img src="../../../assets/icon/favicon.svg" alt="Cargando..." />
   </div>
