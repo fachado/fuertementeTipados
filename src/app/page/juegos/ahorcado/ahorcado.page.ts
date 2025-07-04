@@ -18,6 +18,7 @@ export class AhorcadoPage implements OnInit {
   intentosRestantes: number = 6;
   juegoTerminado: boolean = false;
   gano: boolean = false;
+  ganoEnPrimerIntento: boolean = false; // ⬅️ nueva variable
 
   listaPalabras: string[] = ['NARANJA', 'MOZO', 'BEBIDA', 'CUENTA', 'MAITRE'];
 

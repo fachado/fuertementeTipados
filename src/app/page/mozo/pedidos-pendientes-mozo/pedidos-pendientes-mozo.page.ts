@@ -54,38 +54,40 @@ export class PedidosPendientesMozoPage implements OnInit {
 
   async init() {
     this.isLoading = true;
+    setTimeout(async () => {
+      try {
+        const pedidos = await this.authService.getPedidosPendientes();
+        const pedidosConProductos: PedidoConProductos[] = [];
 
-    try {
-      const pedidos = await this.authService.getPedidosPendientes();
-      const pedidosConProductos: PedidoConProductos[] = [];
+        for (const pedido of pedidos) {
+          const productos: ItemPedido[] = await this.authService.getProductosDePedido(pedido.id);
+          const cantidadTotal = productos.reduce((acc, item) => acc + (item.cantidad ?? 0), 0);
+          const tiempoMaximo = productos.reduce(
+            (max, item) => Math.max(max, item.producto?.tiempoEstimadoDePreparacion ?? 0),
+            0
+          );
 
-      for (const pedido of pedidos) {
-        const productos: ItemPedido[] = await this.authService.getProductosDePedido(pedido.id);
-        const cantidadTotal = productos.reduce((acc, item) => acc + (item.cantidad ?? 0), 0);
-        const tiempoMaximo = productos.reduce(
-          (max, item) => Math.max(max, item.producto?.tiempoEstimadoDePreparacion ?? 0),
-          0
-        );
+          // Agregamos los productos al pedido
+          pedidosConProductos.push({
+            ...pedido,
+            productos
+          });
 
-        // Agregamos los productos al pedido
-        pedidosConProductos.push({
-          ...pedido,
-          productos
-        });
+          this.pedidoMetrics[pedido.id] = {
+            cantidadTotal,
+            tiempoMaximo
+          };
+        }
 
-        this.pedidoMetrics[pedido.id] = {
-          cantidadTotal,
-          tiempoMaximo
-        };
+        this.pedidosPendientes = pedidosConProductos;
+      } catch (error) {
+        console.error('Error al inicializar:', error);
       }
 
-      this.pedidosPendientes = pedidosConProductos;
-    } catch (error) {
-      console.error('Error al inicializar:', error);
-    }
-
-    this.isLoading = false;
+      this.isLoading = false;
+    },1000)
   }
+
 
   getCantidadTotal(pedidoId: number): number {
     return this.pedidoMetrics[pedidoId]?.cantidadTotal ?? 0;

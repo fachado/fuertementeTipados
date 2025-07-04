@@ -148,7 +148,8 @@ export enum EstadoPedido {
     Listo = 2,
     Entregado = 3,
     RecepcionConfirmada = 4,
-    Terminado = 5
+    PagoRealizado = 5,
+    Terminado = 6
 }
 
 export enum EstadoProducto {

@@ -55,8 +55,6 @@ export class AsignarMesaMaitrePage implements OnInit {
       console.log(this.mesas);
       this.init();
       this.isLoading = false;
-      AppComponent.instance.toast.show("Mesa asignada correctamente");
-      this.navTo('/home-maitre')
     }, 1000)
   }
 
