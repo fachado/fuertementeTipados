@@ -63,7 +63,6 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnolog�
 | Ignacio      | Sistema de alertas                         | 03/06/25          | 07/06/25     | Listo 🟢       | General    |
 | Agustin      | Componente volver                          | 06/06/25          | 06/06/25     | Listo 🟢       | General    |
 | Agustin      | Componente cerrrar                         | 06/06/25          | 06/06/25     | Listo 🟢       | General    |
-| No designado | Sistema de Vibración                       | -                 | -            | Pendiente 🔴   | General    |
 | No designado | Registro rapido con QR                     | -                 | -            | Pendiente 🔴   | General    |
 
 
@@ -72,7 +71,6 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnolog�
 📅 Semana 3: 07/06 - 13/06
 
 🔁 **Tareas del sprint anterior no completadas:** 
-- Sistema de Vibración
 - Registro rapido con QR
 
 | Responsable  | Tarea                                                                | Fecha de comienzo | Fecha de fin | Estado actual | Scope            |
@@ -112,16 +110,31 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnolog�
 | No designado          | Realizar pedido     | -               | -           | Pendiente 🔴             | -
 
 ---
-📅 Semana 5 **PRESENTACION DE LOS REQUERIMIENTOS PARA EL SEGUNDO PARCIAL**: 21/06 - 27/06
+📅 Semana 5: 21/06 - 27/06
+
+| Responsable | Tarea | Fecha de comienzo | Fecha de fin | Estado actual | Scope |
+| ----------- | ----- | ----------------- | ------------ | ------------- | ---------------- |
+|   Ignacio          | Vista cocinero      | 21/6/25                    | 22/6/25             | Listo 🟢              | Cocinero
+|   Ignacio          | Vista Bartender      | 25/6/25                  | 24/6/25                | Listo 🟢              | Bartender
+|  Agus        | Juego Ahorcado      | 25/6/25                  | 26/6/25            | Listo 🟢                | Cliente
+|  Agus        | Juego Mayor o Menor      |  23/6/25                 | 24/6/25            | Listo 🟢                | Cliente
+|     Alejo        |  Estado Mozo     | 21/6/25                 | 22/6/25             | Listo 🟢                | Mozo
+| Alejo            |  estado de su pedido     | 21/6/25                  | 22/6/25            | Listo 🟢                | Cliente
+
+
+📅 Semana 6: 28/06 - 04/07  **PRESENTACION DE LOS REQUERIMIENTOS PARA EL SEGUNDO PARCIAL**: 
 
 🔁 **Tareas del sprint anterior no completadas:** 
-| Responsable | Tarea | Fecha de comienzo | Fecha de fin | Estado actual |
-| ----------- | ----- | ----------------- | ------------ | ------------- |
-|             |       | -                 | -            | -             |
-|             |       | -                 | -            | -             |
-|             |       | -                 | -            | -             |
-
-
+| Responsable | Tarea | Fecha de comienzo | Fecha de fin | Estado actual | Scope |
+| ----------- | ----- | ----------------- | ------------ | ------------- | ---------------- |
+|   Agus          | Ver encuesta       | 28/06/25                 | 29/06/25             | Listo 🟢              | Cliente
+|   Alejo          | Completar Encuesta       | 28/06/25                 | 29/06/25             | Listo 🟢              | Cliente
+| Ignacio             | Liberar mesa Mozo      | 28/06/25                  | 30/06/25             | Listo 🟢              | Mozo
+|  Alejo           |  Propina    | 28/06/25                 | 29/06/25             | Listo 🟢            | Cliente
+|  Alejo           |  Correo rechazo o aceptacion supervisor    | 30/06/25                 | 31/06/25             | Listo 🟢            | Supervisor y Cliente
+| Ignacio             | Arreglo rutas QR       | 01/07/25                  | 03/07/25             | Listo 🟢              | Mozo
+| Ignacio             | Ingreso rapido menú conQR        | 01/07/25                  | 05/07/25             | Listo 🟢              | Mozo
+|   Agus          | Arreglo login       | 02/07/25                 | 03/07/25             | Listo 🟢              | General
 
 ---
 ## 📊 Funcionalidades
@@ -132,7 +145,12 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnolog�
 - Lectura de QR's
 - Lista de espera
 - Asignación de mesas por el maitre
-- Chat 
+- Chat
+- Pedido de cuenta
+- Juegos
+- Propina
+- Pagos
+- Estadisticas de encuestas
 ---
 
 ## 📷 Imágenes
