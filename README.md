@@ -132,8 +132,8 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnolog�
 | Ignacio             | Liberar mesa Mozo      | 28/06/25                  | 30/06/25             | Listo 🟢              | Mozo
 |  Alejo           |  Propina    | 28/06/25                 | 29/06/25             | Listo 🟢            | Cliente
 |  Alejo           |  Correo rechazo o aceptacion supervisor    | 30/06/25                 | 31/06/25             | Listo 🟢            | Supervisor y Cliente
-| Ignacio             | Arreglo rutas QR       | 01/07/25                  | 03/07/25             | Listo 🟢              | Mozo
-| Ignacio             | Ingreso rapido menú conQR        | 01/07/25                  | 05/07/25             | Listo 🟢              | Mozo
+| Ignacio             | Arreglo rutas QR       | 01/07/25                  | 03/07/25             | Listo 🟢              | General
+| Ignacio             | Ingreso rapido menú conQR        | 01/07/25                  | 05/07/25             | Listo 🟢              | Cliente
 |   Agus          | Arreglo login       | 02/07/25                 | 03/07/25             | Listo 🟢              | General
 
 ---
