@@ -150,6 +150,12 @@ Este repositorio contiene el desarrollo completo de la app, utilizando tecnologÃ
 ---
 
 ## ðŸ“Ž Otros
+![WhatsApp Image 2025-07-05 at 01 54 36 (1)](https://github.com/user-attachments/assets/968bce3f-ea1e-4256-84b8-58ca683a741d)
+![WhatsApp Image 2025-07-05 at 01 54 36](https://github.com/user-attachments/assets/2c6d7b6d-6d0a-43b4-a8f4-855492533e09)
+![WhatsApp Image 2025-07-05 at 01 54 35 (2)](https://github.com/user-attachments/assets/8d355d3e-af2d-400e-bad2-eda37d0806ea)
+![WhatsApp Image 2025-07-05 at 01 54 35 (1)](https://github.com/user-attachments/assets/6c63c847-0f56-49b0-93a7-ae12574e4660)
+![WhatsApp Image 2025-07-05 at 01 54 35](https://github.com/user-attachments/assets/4fd63a75-57f1-4910-915a-0eb425f935d3)
+![WhatsApp Image 2025-07-05 at 01 54 34](https://github.com/user-attachments/assets/60650073-69b8-49c9-81e0-45744b8b0c3b)
 
 
 
